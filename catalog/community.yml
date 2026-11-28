@@ -380,3 +380,23 @@ packs:
   - '18.05'
   - '12.12'
   audience: general
+- id: camino-del-cid-vivar-burgos
+  title: 'Camino del Cid: Vivar del Cid to Burgos'
+  description: Stage one of El Destierro in Burgos province, Spain, with separate walking and road cycling distances, starting points and surfaces from the Consorcio Camino del Cid.
+  version: '2026-11-28'
+  revision: 1
+  languages:
+  - en
+  license: CC-BY-4.0
+  attribution: 'Original AI-2 route summaries, CC BY 4.0. Itinerary facts from Consorcio Camino del Cid (www.caminodelcid.org). Stage guides credit UTM Desarrollos. License for the summaries: https://creativecommons.org/licenses/by/4.0/.'
+  embedder: nomic-embed-text-v1.5
+  url: https://raw.githubusercontent.com/ProWoos-Devs/ai2-knowledge/main/packs/camino-del-cid-vivar-burgos/camino-del-cid-vivar-burgos-r1.ai2pack
+  size_bytes: 20489
+  sha256: 2305990cee5c01d388c1abf3f84e1b009d5b36ca5ffa123a25d6b08d5eee850d
+  documents: 2
+  parts: 6
+  built_with: ai-2 0.31.0
+  contact: ProWoos-Devs
+  categories:
+  - '14.05'
+  audience: general
