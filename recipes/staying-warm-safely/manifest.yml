@@ -1,6 +1,6 @@
 id: staying-warm-safely
 title: Staying Warm Safely
-version: "2026-11-27"
+version: "2026-11-30"
 revision: 1       # raise this for every rebuild you publish, and mirror it in the catalog entry
 languages: [en]
 license: MIT
