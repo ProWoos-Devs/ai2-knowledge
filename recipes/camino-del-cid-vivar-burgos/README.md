@@ -37,6 +37,12 @@ ai-2 doc index --in camino-del-cid-vivar-burgos --embedder nomic-embed-text-v1.5
 ai-2 knowledge export camino-del-cid-vivar-burgos --manifest manifest.yml -o camino-del-cid-vivar-burgos.ai2pack
 ```
 
+## Measured
+
+Built on 2026-11-30 with ai-2 0.31.0: 4 documents, 26 parts. An outside question set, written by someone who had seen only the list of topic titles, searched with `ai-2 doc search` on the built Knowledge Pack. All 20 questions were kept and none was changed: top-1 13/20, top-3 19/20.
+
+Six found their topic second or third: "is the path to burgos on foot well signposted" and "Where does the walking route finish in Burgos?" found the walking topic after the road cycling topic; "any climbs on the ride from vivar to burgos", "can i do this stage on a road bike with thin tyres" and "is the cycling road route different from the walkers path" found the road cycling topic after the walking topic, Start here or About; and "what is this collection about" found Start here after About. One did not find its topic in the top three: "what kind of ground is the walking trail, dirt track or pavement" found the road cycling topic, Start here and About. The two route topics share their place names and much of their wording, which is why one is often found for the other.
+
 ## House style
 
 - One subject per file, first line the title, then the search terms people would type.
