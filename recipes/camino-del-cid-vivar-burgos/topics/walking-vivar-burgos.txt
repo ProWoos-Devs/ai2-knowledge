@@ -1,26 +1,48 @@
 Walking from Vivar del Cid to Burgos on the Camino del Cid
 
+Search terms: walk from Vivar del Cid to Burgos, on foot, hiking, how far, how many km, how long does it take, how hard, El Destierro stage 1, GR 160, where does the walk start, cross the N-623, surface, waymarks, Quintanilla Vivar, Villatoro, Burgos Cathedral.
+
+Written for AI-2, for walkers and road cyclists. Not checked on the ground, and not reviewed by the Consorcio Camino del Cid.
+
 SHORT ANSWER
 
-The published walk from Vivar del Cid to Burgos is 13.02 km. It is the first stage of El Destierro on the Camino del Cid (GR 160). Start in Vivar del Cid and walk through Quintanilla Vivar and Villatoro to Burgos. The walking guide describes rural paths, cycle paths and city pavements, finishing at Burgos Cathedral.
+The published walk from Vivar del Cid to Burgos is 13.02 km. It is the first stage of El Destierro on the Camino del Cid (GR 160). Start in Vivar del Cid and walk through Quintanilla Vivar and past Villatoro to Burgos. The walking guide estimates 2 hours 40 minutes and rates the difficulty as low. It describes rural paths, cycle paths and city pavements, finishing at Burgos Cathedral.
+
+CROSSING THE N-623
+
+The walk crosses the N-623, the main road between Burgos and Santander, about 1.1 km after the start, just before Quintanilla Vivar. The walking guide says to cross it with great caution. After Quintanilla Vivar the path at first runs beside the same road.
+
+DISTANCE, CLIMB AND TIME
+
+The publisher's online listing gives 13.02 km, in three legs of 1.54 km, 5.80 km and 5.68 km. The walking guide of September 2019 prints 13 km, 90 m of climbing in total, 70 m of descent, an estimated time of 2 hours 40 minutes and low difficulty.
 
 WHERE THE WALK STARTS
 
-The walking guide marks the start as Legua 0 in Vivar del Cid. The publisher's walking track begins at latitude 42.425351, longitude -3.678456.
+The walk starts in Vivar del Cid at a small stone marker near the convent of the Poor Clares. The walking guide calls this point Legua 0. The publisher's walking track begins at latitude 42.425351, longitude -3.678456.
 
-WHICH ROUTES THIS PACK COVERS
+LEG 1, VIVAR DEL CID TO QUINTANILLA VIVAR
 
-This pack covers one corridor in Burgos province, Spain. It describes two published routes from Vivar del Cid to Burgos, one on foot and one by road bike.
+This leg is 1.54 km on a local road and a rural path. The guide leaves the village by the street Calle Carrimoza and follows the path to the N-623, which it reaches after about 1.1 km. Cross the N-623 with great caution. A paved lane on the other side leads into Quintanilla Vivar.
 
-JOINING FROM A RAILWAY STATION
+LEG 2, QUINTANILLA VIVAR TO VILLATORO
 
-Which station would you be leaving from? The published walk starts in Vivar del Cid. This pack has no connecting route from a station to the stage.
+This leg is 5.80 km on a rural path with a good surface and on a cycle path. Beyond the village the path first runs beside the N-623. It then follows a local road for about 350 m, passes under a motorway bridge, climbs gently toward a hill and comes down again. It passes under the northern ring road of Burgos, reaches an industrial estate and takes a cycle path. Villatoro lies about 200 m off the route, from a roundabout with a model of a dinosaur.
+
+LEG 3, VILLATORO TO BURGOS
+
+This leg is 5.68 km on asphalt, pavements and cycle paths. It follows the cycle path of the street Calle Laredo south, passes under a railway bridge, and later takes a cycle path laid on an old railway line, through a tunnel. It enters Burgos by the San Pedro neighborhood and ends at the Cathedral. The walking guide says this stretch through the city is not waymarked.
 
 PLACE NAMES IN THE ITINERARY
 
-The publisher lists Vivar del Cid (place 520222), Quintanilla Vivar (565922), Villatoro (566522) and Burgos (333322). Its locality directory records Quintanilla Morocisla as the former name of Quintanilla Vivar. Villatoro is a neighbourhood of Burgos city.
+The publisher lists Vivar del Cid (place 520222), Quintanilla Vivar (565922), Villatoro (566522) and Burgos (333322). Its locality directory records Quintanilla Morocisla as the former name of Quintanilla Vivar. Villatoro is a neighborhood of Burgos city.
 
-SOURCES
+BY ROAD BIKE INSTEAD
 
-Consorcio Camino del Cid, El Destierro, online walking itinerary, stage 1, for distance. The September 2019 walking guide describes the path on page 4. The walking GPX version 7 identifies the starting point.
-Last reviewed: 2026-11-28
+The road cycling stage between the same two places is 11.88 km, which is 1.14 km shorter than the walk. It follows the N-623 road, not the walking paths. See the topic "Road cycling from Vivar del Cid to Burgos on the Camino del Cid".
+
+LEFT OFF THIS TOPIC
+
+This topic has no map and no track, and it has no way from a railway station or a bus stop to the start in Vivar del Cid. The walking guide dates from September 2019, so the paths, the cycle paths and the waymarks may have changed.
+
+Source: Consorcio Camino del Cid, El Destierro, online walking itinerary, stage 1 (distance and legs); walking guide of El Destierro, September 2019, page 4 (the way, the N-623 crossing, surfaces, climb and time); walking track, version 7 (starting point).
+Last reviewed: 2026-11-29
