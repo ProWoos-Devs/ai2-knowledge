@@ -3,7 +3,7 @@ Frostbite
 Search terms: frostbite, frozen fingers, numb toes, white skin from cold, waxy skin, frost nip, ears frozen, warm frozen hands, red painful skin from cold.
 
 Written from CDC, U.S. Fire Administration and CPSC sources. Not reviewed by a fire safety or health specialist.
-Last reviewed: 2026-11-27
+Last reviewed: 2026-11-30
 
 For: Skin and flesh damaged by freezing, usually nose, ears, cheeks, chin, fingers and toes
 
@@ -35,7 +35,7 @@ DO NOT
 
 - Do not rub the area with snow or massage it at all. [Frost]
 
-- Do not warm it with a heating pad, heat lamp, stove, fireplace or radiator. Numb skin burns easily. [Frost]
+- Do not warm it with a heating pad, electric blanket, heat lamp, stove, fireplace or radiator. Numb skin burns easily. [Frost]
 
 IF THINGS CHANGE
 
@@ -60,6 +60,8 @@ WHAT HAS NO EFFECTIVE SUBSTITUTE
 WHERE SOURCES DIFFER OR ARE SILENT
 
 - A person with frostbite may not notice it, because the frozen parts are numb. Others may need to point it out. [Frost]
+
+- The electric blanket is named in the infographic on CDC's frostbite page, not in the page's text. For hypothermia, CDC does list an electric blanket for warming the center of the body. [Frost, Hypo] So the ban is on using one to warm a frostbitten part.
 
 - No source read says what to do if the frostbitten part may freeze again before reaching a warm place.
 
