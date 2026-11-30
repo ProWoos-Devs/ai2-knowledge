@@ -13,7 +13,7 @@ ai-2 knowledge export food-without-power --manifest manifest.yml -o food-without
 
 ## Measured
 
-Built on 2026-11-30 with ai-2 0.31.0: 16 documents, 119 parts. An outside question set, written by someone who had seen only the title, one sentence on who it is for and the list of topic titles, searched with `ai-2 doc search` on the built Knowledge Pack. All 20 questions were kept and none was changed: top-1 13/20, top-3 17/20.
+Revision 2, built on 2026-11-30 with ai-2 0.32.0: 16 documents, 120 parts. An outside question set, written by someone who had seen only the title, one sentence on who it is for and the list of topic titles, searched with `ai-2 doc search` on the built Knowledge Pack. All 20 questions were kept and none was changed: top-1 13/20, top-3 17/20, the same as revision 1.
 
 Not in the top three: "how do i sterilise a dummy with no electricity" (the sources read do not cover sterilizing), "power out 6 hours are eggs milk and leftovers still good" and "hard cheese and butter after a day with no power", which both belong to Refrigerator food. Found second: the questions on garden vegetables under floodwater, ice cream that melted and froze again, how long the refrigerator stays cold, and ice in the freezer.
 
@@ -23,7 +23,7 @@ The same as First Aid and Water and Sanitation.
 
 - One situation per file, first line the title, then the search terms people would type.
 - Every topic says "Written from USDA, FoodSafety.gov and CDC sources. Not reviewed by a food safety specialist." and, on the next line, "Last reviewed:" with the date the topic was last checked against its sources. Each instruction cites its source in square brackets.
-- The FoodSafety.gov chart (reviewed 2024) wins a conflict with the older USDA page (2013), and the topic notes the difference. The USDA and CDC bleach solutions differ by about three times in strength; both are given as their source states them. On formula cans after a flood, the topic on babies follows the CDC formula page (2026) over the USDA page and notes the difference. If no source covers a case, the topic says so and nothing is added.
+- The FoodSafety.gov chart (reviewed 2024) wins a conflict with the older USDA page (2013), and the topic notes the difference. The USDA and CDC bleach solutions differ by about three times in strength; both are given as their source states them. Where two sources give different guidance, as USDA and the CDC formula page do on formula cans after a flood, the topic gives both, each with its source. If no source covers a case, the topic says so and nothing is added.
 - Metric figures come first. Where the source gives only US units, the conversion is ours and the topic says so.
 - Every topic has a section for when help is delayed or cannot be reached.
 - Search shows passages of about 110 words, so a passage can lack a warning from elsewhere in its topic. A number opens the whole topic.

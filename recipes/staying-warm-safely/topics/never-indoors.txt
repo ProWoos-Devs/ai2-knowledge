@@ -3,7 +3,7 @@ Never use these indoors
 Search terms: can I use a barbecue inside, charcoal indoors, camping stove inside, gas oven for heat, heat the house with the cooker, generator in the garage, car running in garage, chemical heater, brazier, unsafe heating.
 
 Written from CDC, U.S. Fire Administration and CPSC sources. Not reviewed by a fire safety or health specialist.
-Last reviewed: 2026-11-27
+Last reviewed: 2026-11-30
 
 For: What must never be burned or run inside the home
 
@@ -70,10 +70,10 @@ WHERE SOURCES DIFFER OR ARE SILENT
 
 - Never burn charcoal indoors, in a brazier or in anything else. [CO] For a brazier burning wood or other fuel, the sources give no separate rule. CDC's line covers burning anything on a stove or in a fireplace that is not vented; that it also covers such a brazier is our reading.
 
-- Never use a portable gas camping stove indoors, even for a few minutes. CDC gives no exception for short use. [CO]
+- Camping equipment: the sources differ, and both are given. CDC says never to use a portable gas camp stove indoors, with no exception, not even for a few minutes. [CO] CPSC says never to use portable fuel-burning camping equipment inside a home, garage, vehicle or tent unless it is specifically designed for use in an enclosed space and comes with instructions for using it safely there. [Fact]
 
 LEFT OFF THIS TOPIC
 
 - Cooking with no power. Not in these sources beyond what is above.
 
-Source: CDC, Carbon Monoxide (CO) Poisoning Basics, 2026 (CO); CDC, Safety Guidelines: During and After a Winter Storm, 2026 (Storm); CDC, Preparing for a Winter Storm, 2026 (Prepare); CDC, Preventing Hypothermia, 2026 (Hypo); CDC, Preventing Frostbite, 2026 (Frost); U.S. Fire Administration, Heating Fire Safety, 2023 (USFA); U.S. Consumer Product Safety Commission, Carbon Monoxide (CPSC).
+Source: CDC, Carbon Monoxide (CO) Poisoning Basics, 2026 (CO); CDC, Safety Guidelines: During and After a Winter Storm, 2026 (Storm); CDC, Preparing for a Winter Storm, 2026 (Prepare); CDC, Preventing Hypothermia, 2026 (Hypo); CDC, Preventing Frostbite, 2026 (Frost); U.S. Fire Administration, Heating Fire Safety, 2023 (USFA); U.S. Consumer Product Safety Commission, Carbon Monoxide (CPSC); U.S. Consumer Product Safety Commission, Carbon Monoxide Fact Sheet (Fact).
