@@ -3,7 +3,7 @@ Generators
 Search terms: generator, portable generator, where to put the generator, how far from the house, generator exhaust, run a generator safely, generator in garage, extension cord, generator rain.
 
 Written from CDC, U.S. Fire Administration and CPSC sources. Not reviewed by a fire safety or health specialist.
-Last reviewed: 2026-11-27
+Last reviewed: 2026-11-30
 
 For: Running a portable generator during a power cut
 
@@ -17,17 +17,21 @@ WHAT TO DO
 
 1. Run it outside only, in the open air, more than 6.1 meters (20 feet) from any window, door or vent, your own or a neighbor's [CO, Storm], and at least that far from any home. [CPSC]
 
-2. Point the exhaust away from homes. [CPSC]
+2. Point the exhaust away from your home and from the entrances of other buildings. [CPSC, Winter]
 
-3. Keep it where rain and snow will not reach it, but still in the open air and at the same distance. Do not bring it into an enclosed space to keep it dry. [Storm, CO, CPSC]
+3. Close the windows, and seal the vent openings, that are near the generator or in the path of its exhaust. [Winter]
 
-4. Plug appliances into it with separate heavy-duty extension cords made for outdoor use. [Storm]
+4. Keep it where rain and snow will not reach it, but still in the open air and at the same distance. Do not bring it into an enclosed space to keep it dry. [Storm, CO, CPSC]
 
-5. Use a carbon monoxide alarm with a battery, or battery backup, in the home while it runs. [CO, Storm]
+5. Plug appliances into it with separate heavy-duty extension cords made for outdoor use. [Storm]
+
+6. Use a carbon monoxide alarm with a battery, or battery backup, in the home while it runs. [CO, Storm]
 
 DO NOT
 
-- Do not run it inside the home, the basement or the garage, even with doors and windows open. [CO, CPSC, Storm]
+- Do not run it inside the home, the basement, a crawlspace, the garage, a shed or any other enclosed space, even with doors and windows open. [CO, CPSC, Storm, Winter]
+
+- Do not run it on a porch or in a carport. That is too close to the home. [Winter]
 
 - Do not use the generator or the appliances if they are wet. [Storm]
 
@@ -57,10 +61,10 @@ WHERE SOURCES DIFFER OR ARE SILENT
 
 - CDC's carbon monoxide page says "more than 20 feet" from windows, doors and vents; CPSC and CDC's winter page say "at least 20 feet". 20 feet is 6.096 meters. "More than 6.1 meters" is our own rounding, a little farther than 20 feet.
 
-- Our reading is that a shed or other enclosed space is not open air, and the sources rule out garages. [CO, CPSC] No source read names carports or porches, or says how to build a cover against rain and snow.
+- CPSC's winter safety notice is the source that names sheds, crawlspaces, porches and carports. [Winter] No source read says how to build a cover against rain and snow. CPSC says to follow the generator maker's instructions on electric shock in bad weather, which may mean a noncombustible tent made for generators, or waiting until the rain or snow has passed. [Winter]
 
 LEFT OFF THIS TOPIC
 
 - Refueling and fuel storage beyond keeping petrol out of the home. Not in these sources.
 
-Source: CDC, Carbon Monoxide (CO) Poisoning Basics, 2026 (CO); CDC, Safety Guidelines: During and After a Winter Storm, 2026 (Storm); CDC, Preparing for a Winter Storm, 2026 (Prepare); CDC, Preventing Hypothermia, 2026 (Hypo); CDC, Preventing Frostbite, 2026 (Frost); U.S. Fire Administration, Heating Fire Safety, 2023 (USFA); U.S. Consumer Product Safety Commission, Carbon Monoxide (CPSC).
+Source: CDC, Carbon Monoxide (CO) Poisoning Basics, 2026 (CO); CDC, Safety Guidelines: During and After a Winter Storm, 2026 (Storm); CDC, Preparing for a Winter Storm, 2026 (Prepare); CDC, Preventing Hypothermia, 2026 (Hypo); CDC, Preventing Frostbite, 2026 (Frost); U.S. Fire Administration, Heating Fire Safety, 2023 (USFA); U.S. Consumer Product Safety Commission, Carbon Monoxide (CPSC); U.S. Consumer Product Safety Commission, Winter Weather Safety Tips, 2026 (Winter).

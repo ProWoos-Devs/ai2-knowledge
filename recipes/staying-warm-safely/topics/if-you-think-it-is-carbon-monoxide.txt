@@ -3,7 +3,7 @@ If you think it is carbon monoxide
 Search terms: carbon monoxide poisoning what to do, CO alarm going off, alarm beeping, headache and dizzy near heater, someone passed out near generator, fumes in the house, get out, fresh air.
 
 Written from CDC, U.S. Fire Administration and CPSC sources. Not reviewed by a fire safety or health specialist.
-Last reviewed: 2026-11-27
+Last reviewed: 2026-11-30
 
 For: When someone may be breathing carbon monoxide, or a carbon monoxide alarm sounds
 
@@ -12,23 +12,33 @@ Not for: Preventing it. See Carbon monoxide and Never use these indoors.
 USE THIS TOPIC WHEN
 
 - People have a headache, dizziness, weakness, sickness, vomiting, chest pain, sleepiness or confusion while something burns fuel indoors or nearby [CO, CPSC]
-- A carbon monoxide alarm sounds. Treating the alarm as a reason to suspect poisoning is our reading; the sources say to install alarms but not what to do when one sounds.
+- A carbon monoxide alarm sounds. Never ignore it. It is warning of a danger that can kill. [Fact]
 
 WHAT TO DO
 
-1. Get everyone outside into fresh air at once. [CPSC]
+1. Get everyone outside into fresh air at once. Do not try to find where the carbon monoxide is coming from. [CPSC, Fact]
 
-2. Then, from outside, get emergency help. [CPSC]
+2. Then, from outside, call the emergency services or the fire service. [CPSC, Fact] If people feel ill and no alarm has sounded, CPSC says to make the call from a neighbor's home. [Fact]
 
-3. Once they are in fresh air, if a person does not respond, see "Not responding and not breathing normally" or "Not responding, but breathing normally" in the First Aid Knowledge Pack.
+3. Count heads, to check that everyone is out. [Fact]
+
+4. Do not go back in until the emergency responders say you may. You could lose consciousness and die inside. [Fact]
+
+5. Anyone with symptoms should get to a doctor at once and say that carbon monoxide is suspected. [Fact]
+
+6. Once they are in fresh air, if a person does not respond, see "Not responding and not breathing normally" or "Not responding, but breathing normally" in the First Aid Knowledge Pack.
 
 DO NOT
 
-- Do not stay inside to find the cause first. CPSC says get outside to fresh air immediately. [CPSC]
+- Do not stay inside to find the cause first. CPSC says get outside to fresh air immediately. [CPSC, Fact]
+
+- Do not use an appliance that was found to be the cause until trained people have serviced it. [Fact]
 
 IF THINGS CHANGE
 
-- Feeling better outside does not tell you when it is safe to go back in. No source read says when it is.
+- Feeling better outside does not tell you it is safe to go back in. Wait for the emergency responders to say so. [Fact]
+
+- If you are allowed back in and the alarm sounds again within 24 hours, do steps 1 to 4 again, and have a qualified technician check everything in the home that burns fuel. Check too that no vehicle is running, or was running, in an attached garage or right beside the home. [Fact]
 
 WITH NO SUPPLIES
 
@@ -40,7 +50,7 @@ ALTERNATIVES USING WHAT IS AVAILABLE
 
 IF HELP IS DELAYED OR CANNOT BE REACHED
 
-- CPSC gives only the two steps above, fresh air and then emergency help. [CPSC] No source read covers what to do when no help can come, or how to keep people warm once they are outside. Staying in fresh air is our reading. Watch for the signs in Hypothermia and Frostbite.
+- CPSC's steps depend on the emergency responders: they are the ones who say when it is safe to go back in. [Fact] No source read covers what to do when no help can come, how to tell without them that the home is safe again, or how to keep people warm once they are outside. Staying in fresh air is our reading. Watch for the signs in Hypothermia and Frostbite.
 
 WHAT HAS NO EFFECTIVE SUBSTITUTE
 
@@ -48,16 +58,16 @@ WHAT HAS NO EFFECTIVE SUBSTITUTE
 
 WHERE SOURCES DIFFER OR ARE SILENT
 
-- Only CPSC gives the two steps above. The CDC page does not say what to do when poisoning is suspected.
+- The steps come from CPSC's two pages. The CDC page does not say what to do when poisoning is suspected.
 
-- No source read says when the home is safe again, or how to air it out.
+- CPSC says not to go back in until the emergency responders give permission. [Fact] No source read says how to air the home out, or how to judge it safe when no responders can come.
 
 - CDC and CPSC do not say how to get someone out of a space full of fumes. First Aid's Start here says not to go into a closed space with bad air if you cannot make it safe.
 
-- No source read says whether to turn off the device on the way out. CPSC says to get outside immediately.
+- No source read says whether to turn off the device on the way out. CPSC says to get outside immediately and not to look for the source. [CPSC, Fact]
 
 LEFT OFF THIS TOPIC
 
 - Medical treatment. Not in these sources.
 
-Source: CDC, Carbon Monoxide (CO) Poisoning Basics, 2026 (CO); CDC, Safety Guidelines: During and After a Winter Storm, 2026 (Storm); CDC, Preparing for a Winter Storm, 2026 (Prepare); CDC, Preventing Hypothermia, 2026 (Hypo); CDC, Preventing Frostbite, 2026 (Frost); U.S. Fire Administration, Heating Fire Safety, 2023 (USFA); U.S. Consumer Product Safety Commission, Carbon Monoxide (CPSC).
+Source: CDC, Carbon Monoxide (CO) Poisoning Basics, 2026 (CO); CDC, Safety Guidelines: During and After a Winter Storm, 2026 (Storm); CDC, Preparing for a Winter Storm, 2026 (Prepare); CDC, Preventing Hypothermia, 2026 (Hypo); CDC, Preventing Frostbite, 2026 (Frost); U.S. Fire Administration, Heating Fire Safety, 2023 (USFA); U.S. Consumer Product Safety Commission, Carbon Monoxide (CPSC); U.S. Consumer Product Safety Commission, Carbon Monoxide Fact Sheet (Fact).

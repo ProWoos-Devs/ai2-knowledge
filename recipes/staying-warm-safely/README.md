@@ -31,9 +31,14 @@ The same as First Aid and Water and Sanitation.
 | Storm | CDC, Safety Guidelines: During & After a Winter Storm, 2026-08-25, https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html | 2026-11-27 |
 | Prepare | CDC, Preparing for a Winter Storm, 2026-11-19, https://www.cdc.gov/winter-weather/safety/index.html | 2026-11-27 |
 | Hypo | CDC, Preventing Hypothermia, 2026-08-25, https://www.cdc.gov/winter-weather/prevention/index.html | 2026-11-27 |
-| Frost | CDC, Preventing Frostbite, 2026-08-25, https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html | 2026-11-27 |
+| Frost | CDC, Preventing Frostbite, 2026-08-25, https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html , with the infographic linked from it (read 2026-11-30) | 2026-11-27 |
 | USFA | U.S. Fire Administration, Heating Fire Safety, last reviewed 2023-05-04, https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/heating/ | 2026-11-27 |
 | CPSC | U.S. Consumer Product Safety Commission, Carbon Monoxide, no date shown, https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center | 2026-11-27 |
+| Fact | U.S. Consumer Product Safety Commission, Carbon Monoxide Fact Sheet, no date shown, https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet | 2026-11-30 |
+| Winter | U.S. Consumer Product Safety Commission, CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning, 2026-03-16, https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning | 2026-11-30 |
+| Sleep | CDC, Providing Care for Babies to Sleep Safely, 2024-09-17, https://www.cdc.gov/sudden-infant-death/sleep-safely/index.html | 2026-11-30 |
+
+Fact, Winter and Sleep were added on 2026-11-30 and are used only where a topic cites them: Fact in the alarm and carbon monoxide response topics, Winter in the generator topic, Sleep in the topic on babies. The other topics have not been compared with them.
 
 Reuse: all are works of the United States government. The topics are in our own words and cite them, as with Looking After a Laptop.
 
