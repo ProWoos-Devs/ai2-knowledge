@@ -13,7 +13,7 @@ ai-2 knowledge export food-without-power --manifest manifest.yml -o food-without
 
 ## Measured
 
-Built on 2026-11-30 with ai-2 0.31.0: 16 documents, 119 parts. An outside question set, written by someone who had seen only the title, one sentence on who it is for and the list of topic titles, searched with `ai-2 doc search` on the built Knowledge Pack. All 20 questions were kept and none was changed: top-1 13/20, top-3 17/20.
+Revision 2, built on 2026-11-30 with ai-2 0.32.0: 16 documents, 120 parts. An outside question set, written by someone who had seen only the title, one sentence on who it is for and the list of topic titles, searched with `ai-2 doc search` on the built Knowledge Pack. All 20 questions were kept and none was changed: top-1 13/20, top-3 17/20, the same as revision 1.
 
 Not in the top three: "how do i sterilise a dummy with no electricity" (the sources read do not cover sterilizing), "power out 6 hours are eggs milk and leftovers still good" and "hard cheese and butter after a day with no power", which both belong to Refrigerator food. Found second: the questions on garden vegetables under floodwater, ice cream that melted and froze again, how long the refrigerator stays cold, and ice in the freezer.
 
