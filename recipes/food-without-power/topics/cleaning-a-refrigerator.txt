@@ -3,7 +3,7 @@ Cleaning a refrigerator that smells
 Search terms: fridge smells, freezer smell after power cut, rotten food smell, clean the fridge, odor, mildew, baking soda, vinegar, coffee grounds.
 
 Written from USDA, FoodSafety.gov and CDC sources. Not reviewed by a food safety specialist.
-Last reviewed: 2026-11-27
+Last reviewed: 2026-11-30
 
 For: A refrigerator or freezer that smells after food spoiled in it
 
@@ -31,7 +31,11 @@ DO NOT
 
 IF THINGS CHANGE
 
-- If the smell remains after cleaning, leave the empty refrigerator or freezer open to air for several days, or put fresh coffee grounds or baking soda loosely in a large shallow container on the bottom. [USDA]
+- If the smell remains after the washing, the bleach rinse and the 15 minutes with the door open, try any or all of these: [USDA]
+- Wipe the inside with equal parts of vinegar and water, to destroy mildew.
+- Leave the door open and let it air for several days.
+- Fill the refrigerator and freezer with rolled newspaper and keep the door closed for several days. Then take the newspaper out and clean with vinegar and water.
+- Put fresh coffee grounds or baking soda loosely in a large shallow container on the bottom.
 
 - If the smell still remains, the refrigerator may need to be thrown out. [USDA]
 
@@ -41,7 +45,7 @@ WITH NO SUPPLIES
 
 ALTERNATIVES USING WHAT IS AVAILABLE
 
-- Baking soda or coffee grounds. [USDA]
+- Vinegar and water, rolled newspaper, baking soda or coffee grounds. [USDA]
 
 - If you use a commercial odor product, follow its label. [USDA]
 
@@ -56,8 +60,6 @@ WHAT HAS NO EFFECTIVE SUBSTITUTE
 WHERE SOURCES DIFFER OR ARE SILENT
 
 - Only USDA covers this. The metric figures are our own conversion.
-
-- USDA also lists wiping the inside with equal parts vinegar and water, and filling it with rolled newspaper for several days and then cleaning with vinegar and water. We left those out because the same surfaces were just rinsed with bleach, and the sources read do not say whether vinegar may follow bleach. That choice is ours.
 
 - Neither source says how strong the bleach is; both were written for United States household bleach. See the Water and Sanitation Knowledge Pack for reading the strength on a bleach label.
 

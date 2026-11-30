@@ -1,13 +1,13 @@
 Babies: formula, bottles and pacifiers
 
-Search terms: baby formula after power cut, opened formula, infant milk, baby bottle, nipple, teat, pacifier, dummy, soother, flood, feeding a baby with no power.
+Search terms: baby formula after power cut, opened formula, infant milk, formula can in a flood, baby bottle, nipple, teat, pacifier, dummy, soother, flood, fire, is the formula still good.
 
 Written from USDA, FoodSafety.gov and CDC sources. Not reviewed by a food safety specialist.
-Last reviewed: 2026-11-27
+Last reviewed: 2026-11-30
 
-For: Baby formula, bottles and pacifiers after a power cut, flood or fire
+For: Deciding what to keep and what to throw out of a baby's formula, bottles and pacifiers after a power cut, flood or fire
 
-Not for: Breastfeeding, which none of the sources read covers.
+Not for: Making up a feed when the water is not safe or the refrigerator is off. See Making baby formula in an emergency. Not for breastfeeding, which the sources read do not cover.
 
 USE THIS TOPIC WHEN
 
@@ -16,15 +16,15 @@ USE THIS TOPIC WHEN
 
 WHAT TO DO
 
-1. Opened formula that was kept in the refrigerator: throw it out after 4 hours in a refrigerator with no power and no other cold source, or if you know it was at 4 °C (40 °F) or above for more than 2 hours. [Chart, CDC] The chart's row covers refrigerated formula only. It gives no rule for a bottle once a feed has started, or for an opened tin of dry powder.
+1. Opened formula that was kept in the refrigerator: throw it out after 4 hours in a refrigerator with no power and no other cold source, or if you know it was at 4 °C (40 °F) or above for more than 2 hours. [Chart, CDC] The chart's row covers refrigerated formula only. For a bottle that has been made up or started, see Making baby formula in an emergency.
 
 2. Throw out formula in cardboard boxes that floodwater touched. [USDA, CDC]
 
 3. Throw out baby bottle nipples (teats) and pacifiers (dummies, soothers) that floodwater may have touched. There is no way to clean them safely. [USDA, CDC]
 
-4. Concentrated formula in an all-metal can that was washed, sanitized and dried after a flood must be mixed with clean drinking water. See Saving cans and pouches after a flood. [USDA]
+4. Throw out formula cans that were exposed to unsafe water, or that have dents, rust spots, puffy ends or a broken seal. [Formula] USDA allows undamaged all-metal cans to be saved after a flood; see WHERE SOURCES DIFFER OR ARE SILENT.
 
-5. Throw out any formula in a damaged can, or in a container with a screw cap, snap lid or other non-waterproof closure, that floodwater may have reached. [USDA, CDC]
+5. Throw out any formula in a container with a screw cap, snap lid or other non-waterproof closure that floodwater may have reached. [USDA, CDC]
 
 DO NOT
 
@@ -38,11 +38,11 @@ IF THINGS CHANGE
 
 WITH NO SUPPLIES
 
-- No source read covers making formula when there is no safe water. Use clean drinking water to mix concentrated formula. [USDA] The Water and Sanitation Knowledge Pack covers making water safe, and its topic What treatment cannot remove says which water no treatment makes safe.
+- If the formula in the home had to be thrown out, see Making baby formula in an emergency for what CDC says is safest to feed.
 
 ALTERNATIVES USING WHAT IS AVAILABLE
 
-- Undamaged, waterproof all-metal cans of formula can be washed, sanitized, dried and used as soon as possible. See Saving cans and pouches after a flood. [USDA] A tin with a plastic lid is not all-metal; that note is ours.
+- Ready-to-feed formula is a sterile liquid and needs no water. CDC calls it the safest choice in an emergency. [Formula]
 
 IF HELP IS DELAYED OR CANNOT BE REACHED
 
@@ -50,14 +50,16 @@ IF HELP IS DELAYED OR CANNOT BE REACHED
 
 WHAT HAS NO EFFECTIVE SUBSTITUTE
 
-- Clean drinking water for mixing formula. [USDA]
+- Safe water for mixing powdered or concentrated formula. [USDA, Formula]
 
 WHERE SOURCES DIFFER OR ARE SILENT
 
-- No source read says how long unopened formula keeps without power, or how to clean bottles. They are not covered here.
+- Formula cans after a flood. USDA says undamaged, waterproof all-metal cans, formula included, can be washed, sanitized, dried and used, with concentrated formula mixed with clean drinking water. [USDA] CDC's formula page says to throw away formula cans that were exposed to unsafe water. [Formula] This topic follows the CDC formula page, because it is the newer one and is written about formula. That choice is ours.
+
+- No source read says how long unopened formula keeps without power, or how long an opened tin of dry powder keeps.
 
 LEFT OFF THIS TOPIC
 
 - Keeping babies warm. See the Staying Warm Safely Knowledge Pack.
 
-Source: USDA Food Safety and Inspection Service, Keep Your Food Safe During Emergencies, last updated 2013 (USDA); FoodSafety.gov, Food Safety During Power Outage charts, reviewed 2024 (Chart); CDC, Keep Food Safe After a Disaster or Emergency, 2025 (CDC).
+Source: USDA Food Safety and Inspection Service, Keep Your Food Safe During Emergencies, last updated 2013 (USDA); FoodSafety.gov, Food Safety During Power Outage charts, reviewed 2024 (Chart); CDC, Keep Food Safe After a Disaster or Emergency, 2025 (CDC); CDC, Prepare and Store Powdered Infant Formula in an Emergency, 2026 (Formula).
