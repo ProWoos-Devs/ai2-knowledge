@@ -1,0 +1,17 @@
+id: camino-del-cid-vivar-burgos
+title: "Camino del Cid: Vivar del Cid to Burgos"
+version: "2026-11-28"
+revision: 1
+languages: [en]
+license: CC-BY-4.0
+attribution: "Original AI-2 route summaries, CC BY 4.0. Itinerary facts from Consorcio Camino del Cid (www.caminodelcid.org). Stage guides credit UTM Desarrollos. License for the summaries: https://creativecommons.org/licenses/by/4.0/."
+modified: "Stage facts summarized in English for offline search. The 1.14 km difference is calculated from the two published web distances. Tracks, maps and guide prose are not included."
+sources:
+  - file: walking-vivar-burgos.txt
+    title: "Consorcio Camino del Cid, El Destierro, senderismo, stage 1"
+    url: https://www.caminodelcid.org/rutas/el-destierro-senderismo-511618
+    retrieved: "2026-11-28"
+  - file: road-cycling-vivar-burgos.txt
+    title: "Consorcio Camino del Cid, El Destierro, cicloturismo, stage 1"
+    url: https://www.caminodelcid.org/rutas/el-destierro-cicloturismo-516118
+    retrieved: "2026-11-28"
