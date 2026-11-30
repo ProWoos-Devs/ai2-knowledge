@@ -1,26 +1,48 @@
 Road cycling from Vivar del Cid to Burgos on the Camino del Cid
 
+Search terms: road bike from Vivar del Cid to Burgos, by bicycle, cycling, how far, how many km, how long does it take, is the road busy, traffic, N-623, shoulder, cycle path into Burgos, El Destierro stage 1, shorter than walking, Quintanilla Vivar, Villatoro.
+
+Written for AI-2, for walkers and road cyclists. Not checked on the ground, and not reviewed by the Consorcio Camino del Cid.
+
 SHORT ANSWER
 
-By road bike, the published first stage of El Destierro from Vivar del Cid to Burgos is 11.88 km. The hiking stage between the same towns is 13.02 km, so the road cycling itinerary is 1.14 km shorter. The cycling itinerary passes through Quintanilla Vivar and Villatoro. Its stage guide describes asphalt and a cycle path option into Burgos.
+By road bike, the published first stage of El Destierro from Vivar del Cid to Burgos is 11.88 km. The walking stage between the same two places is 13.02 km, so the road cycling stage is 1.14 km shorter. It follows the N-623 road through Quintanilla Vivar and past Villatoro. The cycling guide rates the traffic on that road as high. It also shows a cycle path into Burgos as an option.
+
+TRAFFIC ON THE N-623
+
+The road cycling stage rides along the N-623, the main road between Burgos and Santander. The cycling guide of September 2019 describes it as a road of two lanes with a shoulder and a well-kept surface, and rates its traffic as high. This is the part of the stage that asks for the most care.
+
+THE CYCLE PATH INTO BURGOS
+
+The cycling guide shows an option that leaves the road. From the roundabout before Villatoro, a cycle path leads directly into Burgos. The guide describes it as signposted, with two lanes and a well-kept surface, and not shared with other users. It runs beside the last part of the stage.
+
+DISTANCE, CLIMB AND TIME
+
+The publisher's online listing gives 11.88 km, in three legs of 1.62 km, 4.63 km and 5.63 km. The cycling guide of September 2019 prints 11.8 km, 90 m of climbing in total, 70 m of descent, an estimated time of 1 hour and an easy difficulty. It describes the surface as asphalt and cycle path, and the stage as a line from one place to the other, not a loop.
 
 WHERE THE CYCLING STAGE STARTS
 
-The first point of the publisher's road cycling track in Vivar del Cid is at latitude 42.425099, longitude -3.678349.
+The stage starts in Vivar del Cid. The first point of the publisher's road cycling track is at latitude 42.425099, longitude -3.678349. The cycling guide leaves the village on the N-623 in the direction of Burgos.
 
-JOINING FROM A RAILWAY STATION
+THE WAY IN THREE LEGS
 
-Which railway station would you leave from? The published cycling stage starts in Vivar del Cid. This pack has no cycling route between a station and that starting point.
+Vivar del Cid to Quintanilla Vivar is 1.62 km on the N-623. Quintanilla Vivar to Villatoro is 4.63 km. On this leg the guide's diagram marks the turnings to Sotragero, to the monastery of Fresdelval and to the A-73 motorway with a cross. Villatoro to Burgos is 5.63 km, on the N-623 or on the cycle path.
 
-WHICH ROUTES THIS PACK COVERS
+WAYMARKS
 
-In Burgos province this pack covers one corridor, from Vivar del Cid to Burgos. It includes the published road cycling stage and the walking stage.
+The cycling guide of September 2019 gives the waymarking of this stage as planned, which means it was not yet in place then. This Knowledge Pack does not know whether it is in place now.
 
 PLACE NAMES IN THE ITINERARY
 
-The publisher lists Vivar del Cid (place 520222), Quintanilla Vivar (565922), Villatoro (566522) and Burgos (333322). Its locality directory records Quintanilla Morocisla as the former name of Quintanilla Vivar. Villatoro is a neighbourhood of Burgos city.
+The publisher lists Vivar del Cid (place 520222), Quintanilla Vivar (565922), Villatoro (566522) and Burgos (333322). Its locality directory records Quintanilla Morocisla as the former name of Quintanilla Vivar. Villatoro is a neighborhood of Burgos city.
 
-SOURCES
+ON FOOT INSTEAD
 
-Consorcio Camino del Cid, El Destierro, online road cycling and walking itineraries, stage 1, for the distance comparison. The September 2019 road cycling guide describes the surface on page 3. The road cycling GPX version 6 identifies the starting point.
-Last reviewed: 2026-11-28
+The walking stage between the same two places is 13.02 km and follows paths and cycle paths, not the N-623. See the topic "Walking from Vivar del Cid to Burgos on the Camino del Cid".
+
+LEFT OFF THIS TOPIC
+
+This topic has no map and no track, and it has no way from a railway station or a bus stop to the start in Vivar del Cid. It names no bicycle shops. The cycling guide dates from September 2019, so the road, the cycle path and the waymarks may have changed.
+
+Source: Consorcio Camino del Cid, El Destierro, online road cycling and walking itineraries, stage 1 (distances and legs); road cycling guide of El Destierro, September 2019, page 3 (the road, its traffic, the cycle path, climb and time); road cycling track, version 6 (starting point).
+Last reviewed: 2026-11-29

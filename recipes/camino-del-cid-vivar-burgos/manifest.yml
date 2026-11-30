@@ -1,17 +1,25 @@
 id: camino-del-cid-vivar-burgos
 title: "Camino del Cid: Vivar del Cid to Burgos"
-version: "2026-11-28"
-revision: 1
+version: "2026-11-30"
+revision: 2       # raise this for every rebuild you publish, and mirror it in the catalog entry
 languages: [en]
-license: CC-BY-4.0
-attribution: "Original AI-2 route summaries, CC BY 4.0. Itinerary facts from Consorcio Camino del Cid (www.caminodelcid.org). Stage guides credit UTM Desarrollos. License for the summaries: https://creativecommons.org/licenses/by/4.0/."
-modified: "Stage facts summarized in English for offline search. The 1.14 km difference is calculated from the two published web distances. Tracks, maps and guide prose are not included."
+license: MIT
+attribution: "Written for AI-2, in its own words, from what the Consorcio Camino del Cid publishes at www.caminodelcid.org. The two stage guides are credited to UTM Desarrollos. Neither wrote or endorsed it. MIT licensed, like the rest of the project."
+modified: "Written as a route reference, cut into parts and embedded for search by AI-2. The 1.14 km difference is our own subtraction of the two published distances. Tracks, maps and the guides' own text are not included."
 sources:
+  - file: start-here.txt
+    title: "Consorcio Camino del Cid, El Destierro, senderismo, stage 1"
+    url: https://www.caminodelcid.org/rutas/el-destierro-senderismo-511618
+    retrieved: "2026-11-29"
+  - file: about-this-pack.txt
+    title: "Consorcio Camino del Cid, El Destierro, senderismo, stage 1"
+    url: https://www.caminodelcid.org/rutas/el-destierro-senderismo-511618
+    retrieved: "2026-11-29"
   - file: walking-vivar-burgos.txt
     title: "Consorcio Camino del Cid, El Destierro, senderismo, stage 1"
     url: https://www.caminodelcid.org/rutas/el-destierro-senderismo-511618
-    retrieved: "2026-11-28"
+    retrieved: "2026-11-29"
   - file: road-cycling-vivar-burgos.txt
     title: "Consorcio Camino del Cid, El Destierro, cicloturismo, stage 1"
     url: https://www.caminodelcid.org/rutas/el-destierro-cicloturismo-516118
-    retrieved: "2026-11-28"
+    retrieved: "2026-11-29"

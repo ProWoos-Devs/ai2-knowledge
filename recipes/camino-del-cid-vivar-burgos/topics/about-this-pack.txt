@@ -1,0 +1,35 @@
+About the Camino del Cid: Vivar del Cid to Burgos Knowledge Pack
+
+Search terms: about this Knowledge Pack, who wrote it, sources, how old is the information, is this reviewed, report a mistake, license.
+
+Written for AI-2, for walkers and road cyclists. Not checked on the ground, and not reviewed by the Consorcio Camino del Cid.
+
+WHERE THE TOPICS COME FROM
+
+The topics were written for AI-2, in its own wording, from what the Consorcio Camino del Cid publishes at www.caminodelcid.org, read on 29 November 2026:
+
+- The online walking and road cycling listings of El Destierro, stage 1, for the distances.
+- The walking guide of El Destierro, September 2019 edition, page 4, for the way, the surfaces, the climb and the estimated time.
+- The road cycling guide of El Destierro, September 2019 edition, page 3, for the road, its traffic and the cycle path.
+- The walking and road cycling tracks, only for the first point of each.
+- The locality pages of Vivar del Cid, Quintanilla Vivar, Villatoro and Burgos.
+
+The two guides are credited to UTM Desarrollos. The Consorcio Camino del Cid did not write or endorse this Knowledge Pack.
+
+WHAT WAS NOT CHECKED
+
+Nobody walked or rode the stage to write these topics. No guide, walker or cyclist who knows the stage has reviewed them. The two guides date from September 2019, and roads, cycle paths and waymarks may have changed since then. Where a topic repeats a guide, it says so.
+
+THE 1.14 KM DIFFERENCE
+
+The publisher gives 13.02 km on foot and 11.88 km by road bike. The difference of 1.14 km is our own subtraction of those two figures.
+
+WRITTEN SO IT DOES NOT GO OUT OF DATE
+
+This Knowledge Pack will be read on computers that may never connect to the Internet, so it cannot be corrected once it is there. It leaves out what changes often, such as places to sleep and eat, shops, opening hours, prices, transport and the number of people living in each place. There are no telephone numbers here, or in any Knowledge Pack.
+
+FOUND A MISTAKE, OR SOMETHING MISSING?
+
+Tell us at https://github.com/ProWoos-Devs/ai2-knowledge/issues , or change the topic yourself and open a pull request; the topics are plain text files in the folder recipes/camino-del-cid-vivar-burgos/topics/ of the same repository. Say which topic and what is wrong. A correction reaches this Knowledge Pack in its next revision.
+
+Last reviewed: 2026-11-29
