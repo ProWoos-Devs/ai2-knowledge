@@ -23,7 +23,7 @@ The same as First Aid and Water and Sanitation.
 
 - One situation per file, first line the title, then the search terms people would type.
 - Every topic says "Written from CDC, U.S. Fire Administration and CPSC sources. Not reviewed by a fire safety or health specialist." and, on the next line, "Last reviewed:" with the date the topic was last checked against its sources. Each instruction cites its source in square brackets.
-- Where sources differ, the topic says so. If no source covers a case, the topic says so and nothing is added.
+- Where sources give different guidance, the topic gives both, each with its source. If no source covers a case, the topic says so and nothing is added.
 - Meters and degrees Celsius come first. The sources give feet and Fahrenheit, so the conversions are ours: 20 feet is given as more than 6.1 meters, 3 feet as at least 1 meter, 95 °F as 35 °C.
 - CPR is not taught here; the hypothermia topic points to the First Aid Knowledge Pack.
 - Every topic has a section for when help is delayed or cannot be reached.
@@ -44,7 +44,7 @@ The same as First Aid and Water and Sanitation.
 | Winter | U.S. Consumer Product Safety Commission, CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning, 2026-03-16, https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning | 2026-11-30 |
 | Sleep | CDC, Providing Care for Babies to Sleep Safely, 2024-09-17, https://www.cdc.gov/sudden-infant-death/sleep-safely/index.html | 2026-11-30 |
 
-Fact, Winter and Sleep were added on 2026-11-30 and are used only where a topic cites them: Fact in the alarm and carbon monoxide response topics, Winter in the generator topic, Sleep in the topic on babies. The other topics have not been compared with them.
+Fact, Winter and Sleep were added on 2026-11-30 and are used only where a topic cites them: Fact in the alarm, carbon monoxide response, heater and never-indoors topics, Winter in the generator topic, Sleep in the topic on babies. The other topics have not been compared with them.
 
 Reuse: all are works of the United States government. The topics are in our own words and cite them, as with Looking After a Laptop.
 

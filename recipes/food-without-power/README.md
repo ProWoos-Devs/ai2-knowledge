@@ -23,7 +23,7 @@ The same as First Aid and Water and Sanitation.
 
 - One situation per file, first line the title, then the search terms people would type.
 - Every topic says "Written from USDA, FoodSafety.gov and CDC sources. Not reviewed by a food safety specialist." and, on the next line, "Last reviewed:" with the date the topic was last checked against its sources. Each instruction cites its source in square brackets.
-- The FoodSafety.gov chart (reviewed 2024) wins a conflict with the older USDA page (2013), and the topic notes the difference. The USDA and CDC bleach solutions differ by about three times in strength; both are given as their source states them. On formula cans after a flood, the topic on babies follows the CDC formula page (2026) over the USDA page and notes the difference. If no source covers a case, the topic says so and nothing is added.
+- The FoodSafety.gov chart (reviewed 2024) wins a conflict with the older USDA page (2013), and the topic notes the difference. The USDA and CDC bleach solutions differ by about three times in strength; both are given as their source states them. Where two sources give different guidance, as USDA and the CDC formula page do on formula cans after a flood, the topic gives both, each with its source. If no source covers a case, the topic says so and nothing is added.
 - Metric figures come first. Where the source gives only US units, the conversion is ours and the topic says so.
 - Every topic has a section for when help is delayed or cannot be reached.
 - Search shows passages of about 110 words, so a passage can lack a warning from elsewhere in its topic. A number opens the whole topic.
