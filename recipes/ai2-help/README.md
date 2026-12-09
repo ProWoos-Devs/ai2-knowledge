@@ -28,7 +28,7 @@ The collection is indexed under another name than `ai2-help`, because a computer
 
 Revision 3 (2026-12-09): 22 documents, 203 parts, built on a 2011 laptop with ai-2 0.36.0 from the manual as it stood for ai-2 0.37.0.
 
-An outside question set of 20, counting a question as found when a document that holds its answer is among the results: first for 13, among the first three for 18. Revision 2, asked the same questions on the same computer the same day and counted the same way: 14 and 18. The three questions revision 3 does not find among the first three are whether the local AI works when the internet goes down, how to download another model, where its first three results name the setup's download but not the command, and whether GPU acceleration can be added later. They are candidates for topics of their own.
+An outside question set of 20, counting a question as found when a document that holds its answer is among the results: first for 13, among the first three for 18. Revision 2, asked the same questions on the same computer the same day and counted the same way: 13 and 18. The three questions revision 3 does not find among the first three are whether the local AI works when the internet goes down, how to download another model, where its first three results name the setup's download but not the command, and whether GPU acceleration can be added later. They are candidates for topics of their own.
 
 Eight questions about routes, written with the topics and so not an outside set ("What routes are available?", "how do I get directions without internet", "where is the route saved" and others): a routes topic or the Offline Routes page is first for 7 and among the first three for all 8.
 
