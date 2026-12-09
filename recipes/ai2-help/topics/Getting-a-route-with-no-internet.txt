@@ -1,0 +1,13 @@
+Getting a route between two places with no internet
+
+AI-2 can work out the way between two places with no internet connection: on foot, by bicycle or by car. The answer gives the distance, the time and every turn with the name of its street or path. It needs the map of the region on this computer, which is built once (see the topic on getting the map of a region).
+
+In AI-2 Chat, ask the way you would ask a person, in English, Spanish, German or Polish. The question needs "from ... to ..." with the two places and a word about going there, such as route, way, far, walk or drive. For example: How far is it from Helsinki to Espoo on foot? Write the names of the places as they are spelled, with a capital letter. Chat answers a route question with the routing engine and the map, never with the AI model, so the directions are not made up.
+
+Right after a route, a short question keeps the two places: "What if I cycle?" gives the same way by bicycle, "And back by car?" gives the way back by car, and "And from Vantaa?" gives a new start with the same end. A question about something else lets the route go.
+
+In a terminal the command is ai-2 route "FROM" "TO". It goes on foot unless you add --bike or --car. A place is a name from the map's list of places, or a point written as latitude and longitude, for example 60.1699,24.9384.
+
+Every route is saved twice in the folder ~/.local/share/ai2/routes/. One file is a GPX file, which a GPS device or a map app on a phone can open. The other is a picture of the route, an SVG file that Firefox opens: it shows the line of the way from A to B, a mark every few kilometers and the towns near it. The picture is a sketch of where the way runs. It is not a map, and the roads around the route are not on it.
+
+Every answer ends with the date of the map data. Roads change, so a route is only as current as that date. The route shows where roads and paths lead. It does not know about traffic, closed roads or the weather, and it does not say whether a road is safe.
