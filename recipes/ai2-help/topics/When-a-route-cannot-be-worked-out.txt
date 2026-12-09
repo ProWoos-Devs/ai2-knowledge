@@ -1,0 +1,17 @@
+When a route cannot be worked out
+
+The two places are in different regions. AI-2 works out a route only inside one map region. A route from a place in one region to a place in another, for example from London to Madrid, cannot be worked out, and building the map of the other region does not change that. Ask for a route inside one region instead.
+
+A place is outside every map on this computer. The answer says so and gives the command that builds the map of its region, for example ai-2 maps build europe/finland. Build it, which needs the internet once, and ask again.
+
+No map is on this computer yet. A question about a route between two towns still gets an answer: it names the region to build. Run ai-2 maps list to see which maps are installed.
+
+Several places share one name. AI-2 lists them and asks which one you mean. To say it at once, add the province or region after a comma, for example "Springfield, Illinois". When one town is at least ten times larger than every other place of that name, AI-2 takes the large one and says how to ask for another.
+
+Chat did not take the question as a route. In AI-2 Chat a route question needs "from ... to ...", the exact names of the two places, best written with a capital letter, and a word about going there, such as route, far, walk or drive. A misspelled name is not taken as a place, and the question then goes to the Knowledge Packs and the AI model, whose answer about roads cannot be trusted. In a terminal, ai-2 route also lists the places whose names begin with what you typed, so you can pick the right one.
+
+A village does not appear. The list of the world's towns that AI-2 uses when no map is installed holds towns with at least 1,000 people. A smaller place is found once the map of its region is built, because each map brings its own list of towns, villages and other named places.
+
+A place is cut off inside another region. A village whose roads all leave the region's map cannot be reached, and the answer says why.
+
+The routing engine is not installed. The answer says so and gives the command: ai-2 install ai2-valhalla.

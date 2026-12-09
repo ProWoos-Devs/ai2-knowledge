@@ -4,11 +4,13 @@ AI-2's own documentation as a knowledge pack, so a machine with no working netwo
 
 ## What goes in
 
-- the wiki pages, as published (`000/wiki/*.md` in the AI-2 workspace, or the public wiki)
+- the wiki pages, as published (`manual/*.md` in the ai-2 repository, which the public wiki is a copy of)
 - the project README
 - the task topics in `topics/`, which cover what the wiki states only as a row in a command table
 
 That last part is the lesson from the first measurement. Two questions, "how can I make AI-2 use a stronger computer on my home network?" and "how do I stop the AI when I want the memory back?", both failed against the wiki alone: the answers existed only as table rows, and a row inside a 110-word part does not stand out to a question asked in plain words. Written as topics, both are found first.
+
+Three topics cover routes with no internet: how to ask for one, how to get the map of a region and see which maps are installed, and what to do when a route cannot be worked out. They were written after "What routes are available?" in AI-2 Chat found nothing in this Knowledge Pack and was answered from the model's memory, wrongly. They are in no published revision yet; the next rebuild carries them.
 
 ## Rebuilding
 

@@ -1,0 +1,17 @@
+Getting the map of a region, and seeing which maps are on this computer
+
+A route with no internet needs the map of the region it lies in. AI-2 does not come with maps. You build the map of a region once on your own computer, and after that routes in that region need no internet.
+
+To see which maps are on this computer, which routes are available and how old their data is, run ai-2 maps list in a terminal. It lists the regions that are installed with the date of their map data. A route can be asked between any two places of one installed region.
+
+To find a region to build, run ai-2 maps available with a word of its name, for example ai-2 maps available finland. It lists the regions that match, each with its path, such as europe/finland. This list is part of AI-2, so it works with no internet.
+
+To build a region, run ai-2 maps build with its path, for example ai-2 maps build europe/finland. This step needs the internet, because it downloads the region's OpenStreetMap data, the place names of its country and the program that builds the map (38 MB). The first build also installs the routing engine, so it asks for your password once.
+
+Building takes a while, and the time and the memory it needs grow with the size of the region. On a laptop from 2011 with 4 GB of memory, a region with 81 MB of map data took four and a half minutes, and one with 199 MB took 15 minutes. If the computer runs low on memory the build stops by itself. What it downloaded is kept, so the same command goes on from there.
+
+A region that spans several countries needs --country with the two letters of the country whose place names go with it.
+
+To delete a map you no longer need, run ai-2 maps remove with its name, for example ai-2 maps remove finland.
+
+You do not have to know the name of the region in advance. Ask for a route to a town whose map is not on the computer, and the answer names the command that builds its region.
