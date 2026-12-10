@@ -1,0 +1,11 @@
+Having answers read aloud, and using AI-2 without sight
+
+AI-2 can speak its answers. In a terminal, run ai-2 chat --terminal --speak. Each answer is then read aloud, in English, Spanish or German, following the language of the system.
+
+For this the computer needs the speech programs, which are not installed until you ask for them. Run ai-2 accessibility setup once. It installs the screen reader Orca and the voice it speaks with, asks for your password once, turns on the desktop's support for assistive technology and starts Orca at your next login. The keys Super+Alt+S start or restart Orca. ai-2 accessibility shows what is set up.
+
+With a screen reader running, the AI-2 Chat entry of the menu opens the chat in the terminal by itself, because that chat prints whole sentences, one per line, which a screen reader follows well. The notice that updates are available is spoken too.
+
+Everything important in AI-2 runs in a terminal with plain lines of text: the setup, the chat, the checks and the updates. So an AI-2 computer can also be used from another computer over SSH, with the screen reader of that computer.
+
+Two limits. Installing AI-2 needs a sighted person once, because the installer cannot be read by a screen reader; after the first start, ai-2 accessibility setup makes the system usable without sight. And on the smallest computers, with 2 GB of memory, there is no voice input and the voice is a simple one.

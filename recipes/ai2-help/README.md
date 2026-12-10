@@ -5,34 +5,51 @@ AI-2's own documentation as a knowledge pack, so a machine with no working netwo
 ## What goes in
 
 - the wiki pages, as published (`manual/*.md` in the ai-2 repository, which the public wiki is a copy of)
-- the project README
 - the task topics in `topics/`, which cover what the wiki states only as a row in a command table
 
 That last part is the lesson from the first measurement. Two questions, "how can I make AI-2 use a stronger computer on my home network?" and "how do I stop the AI when I want the memory back?", both failed against the wiki alone: the answers existed only as table rows, and a row inside a 110-word part does not stand out to a question asked in plain words. Written as topics, both are found first.
 
 Three topics cover routes with no internet: how to ask for one, how to get the map of a region and see which maps are installed, and what to do when a route cannot be worked out. They were written after "What routes are available?" in AI-2 Chat found nothing in this Knowledge Pack and was answered from the model's memory, wrongly. Revision 3 carries them.
 
+Revision 4 adds five topics for questions revision 3 did not answer well: using AI-2 with no internet, downloading another AI model, graphics cards and GPU acceleration, WiFi that does not work after installing, and having answers read aloud.
+
+The project README was part of the pack until revision 3 and is left out since revision 4. It says in short what the manual pages say in full, so its parts stood beside theirs in every search and the summary often came first.
+
 ## Rebuilding
 
-Convert the wiki pages and the README to plain text (the markup goes, the words stay) with `pages.py`, from a checkout of the ai-2 repository at the release the pack is built for. It leaves out the README's last section, About. Then:
+Convert the wiki pages to plain text (the markup goes, the words stay) with `pages.py`, from a checkout of the ai-2 repository at the release the pack is built for. Then:
 
 ```
 python3 pages.py /path/to/ai-2 pages/
-ai-2 doc index --in ai2-help-r3 --embedder nomic-embed-text-v1.5 pages/*.txt topics/*.txt
-ai-2 knowledge export ai2-help-r3 --manifest manifest.yml -o ai2-help-r3.ai2pack
+ai-2 doc index --in ai2-help-r4 --embedder nomic-embed-text-v1.5 pages/*.txt topics/*.txt
+ai-2 knowledge export ai2-help-r4 --manifest manifest.yml -o ai2-help-r4.ai2pack
 ```
 
 The collection is indexed under another name than `ai2-help`, because a computer with AI-2 has this Knowledge Pack installed as a package and `ai-2 doc index` does not write into a packaged one. The id in the exported file comes from the manifest.
 
 ## Measured
 
-Revision 3 (2026-12-09): 22 documents, 203 parts, built on a 2011 laptop with ai-2 0.36.0 from the manual as it stood for ai-2 0.37.0.
+Revision 4 (2026-12-10): 26 documents (16 manual pages, 10 topics), 191 parts, built on a 2011 laptop with ai-2 0.37.0 and llama.cpp b12977 from the manual as it stood for ai-2 0.37.1.
 
-An outside question set of 20, counting a question as found when a document that holds its answer is among the results: first for 13, among the first three for 18. Revision 2, asked the same questions on the same computer the same day and counted the same way: 13 and 18. The three questions revision 3 does not find among the first three are whether the local AI works when the internet goes down, how to download another model, where its first three results name the setup's download but not the command, and whether GPU acceleration can be added later. They are candidates for topics of their own.
+Revisions 2, 3 and 4 were asked the same questions the same day with one script, which installs the file beside the other two Knowledge Packs that come with AI-2 and counts a question as found when a document that holds its answer is among the results. The list of accepted documents is written down with the questions (`questions.json` in the project's working files), and for revisions 2 and 3 it accepts the pages they have.
 
-Eight questions about routes, written with the topics and so not an outside set ("What routes are available?", "how do I get directions without internet", "where is the route saved" and others): a routes topic or the Offline Routes page is first for 7 and among the first three for all 8.
+| Questions | Revision 2 | Revision 3 | Revision 4 |
+|---|---|---|---|
+| An outside set of 20: answer first | 13 | 13 | 17 |
+| An outside set of 20: answer among the first three | 17 | 17 | 20 |
+| 14 questions written for a test of the chat: answer first | 10 | 8 | 11 |
+| 14 questions written for a test of the chat: among the first three | 14 | 13 | 14 |
+| 8 questions about routes, written with the topics: answer first | 0 | 7 | 6 |
+| 8 questions about routes: among the first three | 0 | 8 | 8 |
+| Of 538 test questions on every subject, the chat shows a passage of the three Knowledge Packs | 41 | 38 | 40 |
 
-Revision 2 was published with "top-1 18/20, top-3 20/20". The list of which document counted for each question was not kept, so that figure cannot be compared with the ones above.
+Revision 3 was worse than revision 2 at putting the page with the answer first, which the first measurement of it did not show: the README, grown to 27 parts, came ahead of the pages it summarizes. Revision 4 leaves it out.
+
+Three of the outside questions still find their answer second or third in revision 4: what this computer is capable of (the Home page comes first), whether a slow AI is normal for the hardware, and chatting without a web browser. Of the 538, three that revision 2 answered stay just under the chat's line with a larger AI-2 Help ("list of ai-2 commands" and two questions of Linux Essentials, at 0.442 to 0.445 against 0.45): a passage's standing is measured against everything searched, and more parts shift it by a few thousandths.
+
+Revision 3 lost four placeholders written in angle brackets to the conversion ("ai-2 model pull ." for "ai-2 model pull <id>"); revision 4 has them.
+
+Earlier figures: revision 2 was published with "top-1 18/20, top-3 20/20" for the outside set. The list of which document counted for each question was not kept, so that figure cannot be compared with the table.
 
 ## Reviewing
 

@@ -1,0 +1,13 @@
+WiFi does not work after installing AI-2
+
+When the WiFi does not work after installing AI-2, one known reason is a Broadcom WiFi chip, found in many laptops from about 2008 to 2012. Most Broadcom chips work with the driver built into the system, but some need a separate driver that AI-2 does not carry on its image.
+
+To get that driver, connect the computer to the network by cable once, then run ai-2 install broadcom-wifi in a terminal. It downloads about 320 MB, so it needs that network connection.
+
+The setup at the first login looks for this by itself: when it finds a Broadcom chip without its driver it says so, and offers to install the driver if the computer is online. To have it look again, run ai-2 wizard. ai-2 doctor also checks the Broadcom WiFi driver and says what it found.
+
+If the WiFi worked and stopped after an update, the driver may have been replaced without the files it needs. Update with ai-2 update or with Applications > Software Updates, not with a plain pacman command: ai-2 update checks the Broadcom driver first and puts it right.
+
+If the WiFi chip is not a Broadcom one, see the topic on checking the network connection in the Linux Essentials Knowledge Pack, which also comes with AI-2. To report the problem, ai-2 report writes a file with the details of the hardware to attach to a bug report.
+
+A network cable is a way around in the meantime, and AI-2 itself needs no internet for the chat or the Knowledge Packs.

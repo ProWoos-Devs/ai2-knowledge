@@ -1,0 +1,11 @@
+Downloading another AI model, and seeing which ones are on this computer
+
+To see the AI models on this computer and the ones AI-2 can download, run ai-2 model list in a terminal. It shows each model with its size, and marks the one recommended for this computer and the one in use.
+
+To download the model recommended for this computer, run ai-2 model pull. To download a different one, add its name from the list, for example ai-2 model pull qwen2.5-0.5b. The download needs the internet. If it is interrupted, the same command goes on where it stopped, and every file is checked before it is accepted. Once a model is on the disk it is used offline, with no internet.
+
+Which model fits: run ai-2 recommend. It names the largest model that fits the memory of this computer and still answers at a usable speed, from the speed AI-2 measured with ai-2 benchmark. A bigger model is not always better here: one that fits in memory can still be too slow to use on an old computer.
+
+To chat with a model other than the recommended one, start the chat with ai-2 chat --model and pick it. AI-2 starts a model by itself only when this computer can hold it. If the model you want does not fit, choose a smaller one, or use --model to try it anyway.
+
+To free disk space, ai-2 model rm with the model's name deletes it. ai-2 model verify checks the downloaded files again.

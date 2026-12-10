@@ -1,0 +1,11 @@
+Using AI-2 when there is no internet
+
+AI-2 works with no internet connection. The AI runs on this computer itself, so when the internet goes down, or there never was any, the chat still answers and nothing you write leaves the machine.
+
+What works offline: AI-2 Chat with the AI model that is on the disk, searching the Knowledge Packs that are installed, asking about your own documents, turning a recording into text, and routes between two places once the map of the region has been built. Installing AI-2 needs no internet either: a small starter model comes on the image, so you can chat as soon as the installation has finished, and the setup at the first login finishes without a network too.
+
+What needs the internet: downloading another AI model, installing or updating a Knowledge Pack from the catalog, building the map of a region, and updating AI-2 and the system. Each of these is done once while a connection is there, and what was downloaded keeps working after it is gone.
+
+The exception is a remote AI. If you have set AI-2 up to ask a stronger computer or a provider on the internet, with ai-2 chat --remote, that chat needs the connection to it. The ordinary chat never does this by itself.
+
+If the setup could not download a model or measure the computer because it was offline, it says so and offers to come back. Run ai-2 wizard again when you are online.
