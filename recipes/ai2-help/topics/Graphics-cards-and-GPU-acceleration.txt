@@ -1,0 +1,9 @@
+Graphics cards and GPU acceleration
+
+AI-2 runs the AI on the processor, the CPU. It does not use the graphics card, the GPU, and GPU acceleration cannot be added to it now, neither at installation nor later. ai-2 detect says so next to any graphics card it lists.
+
+This is a decision, not an oversight. The usual ways to use a graphics card for AI do not suit the computers AI-2 is made for. NVIDIA's CUDA toolkit alone is bigger than the whole AI-2 image and no longer supports older cards. AMD's ROCm takes over 9 GB and supports none of the older Radeon cards. NVIDIA's own drivers are not part of the Linux kernel, the same kind of problem as the Broadcom WiFi driver, and they will not be on the AI-2 image.
+
+One way is under consideration: a build of the AI engine that uses Vulkan with the open graphics drivers that are already part of the system. It is not built yet. It would help only on a computer with a separate graphics card of roughly the Radeon RX 400 or GeForce GTX 10 generation or later. The graphics that share the computer's memory, as in most laptops, could not run it.
+
+So a computer does not need a graphics card for AI-2, and adding one today changes nothing. What decides how well the AI runs is the speed of the processor and the amount of memory, which is what ai-2 benchmark measures.
