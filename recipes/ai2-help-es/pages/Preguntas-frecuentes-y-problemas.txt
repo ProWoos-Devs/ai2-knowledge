@@ -1,0 +1,65 @@
+Preguntas frecuentes y solución de problemas
+
+En un sistema instalado, empieza por ai-2 doctor, que comprueba el motor, el modelo, los ajustes, los servicios y la clave del repositorio, y la salud del disco, la batería y la temperatura del procesador. Para informar de un error, ai-2 report escribe ~/ai2-report.txt para adjuntarlo a una incidencia (https://github.com/ProWoos-Devs/ai-2/issues). Las preguntas y las ideas van a Discussions (https://github.com/ProWoos-Devs/ai-2/discussions).
+
+Arrancar desde la memoria USB
+
+El ordenador se niega a arrancar desde la memoria USB y menciona Secure Boot. Desactiva Secure Boot en la configuración del firmware (la tecla que se muestra al encender, a menudo F2, Del, F10 o Esc). La imagen no está firmada para Secure Boot.
+
+La pantalla se queda en negro después del menú de arranque. Reinicia y elige "Start AI-2 (safe graphics, if the screen stays black)" (gráficos seguros, por si la pantalla se queda en negro). Desde la ISO 20260825, las GPU de AMD de la época 2012-2016 (SI/CIK) se dirigen automáticamente al controlador radeon, ya maduro, porque el controlador amdgpu, más nuevo, falla al detectarlas con los kernels actuales.
+
+¿Es mi máquina demasiado antigua? Por encima del mínimo (una CPU x86_64 de 64 bits, 2 GB de RAM, unos 6 GB de disco) AI-2 no rechaza ningún ordenador. Las CPU sin AVX o incluso sin SSE4.1 se atienden con versiones propias del motor, consulta Equipos probados. Las máquinas de 32 bits no son compatibles, y el menú de arranque lo dice.
+
+¿Está dañada la descarga? Verifícala con sha256sum -c ai-2-x86_64.iso.sha256, y usa la entrada "Check this stick first" (comprobar primero esta memoria USB) del menú de arranque para verificar la memoria USB ya grabada.
+
+Instalación
+
+Falta "Borrar el disco" (Erase disk) en el instalador. Corregido en la ISO 20260825. Las ISO anteriores activaban cualquier partición de intercambio (swap) encontrada al arrancar en vivo, lo que hacía que el instalador rechazara las instalaciones en el disco entero en máquinas que antes tenían Linux. Con una ISO anterior, ejecuta sudo swapoff -a en una terminal antes de iniciar el instalador, o descarga la ISO actual.
+
+Una instalación hecha con la ISO 20260816 o 20260817 arranca en un GRUB en modo texto sin Windows en el menú. Esas dos ISO perdieron los valores predeterminados de GRUB de Artix. En una instalación afectada, pon GRUB_DISABLE_OS_PROBER=false en /etc/default/grub, y luego ejecuta sudo grub-mkconfig -o /boot/grub/grub.cfg. Las ISO a partir de la 20260819 están corregidas.
+
+He instalado AI-2 en un ordenador para otra persona; ¿cómo consigue su propia cuenta? Instálalo con "Install for someone else" (instalar para otra persona) en el escritorio en vivo: el primer arranque pide al dueño un nombre y una contraseña y sigue a partir de ahí (Instalación). En un ordenador ya instalado de la forma corriente, añade una cuenta con sudo useradd -m -G wheel NAME y sudo passwd NAME, y borra después la tuya con sudo userdel -r YOURNAME desde la nueva.
+
+Usar la IA
+
+La página del chat dice "No seguro" (Not Secure). Es lo esperado. La página la sirve tu propio ordenador en 127.0.0.1, nada sale de la máquina, no hay nada que proteger.
+
+La página del chat muestra un error la primera vez. Vuelve a cargarla. En un disco lento el servidor necesita un momento para cargar el modelo.
+
+El motor de IA se cierra al instante ("illegal instruction", instrucción ilegal). Con el paquete único ai2-llama-cpp esto no debería ocurrir, el motor elige la versión para la CPU al iniciarse (con x64 como mínimo) y cada archivo que debe funcionar en una máquina con solo SSE2 se comprueba antes de publicarse. Si ocurre, ejecuta ai-2 report y adjunta ~/ai2-report.txt a una incidencia; dice qué módulo se cargó. Una máquina que siga con uno de los antiguos paquetes por CPU (ai2-llama-cpp-baseline, -noavx, -avx2) recibe el paquete nuevo con la siguiente actualización.
+
+¿Por qué la medición descarga un modelo que no he pedido? El AI Score se mide siempre con un único modelo fijo para que las puntuaciones se puedan comparar entre máquinas. Medir con cualquier modelo que haya en el ordenador daría números que no se pueden comparar, así que AI-2 se niega a hacerlo.
+
+¿Por qué el modelo recomendado es tan pequeño? Tengo RAM para uno más grande. La RAM dice lo que cabe, no lo que funciona. La recomendación depende de la velocidad medida, y AI-2 prefiere decirte que un modelo grande es tan lento en esta máquina que no se puede usar antes que fingir, consulta Modelos.
+
+El chat nombró un Paquete de Conocimiento, lo instalé y aun así no obtuve ningún pasaje. El chat nombra un Paquete de Conocimiento cuando uno de sus pasajes está cerca de tu pregunta. Es una indicación sobre el asunto, no una promesa de que el pasaje responda lo que preguntaste, y una búsqueda puede no encontrar un tema que el Paquete de Conocimiento sí trata. Pregunta de nuevo con otras palabras, o usa Buscar en los Paquetes de Conocimiento bajo el cuadro de la pregunta, que muestra los pasajes más cercanos incluso cuando ninguno es una coincidencia clara. La respuesta anterior se queda en la conversación como estaba, porque salió de la memoria del modelo.
+
+La IA se volvió más lenta al cabo de unos minutos, o el portátil está muy caliente. El trabajo de la IA usa el procesador entero, y la refrigeración de un portátil antiguo a menudo ya no da abasto. Donde puede leer la temperatura y fijar la velocidad, AI-2 lee la temperatura del procesador cada 5 segundos. Al llegar a su límite, 85 °C salvo que el punto en que el propio ordenador reduce la velocidad esté menos de 5 °C por encima, primero desactiva el impulso de velocidad (boost) donde lo hay y luego baja la velocidad máxima un paso cada vez, esperando 30 segundos después de cada cambio y sin bajar nunca de la mitad de la velocidad máxima. Cuando el procesador está 6 °C por debajo del límite (79 °C con el habitual), vuelve a subir la velocidad de la misma manera. La IA responde entonces más despacio, y esta protección no puede prometer que el portátil se mantenga frío. ai-2 doctor muestra la temperatura, el límite propio del ordenador cuando lo indica, y cuándo AI-2 está frenando el procesador. El remedio es la refrigeración: comprueba que el ventilador gira, limpia las rejillas de ventilación y mantén el portátil sobre una superficie dura. Para elegir otro límite, escribe ceiling = 80 (cualquier valor de 50 a 100) en /etc/ai2/cpu-guard.conf como administrador y reinicia el ordenador. La protección sigue manteniendo su límite al menos 5 °C por debajo del punto en que el propio ordenador reduce la velocidad, y ceiling = off la desactiva.
+
+Sonido
+
+No hay sonido, o el control de volumen dice que no puede conectarse. Antes de ai-2 0.39.0 AI-2 no ejecutaba ningún servidor de sonido. Actualiza con ai-2 update y vuelve a iniciar sesión: AI-2 inicia entonces PipeWire en cada inicio de sesión. Para comprobarlo, ejecuta pactl info en una terminal; la línea "Server Name" debería decir PipeWire. Si instalaste PulseAudio por tu cuenta para tener sonido, se queda y nada cambia para ti.
+
+¿Dónde está el control de volumen? En el panel de arriba, justo después del área de notificación, desde ai-2 0.39.0: haz clic en el icono para ver el control deslizante y el interruptor de silencio. AI-2 lo coloca una vez para cada cuenta en un inicio de sesión. Si lo quitaste y quieres recuperarlo, haz clic derecho en el panel, elige Panel > Añadir elementos nuevos (Panel > Add New Items) y añade Complemento de PulseAudio (PulseAudio Plugin). Los ajustes completos están en Aplicaciones > Multimedia > Control de volumen (Volume Control).
+
+Actualizaciones
+
+Un aviso dice que hay actualizaciones disponibles, y luego Actualizaciones de software no tiene nada que instalar. Corregido en ai-2 0.19.3. En versiones anteriores, una comprobación de actualizaciones que estaba en marcha mientras se instalaban actualizaciones podía guardar después su recuento antiguo, y el aviso repetía ese recuento en los siguientes inicios de sesión. Se borra solo en menos de un día. Para borrarlo enseguida, ejecuta ai-2 update-check en una terminal, que comprueba de nuevo y responde "The system is current." (el sistema está al día)
+
+¿Una actualización termina sola? Los paquetes sí, al momento. A lo que un paquete no puede llegar es a los archivos propios de cada cuenta bajo su carpeta personal, así que desde la versión posterior a 0.19.3 una versión puede traer una migración para ellos (migrations/README.md en el repositorio dice lo que una migración puede hacer). ai-2 update ejecuta las pendientes después de la actualización, y cada inicio de sesión las ejecuta para la cuenta que inicia sesión, en silencio, así que una actualización hecha con Actualizaciones de software queda terminada la próxima vez que inicies sesión. ai-2 migrate --pending muestra lo que está esperando, ai-2 migrate lo ejecuta, y ai-2 doctor informa de ello. Una migración nunca pide una contraseña y solo toca los archivos de esa cuenta.
+
+sudo pacman -Syu me pregunta por un controlador Broadcom. Este ordenador tiene el paquete broadcom-wl o broadcom-wl-dkms. Una actualización simple puede cambiar el controlador por la versión dkms sin las cabeceras del kernel que necesita, y el wifi desaparece después del reinicio. ai-2 update comprueba eso primero (quita un controlador wl para el que la máquina no tiene chip, o añade las cabeceras), así que responde que no y ejecuta ai-2 update, o usa Actualizaciones de software. En una máquina sin ese paquete pacman funciona exactamente como antes.
+
+Cierres inesperados
+
+Un aviso dijo que un programa se cerró de forma inesperada. El kernel avisa a AI-2 cuando un programa falla (una instrucción ilegal, un error de acceso a memoria, una interrupción forzada), y el escritorio lo dice una vez, en la siguiente ronda de la comprobación de actualizaciones al iniciar sesión. Solo se guardan el nombre del programa, la señal y la hora, en /var/lib/ai2/crashes.log; no se escribe ningún volcado de memoria y nada sale del ordenador. ai-2 crashes muestra los últimos 7 días con una frase sobre qué hacer, y ai-2 doctor incluye lo mismo como una comprobación. Un caso que AI-2 puede explicar por sí solo: que el motor de IA se cierre con una instrucción ilegal significa que su versión no encaja con esta CPU, y el mensaje dice que ejecutes ai-2 doctor y, si no encuentra nada mal, que envíes ai-2 report.
+
+No quiero que se registren los cierres inesperados. Pon un archivo después del nuestro en /etc/sysctl.d/, por ejemplo /etc/sysctl.d/99-no-crash-record.conf con la línea kernel.core_pattern = core, y ejecuta sudo sysctl --system. ai-2 doctor dice entonces que los registros están desactivados.
+
+Acceso remoto
+
+Recibir ayuda de alguien a distancia, en la sesión en vivo. Haz doble clic en "Remote help (SSH)" (ayuda remota) en el escritorio en vivo, muestra el comando exacto y la contraseña que quien te ayuda escribe en su ordenador. Solo las máquinas de tu propia red pueden conectarse, y termina al apagar.
+
+SSH en un sistema instalado. Desactivado por defecto. Para permitirlo:
+
+sudo ln -s /etc/runit/sv/sshd /run/runit/service/

@@ -1,0 +1,49 @@
+Modelos
+
+AI-2 mantiene un catálogo seleccionado de modelos locales que sabe ejecutar bien. Todo se gestiona con los comandos ai-2 model, consulta Comandos.
+
+El catálogo
+
+Modelo Parámetros Descarga Pico de RAM en uso Licencia
+Gemma 3 270M Instruct 0.27B 242 MB ~650 MB Gemma Terms of Use
+Qwen2.5 0.5B Instruct 0.5B 380 MB ~900 MB Apache 2.0
+Qwen3.5 0.8B (MTP) 0.8B 525 MB ~1.2 GB Apache 2.0
+Gemma 3 1B Instruct 1.0B 770 MB ~1.5 GB Gemma Terms of Use
+Qwen3 1.7B 1.7B 1.06 GB ~2 GB Apache 2.0
+SmolLM3 3B 3.0B 1.83 GB ~3.3 GB Apache 2.0
+Qwen2.5 7B Instruct 7.0B 4.47 GB ~6.8 GB Apache 2.0
+
+Todos los modelos son cuantizaciones GGUF Q4_K_M, que se pueden descargar de forma anónima (sin cuenta de Hugging Face, sin tener que aceptar una licencia con un clic). El catálogo actual con las sumas de comprobación es ai2/data/models.yml (https://github.com/ProWoos-Devs/ai-2/blob/main/ai2/data/models.yml); se actualiza con el paquete ai-2 mediante sudo pacman -Syu.
+
+Modelos de búsqueda (para tus documentos, no para el chat)
+
+ai-2 doc indexa tus documentos con un modelo de búsqueda de texto, un tipo distinto de entrada del catálogo que nunca se ofrece para el chat. Elegidos el 2026-09-14 con un documento de prueba en español (la Constitución, 37 partes, 12 preguntas, si la parte correcta estaba entre las 3 primeras):
+
+Modelo Parámetros Descarga Pico de RAM al indexar Prueba en español Se usa en
+Nomic Embed Text v2 MoE (multilingüe) 0.475B (0.305B activos) 345 MB ~1.1 GB 12/12 Standard y superiores
+Nomic Embed Text v1.5 (inglés) 0.137B 85 MB ~300 MB 11/12 Tiny y Light
+
+Ambos con licencia Apache 2.0, repositorios de sus propios autores, descargas anónimas. all-MiniLM-L6-v2 (el modelo de búsqueda que antes nombraban los archivos de los niveles) encontró 4 de 12 y no entró en el catálogo. La velocidad es el coste: en el portátil de referencia de 2016 (2 núcleos, variante SSE4.2) cualquiera de los dos modelos nomic procesa unos 9 tokens por segundo, así que allí indexar es una tarea de "iniciarla y volver más tarde"; consulta Comandos.
+
+Descargas en las que puedes confiar
+
+ai-2 model pull reanuda las descargas interrumpidas en lugar de empezar de nuevo, verifica cada archivo con el SHA-256 del catálogo antes de aceptarlo y se niega a empezar con el disco lleno. ai-2 model verify vuelve a comprobar todo lo que hay en el disco en cualquier momento.
+
+Cómo funciona la recomendación
+
+ai-2 recommend combina dos hechos sobre tu máquina:
+
+1. Lo que cabe. Los modelos cuyo pico de RAM medido (incluidos el pico de carga y la caché KV, no solo el tamaño del archivo) cabe en tu RAM dejando margen para el sistema.
+2. Lo que funciona. La velocidad de cada modelo que cabe se estima a partir de tu medición, y la recomendación es el modelo más grande que todavía funciona a una velocidad usable.
+
+Si un modelo mayor cabe en la RAM pero sería demasiado lento, o ninguno supera el mínimo de velocidad, AI-2 recomienda la inferencia remota para el trabajo pesado en lugar de aparentar, y dice por qué. Local cuando es posible, remoto por elección explícita.
+
+AI-2 inicia un modelo de chat por sí solo únicamente si este ordenador puede con él. Cuando nada de lo que hay en el disco cabe con ese margen, toma el modelo más pequeño del disco si eso todavía deja al sistema unos 800 MiB, y si no, no inicia ninguno y dice qué hacer: un modelo más pequeño, o --model para probar uno de todos modos, lo cual es decisión tuya.
+
+La recomendación nunca te bloquea: si rechazas su descarga, ai-2 chat y ai-2 serve simplemente usan el mejor modelo que ya está en el disco.
+
+El modelo inicial
+
+La ISO incluye Gemma 3 270M, así que una instalación nueva chatea sin red. AI-2 es claro sobre lo que es, los modelos de menos de 1B son fluidos y rápidos pero poco fiables con los datos y la aritmética. Una vez con conexión, el asistente ofrece un modelo que de verdad encaja en tu máquina.
+
+Una advertencia medida del catálogo: Qwen3.5 0.8B lleva un cabezal de predicción de varios tokens, pero la decodificación especulativa reduce su velocidad a la mitad en una CPU antigua limitada por el cálculo, así que AI-2 no la activa allí.

@@ -1,0 +1,33 @@
+Niveles de capacidad
+
+AI-2 asigna a cada máquina uno de seis niveles de capacidad. El nivel decide cómo se ajusta el sistema y cómo se comporta el motor de IA. Comprueba el tuyo con ai-2 tier, que también explica por qué.
+
+Los seis niveles
+
+Nivel Requiere Ajuste de memoria Motor de IA
+Tiny 2 GB de RAM, 1 núcleo zram (lz4 en CPU anteriores a SSE4.1, zstd en las demás), swappiness alta llama.cpp bajo demanda, se cierra tras 5 minutos de inactividad
+Light 4 GB de RAM, 2 núcleos zram (zstd), swappiness alta llama.cpp bajo demanda, se cierra tras 10 minutos de inactividad
+Standard 8 GB de RAM, 2 núcleos zswap (zstd) llama.cpp, servicio permanente
+Creator 16 GB de RAM, 4 núcleos zswap (zstd) llama.cpp, servicio permanente (solo CPU, como todos los niveles hoy)
+Studio 32 GB de RAM, 4 núcleos la misma configuración que Creator igual que Creator
+Workstation 64 GB de RAM, 8 núcleos la misma configuración que Creator igual que Creator
+
+La asignación es sencilla, el nivel más alto cuyos requisitos de RAM y de núcleos cumple la máquina. Una máquina por debajo de todos los requisitos recibe igualmente el nivel más pequeño, AI-2 no rechaza un ordenador que supere su pequeño mínimo (CPU de 64 bits, 2 GB de RAM, unos 6 GB de disco).
+
+Qué controla el nivel
+
+sudo ai-2 init --apply aplica la configuración del nivel:
+
+Intercambio comprimido en RAM, zram en los niveles con poca memoria, zswap con ajuste de MGLRU desde Standard hacia arriba.
+Protección contra la falta de memoria con earlyoom en todos los niveles.
+Parámetros sysctl de memoria del kernel (swappiness y similares) adaptados al mecanismo.
+Sin suspensión por inactividad, para que una descarga larga de un modelo o una generación larga no se corte.
+En los niveles pequeños, los servicios que una máquina antigua no necesita (por ejemplo cupsd, avahi-daemon, bluetoothd en Tiny) se mantienen desactivados.
+Si el motor de IA funciona bajo demanda (se inicia cuando chateas y se cierra cuando está inactivo, así que una máquina de 2-4 GB recupera su RAM) o como servicio permanente.
+Tamaños de contexto predeterminados para los modelos que el nivel suele ejecutar.
+
+Todo es declarativo, las definiciones de los niveles están en ai2/data/tiers/*.yml (https://github.com/ProWoos-Devs/ai-2/tree/main/ai2/data/tiers).
+
+Los niveles no eligen tu modelo
+
+La RAM por sí sola promete demasiado. Qué modelo recomienda AI-2 lo decide el AI Score medido, no el nivel. Una máquina puede tener la RAM para un modelo 7B y aun así ser dirigida a uno más pequeño porque la velocidad medida dice que el grande sería inutilizable.

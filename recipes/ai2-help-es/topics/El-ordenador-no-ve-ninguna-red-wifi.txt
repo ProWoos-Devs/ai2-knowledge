@@ -1,0 +1,3 @@
+El ordenador no ve ninguna red wifi
+
+Si el portátil no ve ninguna red inalámbrica, comprueba primero que su wifi está encendido: muchos portátiles tienen una tecla o un pequeño interruptor para ello. Después haz clic en el icono de red del panel y mira la lista. Si después de instalar AI-2 nunca aparece ahí ninguna red inalámbrica, puede que el chip wifi necesite un controlador. Consulta el tema El wifi no funciona después de instalar AI-2, y ejecuta ai-2 doctor, que dice lo que ha encontrado.

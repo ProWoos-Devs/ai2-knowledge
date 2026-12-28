@@ -1,0 +1,30 @@
+AI Score y mediciones
+
+ai-2 benchmark mide lo que tu máquina puede hacer de verdad y lo convierte en el AI Score, un número de 0 a 100 que se puede comparar entre máquinas. Es la puntuación, no tu RAM, la que decide hacia qué modelo te dirige ai-2 recommend.
+
+Cómo se mide
+
+La medición ejecuta siempre la misma carga de trabajo fija, el modelo Qwen2.5 0.5B Instruct (Q4_K_M) con llama-bench de llama.cpp, en la variante del motor que corresponde a tu CPU. Las puntuaciones de modelos distintos no se podrían comparar, así que AI-2 se niega a medir con un sustituto.
+Se hacen dos repeticiones y se informa de la diferencia entre ellas. La ejecución tiene un tiempo limitado según la clase de CPU (de 150 a 300 segundos), así que una máquina antigua no se queda atrapada en una medición de 10 minutos.
+La puntuación registra junto al número la variante del motor, la CPU, el kernel y la fecha, y se guarda por usuario, así que recommend, model pull, serve y chat funcionan después sin sudo.
+
+Qué significa el número
+
+La velocidad de generación medida (tokens por segundo) se convierte a una escala de 0-100 con una curva que se satura, calibrada de modo que aproximadamente:
+
+tok/s AI Score Cómo se siente
+2 ~30 usable pero lento, modo paciencia
+5 ~48
+10 ~65 cómodo para chatear
+20 ~82
+40+ 100
+
+La salida dice con palabras sencillas cómo se siente esa velocidad, y las máquinas reales medidas aparecen en Equipos probados.
+
+Estrellas de capacidad
+
+Junto a la puntuación, la medición valora ocho capacidades de 0 a 5 estrellas. Las capacidades de texto (chat, traducción, OCR, preguntas sobre documentos, voz, programación) se obtienen de la velocidad de generación medida, y la programación es la que más exige porque las respuestas largas necesitan velocidad. La generación de imágenes y el vídeo necesitan una GPU que la medición de texto no puede poner a prueba y un motor que pueda manejarla. El motor empaquetado funciona solo con CPU, así que ambas tienen 0 estrellas en todas las máquinas hoy, tenga la VRAM que tenga la tarjeta (desde ai-2 0.13.4; antes de eso, una máquina con el controlador de NVIDIA instalado recibía estrellas de imagen por una vía que no existe). Los umbrales de VRAM se conservan para el día en que se publique un motor con GPU.
+
+¿Por qué no usar simplemente la RAM?
+
+La RAM dice lo que cabe, no lo que funciona. La lógica de la recomendación tiene en cuenta ambas cosas, de los modelos que caben en tu RAM (con margen para el sistema), elige el mayor cuya velocidad estimada en tu equipo medido todavía es usable. Si un modelo mayor cabe pero sería demasiado lento, o ninguno supera el mínimo de velocidad, AI-2 lo dice y sugiere la inferencia remota para el trabajo pesado en lugar de aparentar. Los detalles están en Modelos.

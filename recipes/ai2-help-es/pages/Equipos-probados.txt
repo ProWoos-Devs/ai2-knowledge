@@ -1,0 +1,28 @@
+Equipos probados
+
+Las promesas de AI-2 se prueban en máquinas reales y antiguas, no solo en máquinas virtuales. Esta página recoge los equipos en los que se ha probado AI-2. ¿Lo has ejecutado en otra cosa? Comparte la máquina y su puntuación en Discussions (https://github.com/ProWoos-Devs/ai-2/discussions).
+
+HP Pavilion g4 de 2011 (la máquina antigua de referencia)
+
+AMD A4-3305M (sin AVX, ni siquiera SSE4.1), 4 GB de RAM, disco duro mecánico. Nivel Light, AI Score 29-30.
+
+Este es el equipo probado más antiguo y la máquina que dio forma a las reglas de honestidad de AI-2. Ejecuta la variante baseline (solo SSE2) del motor, y las velocidades medidas allí (2 hilos, carga de trabajo de 150 tokens):
+
+Modelo Velocidad medida
+Gemma 3 270M 4.5 tok/s
+Qwen2.5 0.5B 1.8-2.0 tok/s
+Qwen3.5 0.8B 1.0 tok/s
+
+El chat en el navegador funciona a unos 1.45 tok/s, modo paciencia, pero de verdad local y de verdad funcionando. Las instalaciones BIOS/MBR, incluido el arranque dual junto a Windows 7, están verificadas en esta máquina.
+
+Acer ES1-522 de 2016
+
+Nivel Standard, AI Score 23, y la prueba de que una máquina más nueva no es automáticamente más rápida, puntúa por debajo del portátil de 2011 a pesar de ser cinco años más nueva y tener más RAM. Instalar en ella sacó a la luz dos correcciones para equipos reales que se incluyen desde la ISO 20260825, dirigir su GPU AMD de la época 2012-2016 al controlador radeon (amdgpu falla al detectar esa generación y dejaba la pantalla en negro), y liberar las particiones de intercambio sobrantes antes de que se ejecute el instalador.
+
+Máquinas virtuales
+
+Cada versión de la ISO se verifica con instalaciones completas en QEMU antes de publicarse, en BIOS y, desde la ISO 20260821b, en UEFI (OVMF con un disco GPT y una partición del sistema EFI), incluidos el primer inicio de sesión, el asistente de configuración y el chat.
+
+Qué significa "probado"
+
+No "arrancó una vez". La lista de comprobación de cada versión incluye una ejecución completa del instalador, que el sistema instalado arranque hasta la pantalla de inicio de sesión con la imagen de AI-2, que el asistente del primer inicio de sesión termine, que el ajuste se aplique y sobreviva a un reinicio, y que ai-2 chat responda en el navegador.

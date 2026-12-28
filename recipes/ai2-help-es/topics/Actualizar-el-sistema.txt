@@ -1,0 +1,13 @@
+Actualizar el sistema
+
+Para actualizar el sistema, abre una terminal y ejecuta:
+
+ai-2 update
+
+Actualiza AI-2, el motor de IA, el catálogo de modelos y todo el sistema en un solo paso. Muestra lo que va a cambiar y pregunta antes de instalar nada. La forma gráfica es Actualizaciones de software en el menú Aplicaciones, que enumera lo que está pendiente y lo instala con un botón.
+
+No interrumpas una actualización una vez que se están instalando paquetes. Si el ordenador se queda sin corriente a la mitad, vuelve a encenderlo y ejecuta ai-2 update otra vez.
+
+Después de una actualización que trae un kernel nuevo, reinicia el ordenador.
+
+ai-2 update-check solo busca actualizaciones pendientes, sin instalar nada. El escritorio lo hace por sí solo y muestra un aviso cuando hay actualizaciones disponibles.

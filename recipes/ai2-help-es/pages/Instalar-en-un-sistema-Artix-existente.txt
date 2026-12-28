@@ -1,0 +1,45 @@
+Instalar en un sistema Artix existente
+
+No necesitas la ISO para usar AI-2. La herramienta ai-2 y el motor de IA se instalan como paquetes normales en un sistema Artix Linux existente con runit, desde el repositorio de pacman firmado de AI-2. Para Arch Linux y los sistemas construidos sobre él, consulta Instalar en un sistema Arch existente.
+
+1. Confiar en la clave de firma
+
+curl -fsSL https://raw.githubusercontent.com/ProWoos-Devs/ai2-packages/main/ai2-package-signing.asc | sudo pacman-key --add -
+
+sudo pacman-key --lsign-key F1889E37B4E5FEC8
+
+2. Añadir el repositorio
+
+Añade estas tres líneas al final de /etc/pacman.conf, cada una en su propia línea:
+
+[ai2]
+
+SigLevel = Required DatabaseOptional
+
+Server = https://github.com/ProWoos-Devs/ai2-packages/releases/download/x86_64
+
+3. Instalar y configurar
+
+Primero la clave y la herramienta.
+
+sudo pacman -Sy ai2-keyring ai-2
+
+Después el motor, que elige la variante para esta CPU al iniciarse.
+
+sudo pacman -S ai2-llama-cpp
+
+Por último el ajuste del sistema. ai-2 wizard hace lo mismo con preguntas.
+
+sudo ai-2 init --apply
+
+ai-2 init --apply también instala el motor por sí solo, así que el comando del medio es opcional. A partir de aquí, Primeros pasos se aplica igual que en una instalación desde la ISO.
+
+Los paquetes
+
+ai-2, la herramienta en sí.
+ai2-keyring, la clave de firma de paquetes para pacman.
+ai2-llama-cpp, el motor, un solo paquete para todas las clases de CPU. llama.cpp de una versión fijada, compilado para x86-64 básico, más un módulo de backend de CPU por cada nivel de conjunto de instrucciones (x64, sse42, sandybridge, ivybridge, piledriver, haswell, ...); ggml puntúa los módulos frente a la CPU al iniciarse y carga el mejor, y x64 siempre es válido. Antes de publicarse, cada archivo que debe funcionar en una máquina con solo SSE2 se desensambla y se compara con ese conjunto de instrucciones, y también cada constructor que un módulo ejecuta al cargarse, porque una sola instrucción SSE4.1 perdida hace fallar una máquina antigua. ai-2 benchmark registra qué módulo se ejecutó. (Las máquinas instaladas antes de este paquete llevan ai2-llama-cpp-baseline, -noavx o -avx2; la próxima actualización los cambia por este.)
+
+Deshacer el ajuste
+
+sudo ai-2 init --revert deshace un --apply anterior a partir de su manifiesto, restaurando el original de cualquier archivo que AI-2 haya sobrescrito (guardado como *.ai2-orig) o quitando los archivos que creó, y desactivando los servicios que activó. Nunca quita paquetes.

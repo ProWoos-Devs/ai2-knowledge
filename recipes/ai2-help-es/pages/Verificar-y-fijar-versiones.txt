@@ -1,0 +1,62 @@
+Verificar y fijar versiones
+
+Todo lo que AI-2 publica está firmado con una sola clave, y esta página dice cómo comprobar cada pieza por tu cuenta: la imagen de instalación, los paquetes y las versiones anteriores si quieres quedarte en una.
+
+La clave de firma
+
+AI-2 Package Signing, una clave Ed25519.
+
+Huella: 0895 C4AA 07DA 5912 6D7F  6F3E F188 9E37 B4E5 FEC8
+ID de la clave: F1889E37B4E5FEC8
+
+La clave pública está publicada en el repositorio de paquetes, https://github.com/ProWoos-Devs/ai2-packages (archivo ai2-package-signing.asc), y viene dentro del paquete ai2-keyring en todos los sistemas AI-2. Antes de confiar en ella, comprueba que la huella que muestra gpg es la de arriba:
+
+curl -fsSL https://raw.githubusercontent.com/ProWoos-Devs/ai2-packages/main/ai2-package-signing.asc -o ai2-key.asc
+
+gpg --show-keys --with-fingerprint ai2-key.asc
+
+gpg --import ai2-key.asc
+
+La imagen de instalación
+
+Cada versión de la página Releases (https://github.com/ProWoos-Devs/ai-2/releases) tiene tres archivos por nombre, la imagen, su suma de comprobación SHA-256 y una firma de esa suma de comprobación. Los mismos archivos tienen una copia en SourceForge (https://sourceforge.net/projects/ai-2/).
+
+sha256sum -c ai-2-x86_64.iso.sha256
+
+gpg --verify ai-2-x86_64.iso.sha256.sig ai-2-x86_64.iso.sha256
+
+El primer comando demuestra que la descarga está completa y sin cambios. El segundo demuestra que la suma de comprobación es la que firmó la clave de AI-2; debería informar de una firma correcta de F1889E37B4E5FEC8. Comprobar solo la suma de comprobación no basta por sí solo, porque cualquiera que pudiera sustituir la imagen en una página de descarga podría sustituir también su suma de comprobación.
+
+Los archivos con fecha (artix-ai2-runit-YYYYMMDD-x86_64.iso) son la misma imagen con su fecha de compilación, con su propia suma de comprobación y su propia firma.
+
+Paquetes
+
+Los paquetes de AI-2 vienen del repositorio [ai2], que pacman.conf recoge así, cada línea en su propia línea:
+
+[ai2]
+
+SigLevel = Required DatabaseOptional
+
+Server = https://github.com/ProWoos-Devs/ai2-packages/releases/download/x86_64
+
+Required significa que pacman rechaza cualquier paquete de ese repositorio que no lleve una firma válida de una clave de confianza; no hay forma de instalar por accidente un paquete de AI-2 sin firmar desde el repositorio. La base de datos del repositorio también está firmada. Para ver cómo se comprobó un paquete instalado:
+
+LC_ALL=C pacman -Qi ai-2 | grep "Validated By"
+
+LC_ALL=C pide a pacman la respuesta en inglés, porque en un sistema en español el campo se llama de otra manera y el comando no encontraría nada. Debería decir Signature (o SHA-256 Sum Signature).
+
+Quedarse en una versión
+
+Un paquete anterior. Los paquetes ai-2 anteriores permanecen en la versión publicada del repositorio, todos desde la 0.3.0. Instala uno por su dirección; pacman descarga su firma junto a él y la comprueba de la misma manera:
+
+sudo pacman -U https://github.com/ProWoos-Devs/ai2-packages/releases/download/x86_64/ai-2-0.19.1-1-any.pkg.tar.zst
+
+Para evitar que se actualice, añade ai-2 a la línea IgnorePkg de /etc/pacman.conf, y quítalo de ahí cuando quieras volver a recibir actualizaciones. AI-2 es una distribución de actualización continua, así que no se recomienda retener un paquete durante mucho tiempo.
+
+Una imagen anterior. La página Releases conserva las imágenes más recientes. Cada imagen publicada alguna vez conserva su etiqueta de git (iso-YYYYMMDD), así que una anterior se puede volver a construir desde el perfil iso/ en esa etiqueta; la compilación necesita las artools de Artix Linux.
+
+Lo que AI-2 no hace
+
+Ningún instalador de tipo curl | bash. El único curl de las instrucciones descarga la clave pública, que compruebas con la huella de arriba.
+Ningún paquete sin firmar en el repositorio, y ningún repositorio configurado para aceptarlos.
+Ninguna cuenta y ninguna telemetría. AI-2 no envía nada sobre ti ni sobre tu ordenador a ningún sitio.

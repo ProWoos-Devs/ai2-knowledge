@@ -1,0 +1,142 @@
+Paquetes de Conocimiento
+
+Un Paquete de Conocimiento es un conjunto de documentos en los que tu ordenador puede buscar y con los que puede responder sin conexión a internet, indicando la fuente de cada respuesta. AI-2 lo instala como una colección más, así que ai-2 doc search y ai-2 doc ask lo encuentran enseguida.
+
+El catálogo de la comunidad, https://github.com/ProWoos-Devs/ai2-knowledge, es donde aparece cada Paquete de Conocimiento con su descarga, y donde compartes uno que hayas hecho. Cualquiera puede añadir un Paquete de Conocimiento, y los tres que vienen con AI-2 están en él junto a los de todos los demás.
+
+Los Paquetes de Conocimiento existen porque indexar es la parte lenta. Convertir un libro en algo en lo que se pueda buscar avanza a unas pocas partes por segundo en un portátil de 2011 y tarda de minutos a horas; buscar en él después tarda segundos. Un Paquete de Conocimiento es ese trabajo lento hecho una sola vez, en un ordenador rápido, y entregado como un único archivo.
+
+Cómo usarlos
+
+Comando Qué hace
+ai-2 knowledge list Los Paquetes de Conocimiento instalados en este ordenador, con su versión y su licencia.
+ai-2 knowledge available Los Paquetes de Conocimiento del catálogo de la comunidad que este AI-2 puede obtener por su nombre, y cuáles de ellos ya tienes.
+ai-2 knowledge install ID Obtiene uno por su nombre, lo comprueba y lo instala.
+ai-2 knowledge install FILE.ai2pack Instala un archivo de Paquete de Conocimiento que hayas descargado del catálogo (https://github.com/ProWoos-Devs/ai2-knowledge), que alguien te haya dado o que hayas hecho tú.
+ai-2 knowledge remove ID Quita un Paquete de Conocimiento instalado.
+ai-2 knowledge export NAME Convierte una de tus propias colecciones de documentos en un archivo de Paquete de Conocimiento.
+
+Lo mismo se puede hacer en Aplicaciones > AI-2 > Paquetes de Conocimiento, que muestra los Paquetes de Conocimiento instalados en este ordenador con Quitar al lado de cada uno. Un Paquete de Conocimiento que viene con AI-2 no tiene botón Quitar, porque sus archivos pertenecen a un paquete.
+
+Después pregunta, de la forma habitual:
+
+Los propios pasajes, con su fuente.
+
+ai-2 doc search "how do I find a big file?"
+
+La IA responde a partir de esos pasajes.
+
+ai-2 doc ask "how do I find a big file?"
+
+En el menú es Aplicaciones > AI-2 > Paquetes de Conocimiento. Escribe una pregunta en la parte superior de la ventana y elige Buscar. Las listas que hay debajo limitan la búsqueda a un Idioma o a una Categoría. Muestra los pasajes más cercanos de los documentos de este ordenador, así que nada de la respuesta lo ha escrito la IA, y Leer el tema completo abre el tema entero. También busca en tus propios documentos, que están en la categoría Mis documentos. Hasta la versión 0.41.1 esto era una entrada aparte, Buscar en los Paquetes de Conocimiento.
+
+En el chat de AI-2, el botón Buscar en los Paquetes de Conocimiento que hay debajo del cuadro del mensaje hace lo mismo desde la aplicación AI-2 Gopher (AI-2 0.28.0 con AI-2 Gopher 1.6.0 o posterior). Abre un menú con una búsqueda en todos los Paquetes de Conocimiento de este ordenador, incluidos los instalados desde un archivo, y una búsqueda y una lista de temas para cada uno. Los resultados llevan el título Pasajes más cercanos, porque se devuelve el texto más próximo aunque ningún Paquete de Conocimiento trate la pregunta. Cada resultado indica su fuente, Leer el tema completo abre el documento entero y la flecha Volver regresa a la conversación tal como la dejaste. Nada de lo que aparece ahí lo ha escrito la IA, y cada búsqueda es independiente. Una búsqueda en Paquetes de Conocimiento creados con modelos de búsqueda distintos cambia el motor del modelo de búsqueda para cada uno, lo que es mucho más lento.
+
+Desde la versión posterior a la 0.29.5, cuando haces una pregunta al chat y ningún Paquete de Conocimiento de este ordenador tiene un pasaje que coincida, el chat puede nombrar un Paquete de Conocimiento del catálogo que mostraría un pasaje para ella una vez instalado. Da el título, Aplicaciones > AI-2 > Paquetes de Conocimiento y el comando ai-2 knowledge install ID, encima de la respuesta de la IA, y dice "Puede que ... trate este tema" porque un pasaje cercano no siempre es la respuesta. El chat sugiere Paquetes de Conocimiento que usan un modelo de búsqueda que ya se ha usado para tu pregunta. En una instalación nueva, abre Aplicaciones > AI-2 > Paquetes de Conocimiento para encontrar tu primer Paquete de Conocimiento en español.
+
+ai-2 doc search no necesita ningún modelo de chat, y por eso responde en segundos en una máquina antigua en la que ask tarda minutos. Los dos indican de dónde viene el texto, hasta la página en el caso de un PDF, y la licencia y la atribución propias de un Paquete de Conocimiento se muestran con sus resultados.
+
+Crear uno para ti
+
+Abre Aplicaciones > AI-2 > Paquetes de Conocimiento y elige Crear. Ponle un título, elige el idioma de los documentos, y después suelta archivos de texto o PDF y pega las notas que quieras. Si es un PDF escaneado, primero aplica el reconocimiento de texto. Crear indexa los documentos en este ordenador. Si falta el modelo de búsqueda, la ventana muestra antes el tamaño de la descarga. Cuando el modelo está en el disco puedes crear y buscar sin conexión. Indexar en español y en otros idiomas que usan el modelo multilingüe necesita más memoria que indexar en inglés.
+
+Prueba una pregunta en la colección nueva. Puedes volver a abrirla en Mis colecciones privadas o en Preguntar a esta colección, en el chat. Una colección que creas se queda en tu propia cuenta en este ordenador. Guardar un archivo de Paquete de Conocimiento hace una copia portátil con el texto de los documentos en el que se puede buscar. En otro ordenador con AI-2, abre Paquetes de Conocimiento > Instalar desde un archivo y elige la copia que tienes en tu memoria USB. Ese ordenador también necesita el modelo de búsqueda correspondiente.
+
+Preparar para compartir con la comunidad es opcional. Indica el autor, los créditos de las fuentes, la licencia de redistribución y la categoría. La ventana guarda el archivo del Paquete de Conocimiento en packs/ y un catalog-entry.yml con la suma de comprobación y los metadatos del catálogo. Prueba el candidato con el validador del catálogo que viene con AI-2, incluida una instalación desde cero. No se sube nada. Para enviarlo, añade el archivo del Paquete de Conocimiento y su entrada al catálogo siguiendo la guía de la comunidad (https://github.com/ProWoos-Devs/ai2-knowledge/blob/main/CONTRIBUTING.md).
+
+Desde la terminal
+
+Este es el caso de una casa: un ordenador reciente indexa y el antiguo pregunta. En el ordenador rápido:
+
+ai-2 doc index --in recipes ~/Documents/recipes/*.pdf
+
+ai-2 knowledge export recipes -o recipes.ai2pack
+
+Copia el archivo al otro ordenador, y después en el ordenador antiguo:
+
+ai-2 knowledge install recipes.ai2pack
+
+ai-2 doc search "how long do I boil an egg?"
+
+El Paquete de Conocimiento contiene el texto de los documentos y el índice de búsqueda, no las rutas de tus archivos. En un Paquete de Conocimiento solo se puede buscar con el modelo de búsqueda con el que se creó, y AI-2 obtiene ese modelo por ti si falta (en una instalación desde la ISO del 2026-09-16 o posterior, el de inglés ya está en la máquina).
+
+Un tema de un Paquete de Conocimiento puede llevar una respuesta corta para el chat de AI-2, una sección con el título SHORT ANSWER (RESPUESTA CORTA en un tema en español, KURZE ANTWORT en uno en alemán), con el título en mayúsculas solo en su línea, una línea en blanco encima y otra debajo, una sola vez en el tema, y debajo la respuesta en 150 palabras como máximo antes del siguiente título en mayúsculas. Cuando una pregunta en el chat coincide con el principio de un tema así, el chat muestra esa respuesta en lugar del pasaje encontrado, y un tema sin la sección, que es opcional, se muestra como antes.
+
+Los tres Paquetes de Conocimiento que vienen con AI-2
+
+Cuáles de ellos están ya en tu ordenador depende de cómo le llegó AI-2.
+
+Instalado desde la ISO del 2026-09-16 o posterior: los tres ya están ahí, y también el modelo de búsqueda de inglés que necesitan. No hay nada que descargar ni nada que configurar; ai-2 knowledge list los muestra y ai-2 doc search responde enseguida, sin ninguna red.
+
+Un AI-2 más antiguo que se ha actualizado: una actualización no añade los Paquetes de Conocimiento, porque una actualización cambia paquetes y no tus documentos. ai-2 knowledge available los muestra y ai-2 knowledge install ID obtiene uno, y la primera vez obtiene también el modelo de búsqueda de inglés.
+
+Paquete de Conocimiento Qué contiene
+ai2-help La documentación del propio AI-2, para que una máquina sin una red que funcione pueda responder aun así a "¿cómo hago que funcione el wifi?"
+linux-essentials Veinte tareas cotidianas en una máquina con Linux, escritas para AI-2 (que usa runit, así que systemctl no existe aquí)
+everyday 196 países con sus capitales, monedas, idiomas oficiales y códigos de país, tomados de Wikidata
+
+Los tres están en inglés y comparten un mismo modelo de búsqueda, así que instalar un segundo y un tercer Paquete de Conocimiento solo ocupa lo que ocupa el Paquete de Conocimiento. ai-2 knowledge available da el tamaño de cada uno tal como es hoy.
+
+Estos tres están ahí para mostrar lo que hace un Paquete de Conocimiento. Todos los demás Paquetes de Conocimiento vienen del catálogo de la comunidad: ai-2 knowledge browse los muestra, incluido First Aid, e instala los que elijas.
+
+Leerlos en un navegador, en un móvil o en otro ordenador
+
+Un ordenador con AI-2 puede dejar que todos los móviles, tabletas y ordenadores de la misma red lean sus Paquetes de Conocimiento. Esos dispositivos solo necesitan un navegador, y nada de esto necesita internet.
+
+En el ordenador con AI-2, abre Aplicaciones > AI-2 > Paquetes de Conocimiento y elige Compartir, y después En la red que estás usando. La ventana muestra la dirección que hay que abrir en los otros dispositivos, un código QR que la cámara de un móvil puede leer y los Paquetes de Conocimiento que comparte. Dejar de compartir, o cerrar la ventana, lo termina, y también lo termina perder esa dirección de red.
+
+Lo mismo desde una terminal, sin el código QR:
+
+ai-2 share
+
+Muestra la dirección que hay que abrir en los otros dispositivos, por ejemplo http://192.168.1.20:7080/, y los nombres de los Paquetes de Conocimiento que comparte. Si el ordenador tiene más de una dirección de red, las muestra y eliges una con --host ADDRESS. La primera página tiene un cuadro de búsqueda y los Paquetes de Conocimiento bajo sus categorías, las mismas que en el catálogo, y cada tema se abre como una página para leer. Donde hay más de un idioma, unos enlaces encima de la lista muestran los Paquetes de Conocimiento en uno de ellos.
+
+Donde no hay wifi
+
+Un aula sin wifi, un corte de luz, una tienda de campaña. En la misma ventana elige Compartir, Con una red wifi propia, y después Iniciar la red. El ordenador crea él mismo una pequeña red wifi, sin router y sin internet. La ventana muestra dos pasos para los otros dispositivos: unirse a la red, con su nombre, su contraseña y un código QR, y abrir la dirección, con un segundo código QR.
+
+Un móvil puede avisar de que la red no tiene internet. Es correcto, sigue conectado a ella.
+Los dispositivos que se unen llegan a los Paquetes de Conocimiento y a nada más. No obtienen internet a través del ordenador, aunque este lo tenga, y no llegan a sus otros programas, a sus otras redes ni unos a otros.
+Si el ordenador estaba en una red wifi, la deja mientras tanto y después intenta volver a ella. Si no lo consigue, elígela en el menú de redes del panel. Una conexión por cable se mantiene.
+El nombre y la contraseña son nuevos cada vez. Al elegir Dejar de compartir se cierran las páginas y la red termina, y también cuando se cierra la ventana o si el programa se detiene por cualquier otro motivo. Si la ventana avisa de que la red wifi puede seguir encendida, vuelve a elegir Dejar de compartir.
+No todas las tarjetas wifi pueden crear una red. La ventana lo dice, y entonces un router sin internet o el punto de acceso de un móvil hacen el mismo trabajo: conecta el ordenador y los otros dispositivos a él y elige En la red que estás usando.
+Tienes que haber iniciado sesión en el propio ordenador. No funciona desde un inicio de sesión remoto, y ai-2 share no crea una red.
+
+Quién puede leerlos, y qué
+
+Quién puede leerlos: todo el que pueda llegar a esa dirección, sin contraseña. En un wifi compartido, eso es todo el que esté en él.
+Qué se comparte: los Paquetes de Conocimiento que estaban instalados cuando empezaste, tal como estaban entonces, y nada más. Uno que actualices, sustituyas o quites mientras tanto deja de compartirse, y la ventana o el comando lo dicen; empieza de nuevo para compartir el nuevo. Desde estas páginas no se puede llegar a tus propios documentos, a tus chats ni al modelo de IA. AI-2 hasta la versión 0.39.0 te dejaba añadir documentos tuyos a un Paquete de Conocimiento instalado; uno que contiene documentos así se deja fuera, y el comando lo dice y dice cómo cambiarlo.
+Cuándo: solo mientras la ventana está abierta en esa página o el comando está en marcha. Nunca empieza por sí solo. Ctrl-C termina el comando.
+Acotar una búsqueda: las listas Idioma y Categoría que hay junto al cuadro de búsqueda la limitan a esos Paquetes de Conocimiento, y la página de resultados mantiene la elección. Una lista con una sola posibilidad no se muestra. Los Paquetes de Conocimiento que no están en el catálogo aparecen en Otros Paquetes de Conocimiento.
+Buscar: una búsqueda cada vez, para que leer siga siendo rápido para todos. Cuando varias personas buscan, la página dice cuántas búsquedas van antes y muestra el resultado por sí sola. Una pregunta que alguien ya hizo se responde al momento.
+En una tableta que usan varias personas: la pregunta no aparece en la dirección ni en el título de la página, así que el historial del navegador no la muestra. El ordenador olvida una página de resultados después de unos diez minutos sin uso, o cuando se deja de compartir, pero un navegador puede seguir mostrando la pregunta cuando alguien vuelve atrás. Cierra el navegador antes de pasar la tableta al siguiente lector.
+
+Leerlos por Gopher
+
+Gopher es la forma propia de AI-2 de leer los Paquetes de Conocimiento y buscar en ellos, en la aplicación AI-2 Gopher y en cualquier cliente Gopher. El ordenador que tiene los Paquetes de Conocimiento puede responder por los demás. En él:
+
+ai-2 gopher --host 0.0.0.0
+
+En cualquier otra máquina, abre gopher://that-computer:7071/ en un navegador de texto. AI-2 incluye w3m, que entiende Gopher; lynx también, y existen clientes para móviles. En el lado que pregunta no hace falta nada de AI-2.
+
+El menú ofrece, para cada Paquete de Conocimiento, un elemento de búsqueda y una lista de sus documentos. Escribe una pregunta en el elemento de búsqueda y la respuesta llega como los propios pasajes, cada uno con el documento y la página de los que procede, con la licencia y la atribución del Paquete de Conocimiento debajo. gopher://that-computer:7071/1/knowledge es un menú con una búsqueda en todos los Paquetes de Conocimiento de ese ordenador.
+
+En el chat local, elige Preguntar a esta colección, selecciona una colección indexada o un Paquete de Conocimiento y escribe tu pregunta. El resultado muestra pasajes citados solo de esa colección, con la respuesta corta de un tema en lugar de un pasaje del principio del tema, como en el chat. Abre Leer el tema completo para leer la fuente, Buscar de nuevo para seguir en la colección, o usa Volver para regresar a la conversación. Se puede añadir una colección personal con ai-2 doc index --in lessons FILE. El selector de colecciones y sus enlaces a documentos privados solo están disponibles para la misma cuenta local de Linux.
+
+Por la red, de forma predeterminada solo se sirven los Paquetes de Conocimiento. Tus propios documentos indexados se quedan en tu máquina salvo que añadas --all, y el comando dice claramente lo que está exponiendo. El chat solo responde en el ordenador en el que se ejecuta, porque Gopher no tiene contraseñas ni cifrado. Las otras máquinas pueden leer los Paquetes de Conocimiento y buscar en ellos, pero no pueden llegar al modelo de chat.
+
+De dónde vienen los Paquetes de Conocimiento, y adónde va el tuyo
+
+Un solo sitio, el catálogo de la comunidad en ProWoos-Devs/ai2-knowledge (https://github.com/ProWoos-Devs/ai2-knowledge). Su página principal muestra cada Paquete de Conocimiento con lo que contiene, quién lo hizo, su idioma, su tamaño, su licencia y un enlace de descarga. Los Paquetes de Conocimiento los hace cualquiera: los tres que vienen con AI-2 los hizo el proyecto, a partir de recetas de ese repositorio que cualquiera puede leer y volver a ejecutar, y están en el catálogo junto a los de todos los demás.
+
+Cada entrada se comprueba de la misma manera antes de aceptarse: el archivo se descarga, se comprueba con su suma de comprobación, lo instala el propio AI-2 y se compara con lo que dice la entrada. Nadie verifica que el contenido de un Paquete de Conocimiento sea correcto; cada entrada indica quién hizo el Paquete de Conocimiento, y eso es lo que tienes para guiarte.
+
+Cada versión de ai-2 lleva una copia del catálogo dentro del paquete firmado, y ai-2 knowledge install ID resuelve un nombre solo con esa copia, así que lo que llega se comprueba con un hash que la firma del paquete cubre. Un Paquete de Conocimiento añadido al catálogo después de que saliera tu ai-2 aparece por su nombre a partir de la versión siguiente; hasta entonces, descarga su archivo del catálogo y ejecuta ai-2 knowledge install FILE.ai2pack.
+
+Para compartir un Paquete de Conocimiento que hayas hecho, ese repositorio tiene una guía paso a paso, CONTRIBUTING.md (https://github.com/ProWoos-Devs/ai2-knowledge/blob/main/CONTRIBUTING.md), que lo explica todo, desde una carpeta de texto hasta una entrada del catálogo aceptada, incluido cómo crear un Paquete de Conocimiento en una máquina que no tiene AI-2. Dos cosas son las que más importan: el contenido debe ser algo que puedas redistribuir (dominio público, CC0, CC BY o CC BY-SA, con la línea de atribución en el Paquete de Conocimiento), y debe responder a preguntas hechas con palabras corrientes, lo que en las pruebas significó escribir los temas como tareas en lugar de copiar un manual de referencia.
+
+Lo que los Paquetes de Conocimiento no son
+
+No le enseñan nada a la IA. El modelo de tu ordenador no cambia; en el Paquete de Conocimiento se busca, y ai-2 doc ask entrega al modelo los pasajes encontrados junto con tu pregunta, mientras que cada búsqueda muestra los propios pasajes y no pregunta a ningún modelo. Por eso una respuesta puede indicar su fuente, y por eso un Paquete de Conocimiento está tan al día como el día en que se creó, no más.
+
+Por ese motivo los Paquetes de Conocimiento que vienen con AI-2 evitan todo lo que caduca: ni precios, ni poblaciones, ni consejos de seguridad, ni "quién ocupa ahora este cargo". Un Paquete de Conocimiento que pasa dos años en una máquina debería seguir siendo correcto.

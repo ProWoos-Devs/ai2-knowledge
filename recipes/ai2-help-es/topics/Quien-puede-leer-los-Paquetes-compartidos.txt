@@ -1,0 +1,3 @@
+Quién puede ver qué cuando compartes Paquetes de Conocimiento
+
+Cuando compartes, las personas de tu red pueden ver los Paquetes de Conocimiento instalados y nada más. Cualquiera que pueda llegar a la dirección puede leerlos sin contraseña. Eso incluye los Paquetes de Conocimiento instalados desde un archivo, incluso los que hiciste con tus propios documentos. Tus colecciones privadas de documentos, tus chats y el modelo de IA no se pueden ver. Mira la lista de Paquetes de Conocimiento instalados antes de compartir, y elige Dejar de compartir cuando termines.

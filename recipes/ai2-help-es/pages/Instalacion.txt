@@ -1,0 +1,61 @@
+Instalación
+
+La forma recomendada de conseguir AI-2 es la ISO, un sistema completo con Artix Linux (runit), XFCE, el motor de IA y la herramienta ai-2, además de un instalador gráfico. Ligera por diseño, 1.85 GB. Para añadir AI-2 a un sistema Linux que ya tienes, consulta en su lugar Instalar en un sistema Artix existente. Una instalación en Arch Linux es posible pero no tiene soporte, consulta Instalar en un sistema Arch existente.
+
+Requisitos
+
+Un PC de 64 bits (x86_64). Las CPU muy antiguas sirven: el motor de IA (llama.cpp) elige, cada vez que se inicia, la variante que tu CPU puede ejecutar, incluidas las CPU sin AVX ni SSE4.1. La máquina probada más antigua es un portátil de 2011, consulta Equipos probados.
+2 GB de RAM como mínimo (4 GB recomendados). Más RAM da acceso a modelos mayores, consulta Niveles de capacidad.
+Unos 6 GB de disco para el sistema, más espacio para los modelos (el más pequeño ocupa unos 0.4 GB, el mayor del catálogo unos 5 GB).
+Arranque BIOS o UEFI, con Secure Boot desactivado (la imagen no está firmada para él).
+No hace falta internet para instalar, solo más tarde para los modelos y las actualizaciones. La ISO trae un modelo pequeño, así que una instalación nueva puede chatear sin conexión.
+
+1. Descargar y verificar
+
+Descarga la ISO más reciente y su suma de comprobación:
+
+ai-2-x86_64.iso (https://github.com/ProWoos-Devs/ai-2/releases/latest/download/ai-2-x86_64.iso)
+ai-2-x86_64.iso.sha256 (https://github.com/ProWoos-Devs/ai-2/releases/latest/download/ai-2-x86_64.iso.sha256)
+
+Cada versión se conserva también con su fecha de compilación en la página Releases (https://github.com/ProWoos-Devs/ai-2/releases), y tiene una copia en SourceForge (https://sourceforge.net/projects/ai-2/).
+
+Verifica la descarga:
+
+sha256sum -c ai-2-x86_64.iso.sha256
+
+Para comprobar también la firma de esa suma de comprobación, y la clave con la que se hizo, consulta Verificar y fijar versiones.
+
+El menú de arranque tiene también una entrada "Check this stick first" (comprobar primero esta memoria USB) que verifica la propia memoria USB ya grabada.
+
+2. Grabar la memoria USB
+
+Usa una memoria USB de 4 GB o más, o graba un DVD. Todo lo que haya en la memoria USB se borra.
+
+Linux o macOS (sustituye sdX por el dispositivo de la memoria USB):
+
+sudo dd if=ai-2-x86_64.iso of=/dev/sdX bs=4M conv=fsync status=progress
+
+Windows: Rufus o balenaEtcher en su modo predeterminado.
+
+3. Arrancar el escritorio en vivo
+
+Arranca el ordenador desde la memoria USB (la tecla del dispositivo de arranque se muestra al encender, a menudo F12, Esc o F9; Secure Boot se desactiva en la configuración del firmware, a menudo F2, Del o F10). La memoria USB inicia un escritorio en vivo que inicia sesión por sí solo (usuario ai-2, contraseña ai-2) sin tocar tus discos. START-HERE.txt en ese escritorio lo explica todo, con EMPIEZA-AQUI.txt (español) y START-HIER.txt (alemán) a su lado.
+
+Si la pantalla se queda en negro, reinicia y elige "Start AI-2 (safe graphics, if the screen stays black)" (iniciar AI-2 con gráficos seguros) en el menú de arranque.
+Si alguien te está ayudando a distancia, el icono de escritorio "Remote help (SSH)" (ayuda remota) inicia SSH y muestra exactamente lo que la persona que te ayuda escribe en su ordenador. Solo pueden conectarse las máquinas de tu propia red, y termina al apagar.
+
+4. Instalar
+
+Antes haz una copia de seguridad de todo lo que te importe, instalar puede borrar un disco. Después haz doble clic en "Install AI-2" (instalar AI-2). El instalador se abre con la elección del idioma (el inglés, el español y el alemán están traducidos por completo, y el sistema instalado sigue el que elijas), y después pide la ubicación, el teclado, las particiones y tu usuario. Para el paso de las particiones:
+
+Borrar el disco (Erase disk) usa todo el disco para AI-2 (se pierde todo lo que hay en él).
+Instalación paralela (Install alongside) conserva un sistema existente (por ejemplo Windows), te deja reducirlo para hacer sitio y te da un menú de arranque.
+Particionado manual (Manual) es para quien conoce sus particiones.
+
+Windows está en particiones NTFS, un sistema Linux aparece con su propio nombre, y AI-2 etiqueta su propia partición como "AI-2". En caso de duda, el tamaño distingue unas particiones de otras.
+
+Lee la página de resumen (el último momento para volver atrás), instala, marca "Reiniciar ahora" (Restart now) y retira la memoria USB cuando se te pida. El sistema instalado arranca en la pantalla de inicio de sesión de AI-2. Continúa con Primeros pasos.
+
+Instalar para otra persona
+
+Cuando el ordenador es para otra persona (un familiar, una máquina reacondicionada), haz doble clic en "Install for someone else" (instalar para otra persona) en su lugar. El instalador sigue los mismos pasos sin la página Usuarios (Users). La primera vez que el ordenador se inicia, pide al propietario un nombre, un nombre de inicio de sesión, una contraseña y el nombre del ordenador, en el idioma que elegiste en el instalador, y después se reinicia; la pantalla de inicio de sesión pide esa contraseña y sigue la configuración habitual del primer inicio de sesión. Hasta que el propietario haya respondido, el ordenador abre por sí solo la sesión de una cuenta temporal en esa pregunta; la cuenta no tiene contraseña, no puede ejecutar nada más que la pregunta y se elimina con la respuesta. No queda nada del instalador en la máquina. El comando que hay detrás es ai-2 owner-setup.

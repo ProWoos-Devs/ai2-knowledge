@@ -1,0 +1,11 @@
+Usar AI-2 cuando no hay internet
+
+AI-2 funciona sin conexión a internet. La IA se ejecuta en este mismo ordenador, así que cuando internet se cae, o nunca lo hubo, el chat sigue respondiendo y nada de lo que escribes sale de la máquina.
+
+Lo que funciona sin conexión: AI-2 Chat con el modelo de IA que está en el disco, buscar en los Paquetes de Conocimiento instalados, preguntar sobre tus propios documentos, convertir una grabación en texto, y las rutas entre dos lugares una vez construido el mapa de la región. Instalar AI-2 tampoco necesita internet: en la imagen viene un pequeño modelo inicial, así que puedes chatear en cuanto termina la instalación, y la configuración del primer inicio de sesión también termina sin red.
+
+Lo que necesita internet: descargar otro modelo de IA, instalar o actualizar un Paquete de Conocimiento del catálogo, construir el mapa de una región, y actualizar AI-2 y el sistema. Cada una de estas cosas se hace una vez mientras hay conexión, y lo descargado sigue funcionando cuando ya no la hay.
+
+La excepción es una IA remota. Si has configurado AI-2 para preguntar a un ordenador más potente o a un proveedor en internet, con ai-2 chat --remote, ese chat necesita la conexión con él. El chat normal nunca hace esto por sí solo.
+
+Si la configuración no pudo descargar un modelo o medir el ordenador porque no había conexión, lo dice y ofrece volver más tarde. Ejecuta ai-2 wizard de nuevo cuando tengas conexión.

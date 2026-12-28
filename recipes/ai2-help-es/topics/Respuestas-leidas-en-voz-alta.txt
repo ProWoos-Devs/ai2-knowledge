@@ -1,0 +1,11 @@
+Hacer que las respuestas se lean en voz alta, y usar AI-2 sin ver
+
+AI-2 puede decir sus respuestas en voz alta. En una terminal, ejecuta ai-2 chat --terminal --speak. Cada respuesta se lee entonces en voz alta, en inglés, español o alemán, según el idioma del sistema.
+
+Para esto el ordenador necesita los programas de voz, que no se instalan hasta que los pides. Ejecuta ai-2 accessibility setup una vez. Instala el lector de pantalla Orca y la voz con la que habla, te pide la contraseña una vez, activa la compatibilidad del escritorio con las tecnologías de asistencia e inicia Orca en tu próximo inicio de sesión. Las teclas Super+Alt+S inician o reinician Orca. ai-2 accessibility muestra lo que está configurado.
+
+Con un lector de pantalla en marcha, la entrada AI-2 Chat del menú abre el chat en la terminal por sí misma, porque ese chat escribe frases enteras, una por línea, que un lector de pantalla sigue bien. El aviso de que hay actualizaciones disponibles también se dice en voz alta.
+
+Todo lo importante de AI-2 funciona en una terminal con líneas sencillas de texto: la configuración, el chat, las comprobaciones y las actualizaciones. Así que un ordenador con AI-2 también se puede usar desde otro ordenador por SSH, con el lector de pantalla de ese ordenador.
+
+Dos límites. Instalar AI-2 necesita una vez a una persona que vea, porque un lector de pantalla no puede leer el instalador; después del primer arranque, ai-2 accessibility setup hace que el sistema se pueda usar sin ver. Y en los ordenadores más pequeños, con 2 GB de memoria, no hay entrada por voz y la voz es sencilla.

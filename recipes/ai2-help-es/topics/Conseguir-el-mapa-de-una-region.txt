@@ -1,0 +1,17 @@
+Conseguir el mapa de una región, y ver qué mapas hay en este ordenador
+
+Una ruta sin internet necesita el mapa de la región en la que está. AI-2 no viene con mapas. Construyes el mapa de una región una sola vez en tu propio ordenador, y después las rutas de esa región no necesitan internet.
+
+Para ver qué mapas hay en este ordenador, qué rutas están disponibles y qué antigüedad tienen sus datos, ejecuta ai-2 maps list en una terminal. Enumera las regiones instaladas con la fecha de los datos de su mapa. Se puede pedir una ruta entre dos lugares cualesquiera de una misma región instalada.
+
+Para encontrar una región que construir, ejecuta ai-2 maps available con una palabra de su nombre, por ejemplo ai-2 maps available finland. Enumera las regiones que coinciden, cada una con su ruta de acceso, como europe/finland. Esta lista forma parte de AI-2, así que funciona sin internet.
+
+Para construir una región, ejecuta ai-2 maps build con su ruta de acceso, por ejemplo ai-2 maps build europe/finland. Este paso necesita internet, porque descarga los datos de OpenStreetMap de la región, los nombres de lugares de su país y el programa que construye el mapa (38 MB). La primera construcción también instala el motor de rutas, así que te pide la contraseña una vez.
+
+La construcción tarda un rato, y el tiempo y la memoria que necesita crecen con el tamaño de la región. En un portátil de 2011 con 4 GB de memoria, una región con 81 MB de datos de mapa tardó cuatro minutos y medio, y una con 199 MB tardó 15 minutos. Si el ordenador se queda con poca memoria, la construcción se detiene por sí sola. Lo que descargó se conserva, así que el mismo comando sigue desde ahí.
+
+Una región que abarca varios países necesita --country con las dos letras del país cuyos nombres de lugares le corresponden.
+
+Para borrar un mapa que ya no necesitas, ejecuta ai-2 maps remove con su nombre, por ejemplo ai-2 maps remove finland.
+
+No hace falta que sepas de antemano el nombre de la región. Pide una ruta a una población cuyo mapa no esté en el ordenador, y la respuesta nombra el comando que construye su región.
