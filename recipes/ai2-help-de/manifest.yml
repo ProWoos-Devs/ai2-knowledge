@@ -1,7 +1,7 @@
 id: ai2-help-de
 title: AI-2 Hilfe
 version: "2026-12-28"
-revision: 1       # raise this for every rebuild you publish, and mirror it in the catalog entry
+revision: 2       # raise this for every rebuild you publish, and mirror it in the catalog entry
 languages: [de]
 license: MIT
 attribution: "Die Dokumentation von AI-2, von Rafael Minuesa, ins Deutsche übersetzt. MIT-Lizenz, wie das übrige Projekt."
