@@ -1,0 +1,3 @@
+Who can see what when you share Knowledge Packs
+
+When you share, people on your network can see the installed Knowledge Packs and nothing else. Anyone who can reach the address can read them without a password. That includes Knowledge Packs installed from a file, even ones you made from your own documents. Your private collections of documents, your chats and the AI model cannot be seen. Look at the list of installed Knowledge Packs before you share, and choose Stop sharing when you are done.

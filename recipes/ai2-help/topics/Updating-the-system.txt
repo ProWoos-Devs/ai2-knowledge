@@ -1,0 +1,13 @@
+Updating the system
+
+To update the system, open a terminal and run:
+
+ai-2 update
+
+It updates AI-2, the AI engine, the model catalog and the whole system in one step. It shows what will change and asks before it installs anything. The graphical way is Software Updates in the Applications menu, which lists what is pending and installs it with one button.
+
+Do not interrupt an update once packages are being installed. If the computer loses power in the middle, start it again and run ai-2 update again.
+
+After an update that brings a new kernel, restart the computer.
+
+ai-2 update-check only looks for pending updates, without installing anything. The desktop does that by itself and shows a note when updates are available.

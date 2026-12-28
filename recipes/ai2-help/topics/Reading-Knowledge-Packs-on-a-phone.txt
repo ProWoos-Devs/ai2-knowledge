@@ -1,0 +1,15 @@
+Reading Knowledge Packs on a phone, a tablet or another computer
+
+One computer with AI-2 can let every phone, tablet and computer near it read its Knowledge Packs. The other devices need only a browser, with no app to install. The QR code in the Knowledge Packs window is for the phone: point its camera at the code and the reading page opens. To stop other devices from reading from your computer, choose Stop sharing or close the window. Sharing never starts by itself.
+
+Before you share, know who can read what. Anyone who can reach the address can read the installed Knowledge Packs, without a password. That includes Knowledge Packs installed from a file, even ones you made yourself from your own notes, so look at the list of installed Knowledge Packs first. Your private collections, your chats and the AI model are not shared. The pages are for reading and searching, and there is no chat with the AI on them.
+
+When the computer and the other devices are on the same network, open Applications > AI-2 > Knowledge Packs on the computer with AI-2, choose Share, and then On the network you are using. If the computer has more than one network address, the window lists them: choose Share here beside the one the other devices are on. The window then shows an address such as http://192.168.1.20:7080/ and the QR code. The page that opens on the phone has a search box and the Knowledge Packs under their categories, and every topic opens as one page to read.
+
+When there is no Wi-Fi at all, in a classroom, in a power cut or in a tent, choose Share, then With a Wi-Fi network of its own, then Start the network. The computer makes a small Wi-Fi network itself, with no router and no internet. The window then shows two QR codes: the first joins the network and the second opens the page. You can also type the name, the password and the address it shows. The phone may say that this network has no internet. That is right, stay connected to it. If the computer was on a Wi-Fi network, it leaves that one meanwhile and tries to reconnect afterwards. If that fails, choose your usual Wi-Fi in the network menu. If the window warns that the network may still be on, choose Stop sharing again.
+
+Not every Wi-Fi card can make a network, and the window says so. A router with no internet or the hotspot of a phone then does the same job: connect the computer and the other devices to it and choose On the network you are using.
+
+On a tablet that several people use, close the browser before handing it on. Its Back button can still show the last question after sharing stops.
+
+From a terminal, ai-2 share does the same on the network you are using, without the QR code. With more than one network address it lists them, and ai-2 share --host ADDRESS picks one. Ctrl-C stops it.

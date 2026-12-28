@@ -1,0 +1,5 @@
+WiFi is connected but there is no internet
+
+If your computer is connected to the WiFi but cannot get online, check whether another device on the same WiFi has internet. If neither can get online, the trouble is with the router or its connection: check the router, and restart it. If only this computer has no internet, see the topic The internet is not working in Linux Essentials, which checks the address and the router step by step.
+
+If you joined the WiFi that AI-2 makes to share Knowledge Packs, it has no internet on purpose. Switch back to your usual WiFi to get online.

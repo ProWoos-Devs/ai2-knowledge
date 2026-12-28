@@ -1,0 +1,3 @@
+The computer does not see any wireless networks
+
+If the laptop does not see any wireless networks, first check that its WiFi is switched on: many laptops have a key or a small switch for it. Then click the network icon in the panel and look at the list. If no wireless network ever appears there after installing AI-2, the WiFi chip may need a driver. See the topic WiFi does not work after installing AI-2, and run ai-2 doctor, which says what it found.
