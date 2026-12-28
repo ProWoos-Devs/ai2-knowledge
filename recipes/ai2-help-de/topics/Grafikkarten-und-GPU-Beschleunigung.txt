@@ -1,0 +1,9 @@
+Grafikkarten und GPU-Beschleunigung
+
+AI-2 lässt die KI auf dem Prozessor laufen, der CPU. Es benutzt die Grafikkarte, die GPU, nicht, und GPU-Beschleunigung lässt sich jetzt nicht hinzufügen, weder bei der Installation noch später. ai-2 detect sagt das neben jeder Grafikkarte, die es auflistet.
+
+Das ist eine Entscheidung, kein Versehen. Die üblichen Wege, eine Grafikkarte für KI zu nutzen, passen nicht zu den Computern, für die AI-2 gemacht ist. Allein das CUDA-Toolkit von NVIDIA ist größer als das ganze AI-2-Image und unterstützt ältere Karten nicht mehr. ROCm von AMD belegt über 9 GB und unterstützt keine der älteren Radeon-Karten. Die eigenen Treiber von NVIDIA sind nicht Teil des Linux-Kernels, dieselbe Art von Problem wie beim Broadcom-WLAN-Treiber, und sie werden nicht auf dem AI-2-Image sein.
+
+Ein Weg wird erwogen: ein Build des KI-Motors, der Vulkan mit den offenen Grafiktreibern benutzt, die schon Teil des Systems sind. Er ist noch nicht gebaut. Er würde nur auf einem Computer mit einer separaten Grafikkarte helfen, ungefähr ab der Generation Radeon RX 400 oder GeForce GTX 10. Die Grafik, die sich den Speicher mit dem Computer teilt, wie in den meisten Laptops, könnte ihn nicht ausführen.
+
+Ein Computer braucht für AI-2 also keine Grafikkarte, und heute eine einzubauen ändert nichts. Was entscheidet, wie gut die KI läuft, ist die Geschwindigkeit des Prozessors und die Menge an Speicher, und genau das misst ai-2 benchmark.

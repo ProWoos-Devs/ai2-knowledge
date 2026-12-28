@@ -1,0 +1,13 @@
+Das WLAN funktioniert nach der Installation von AI-2 nicht
+
+Wenn das WLAN nach der Installation von AI-2 nicht funktioniert, ist ein bekannter Grund ein Broadcom-WLAN-Chip, der in vielen Laptops von etwa 2008 bis 2012 steckt. Die meisten Broadcom-Chips funktionieren mit dem Treiber, der im System eingebaut ist, aber manche brauchen einen separaten Treiber, den AI-2 nicht auf seinem Image mitbringt.
+
+Um diesen Treiber zu bekommen, verbinde den Computer einmal per Kabel mit dem Netzwerk und führe dann ai-2 install broadcom-wifi in einem Terminal aus. Es lädt etwa 320 MB herunter, deshalb braucht es diese Netzwerkverbindung.
+
+Die Einrichtung bei der ersten Anmeldung sucht von selbst danach: wenn sie einen Broadcom-Chip ohne seinen Treiber findet, sagt sie das und bietet an, den Treiber zu installieren, wenn der Computer online ist. Damit sie noch einmal nachsieht, führe ai-2 wizard aus. Auch ai-2 doctor prüft den Broadcom-WLAN-Treiber und sagt, was es gefunden hat.
+
+Wenn das WLAN funktioniert hat und nach einer Aktualisierung aufgehört hat, wurde der Treiber vielleicht ersetzt, ohne die Dateien, die er braucht. Aktualisiere mit ai-2 update oder mit Anwendungen > Software-Aktualisierungen, nicht mit einem einfachen pacman-Befehl: ai-2 update prüft zuerst den Broadcom-Treiber und bringt ihn in Ordnung.
+
+Wenn der WLAN-Chip keiner von Broadcom ist, sieh das Thema über das Prüfen der Netzwerkverbindung im Wissenspaket Linux Essentials (auf Englisch), das ebenfalls mit AI-2 kommt. Um das Problem zu melden, schreibt ai-2 report eine Datei mit den Einzelheiten der Hardware, die du an einen Fehlerbericht anhängen kannst.
+
+Ein Netzwerkkabel ist in der Zwischenzeit ein Ausweg, und AI-2 selbst braucht für den Chat oder die Wissenspakete kein Internet.

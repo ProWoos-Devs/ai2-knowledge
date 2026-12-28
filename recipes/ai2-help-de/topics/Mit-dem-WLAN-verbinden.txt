@@ -1,0 +1,3 @@
+Wie wähle ich ein WLAN aus und komme ins Internet?
+
+So stellst du zu Hause oder im Schulnetz eine WLAN-Verbindung her. Klicke auf deinem Laptop auf das Netzwerksymbol in der Leiste. Wähle das drahtlose Netzwerk aus, dem du beitreten möchtest. Gib das WLAN-Passwort ein, wenn du danach gefragt wirst, und wähle Verbinden (Connect).

@@ -1,0 +1,13 @@
+Eine Route zwischen zwei Orten ohne Internet berechnen
+
+AI-2 kann den Weg zwischen zwei Orten ohne Internetverbindung berechnen: zu Fuß, mit dem Fahrrad oder mit dem Auto. Die Antwort nennt die Entfernung, die Zeit und jede Abzweigung mit dem Namen der Straße oder des Weges. Dafür braucht es die Karte der Region auf diesem Computer, die einmal gebaut wird (siehe das Thema Die Karte einer Region bauen und sehen, welche Karten auf diesem Computer sind).
+
+Frag in AI-2 Chat so, wie du einen Menschen fragen würdest, auf Englisch, Spanisch, Deutsch oder Polnisch. Nenne Start und Ziel mit "von ... nach ..." (auf Englisch "from ... to ...") und gib an, wie du unterwegs bist, zum Beispiel: Wie weit ist es von Burgos nach León mit dem Auto? Schreibe "zu Fuß", "mit dem Fahrrad" oder "mit dem Auto". "Fahren" allein wählt keine Autofahrt aus, und ohne diese Angabe wird der Weg zu Fuß berechnet. Die Frage braucht außerdem ein Wort über das Hinkommen, etwa Route, Weg, weit, komme oder fahren. Schreib die Namen der Orte so, wie sie geschrieben werden, mit einem Großbuchstaben am Anfang. Der Chat beantwortet eine Routenfrage mit dem Routenmotor und der Karte, nie mit dem KI-Modell, die Wegbeschreibung ist also nicht erfunden.
+
+Gleich nach einer Route behält eine kurze Frage die zwei Orte: "Und mit dem Fahrrad?" gibt denselben Weg mit dem Fahrrad, "Und zurück mit dem Auto?" gibt den Rückweg mit dem Auto, und "Und von Vivar del Cid?" gibt einen neuen Start mit demselben Ziel. Bei einer Frage zu etwas anderem wird die Route nicht weiter behalten.
+
+In einem Terminal lautet der Befehl ai-2 route "FROM" "TO". Er geht zu Fuß, außer du fügst --bike oder --car hinzu. Ein Ort ist ein Name aus der Ortsliste der Karte oder ein Punkt, geschrieben als Breite und Länge, zum Beispiel 60.1699,24.9384.
+
+Jede Route wird zweimal im Ordner ~/.local/share/ai2/routes/ gespeichert. Die eine Datei ist eine GPX-Datei, die ein GPS-Gerät oder eine Karten-App auf einem Handy öffnen kann. Die andere ist ein Bild der Route, eine SVG-Datei, die Firefox öffnet: es zeigt die Linie des Weges von A nach B, eine Marke alle paar Kilometer und die Orte in der Nähe. Das Bild ist eine Skizze davon, wo der Weg verläuft. Es ist keine Karte, und die Straßen rund um die Route sind nicht darauf.
+
+Jede Antwort endet mit dem Datum der Kartendaten. Straßen ändern sich, eine Route ist also nur so aktuell wie dieses Datum. Die Route zeigt, wohin Straßen und Wege führen. Sie weiß nichts über Verkehr, gesperrte Straßen oder das Wetter, und sie sagt nicht, ob eine Straße sicher ist.

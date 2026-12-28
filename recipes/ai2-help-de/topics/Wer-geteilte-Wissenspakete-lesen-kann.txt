@@ -1,0 +1,3 @@
+Wer was sehen kann, wenn du Wissenspakete teilst
+
+Wenn du teilst, können Leute in deinem Netzwerk die installierten Wissenspakete sehen und sonst nichts. Jeder, der die Adresse erreichen kann, kann sie ohne Passwort lesen. Dazu gehören Wissenspakete, die aus einer Datei installiert wurden, auch solche, die du aus deinen eigenen Dokumenten gemacht hast. Deine privaten Sammlungen von Dokumenten, deine Chats und das KI-Modell können nicht gesehen werden. Sieh dir die Liste der installierten Wissenspakete an, bevor du teilst, und wähle Teilen beenden, wenn du fertig bist.

@@ -1,0 +1,9 @@
+Die KI anhalten und den Arbeitsspeicher freigeben
+
+Die lokale KI hält ihr Modell im Speicher, solange sie läuft, und auf einem kleinen Computer ist das der größte Teil des Speichers. Um ihn zurückzubekommen, führe ai-2 stop aus. Das beendet den Chat-Server und den Server für den Dokumentenindex, und der Speicher ist sofort frei.
+
+Du musst sie nicht nach jeder Frage anhalten. Auf kleinen Computern beendet sich der Server nach ein paar Minuten ohne Nutzung von selbst. Auf Computern mit mehr Speicher bleibt er geladen, damit die nächste Frage sofort beantwortet wird, und mit ai-2 stop beendest du ihn früher.
+
+Um zu sehen, ob etwas läuft, zeigt free -m den benutzten Speicher, und ai-2 doctor meldet den Zustand des KI-Motors und des Modells.
+
+Sie wieder zu starten kostet nur die Zeit, das Modell von der Platte zu lesen, das sind Sekunden auf einer SSD und bis zu einer Minute auf einer alten Festplatte. Durch das Anhalten geht nichts verloren: die Modelle bleiben auf der Platte, und deine indexierten Dokumente bleiben unberührt.

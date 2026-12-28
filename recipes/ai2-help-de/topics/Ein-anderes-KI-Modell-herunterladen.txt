@@ -1,0 +1,11 @@
+Ein anderes KI-Modell herunterladen und sehen, welche auf diesem Computer sind
+
+Um die KI-Modelle auf diesem Computer und die zu sehen, die AI-2 herunterladen kann, führe ai-2 model list in einem Terminal aus. Es zeigt jedes Modell mit seiner Größe und markiert das, das für diesen Computer empfohlen wird, und das, das in Benutzung ist.
+
+Um das für diesen Computer empfohlene Modell herunterzuladen, führe ai-2 model pull aus. Um ein anderes herunterzuladen, füge seinen Namen aus der Liste hinzu, zum Beispiel ai-2 model pull qwen2.5-0.5b. Der Download braucht das Internet. Wenn er unterbrochen wird, macht derselbe Befehl dort weiter, wo er aufgehört hat, und jede Datei wird geprüft, bevor sie angenommen wird. Sobald ein Modell auf der Platte ist, wird es offline benutzt, ohne Internet.
+
+Welches Modell passt: führe ai-2 recommend aus. Es nennt das größte Modell, das in den Speicher dieses Computers passt und noch in brauchbarer Geschwindigkeit antwortet, ausgehend von der Geschwindigkeit, die AI-2 mit ai-2 benchmark gemessen hat. Ein größeres Modell ist hier nicht immer besser: eines, das in den Speicher passt, kann auf einem alten Computer trotzdem zu langsam zum Benutzen sein.
+
+Um mit einem anderen Modell als dem empfohlenen zu chatten, starte den Chat mit ai-2 chat --model und wähle es aus. AI-2 startet ein Modell von selbst nur dann, wenn dieser Computer es fassen kann. Wenn das Modell, das du willst, nicht passt, wähle ein kleineres, oder benutze --model, um es trotzdem zu versuchen.
+
+Um Plattenplatz freizugeben, lösche ein Modell mit ai-2 model rm und seinem Namen. ai-2 model verify prüft die heruntergeladenen Dateien noch einmal.

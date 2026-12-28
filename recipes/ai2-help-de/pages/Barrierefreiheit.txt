@@ -1,0 +1,33 @@
+Barrierefreiheit
+
+AI-2 will benutzbar sein, ohne zu sehen, mit der lokalen KI selbst als Teil der Antwort. Diese Seite ist der ehrliche Stand, was heute funktioniert, was Hilfe braucht und was geplant ist. Rückmeldungen, Korrekturen und Angebote zum Testen sind sehr willkommen in Discussions (https://github.com/ProWoos-Devs/ai-2/discussions).
+
+Was heute funktioniert
+
+Chat mit einem Screenreader. ai-2 chat --terminal gibt ganze Sätze aus, einen pro Zeile, denen Screenreader gut folgen, lokal in einem Terminal oder über SSH mit dem Screenreader auf deinem eigenen Computer. Wenn Orca läuft, öffnet der Menüeintrag AI-2 Chat automatisch den Chat im Terminal statt der App AI-2 Gopher, die mit Orca nicht getestet ist.
+
+Gesprochener Chat. ai-2 chat --terminal --speak spricht jede Antwort laut über speech-dispatcher, auf Englisch, Spanisch oder Deutsch, je nach deiner Systemsprache. Schnelle Ausgabe Token für Token für sehende Benutzer, die das lieber mögen: --stream.
+
+Einrichtung mit einem Befehl. ai-2 accessibility setup installiert die Screenreader-Programme (Orca, speech-dispatcher, espeak-ng, eine sudo-Abfrage), schaltet die Hilfstechnologien von XFCE ein, startet Orca bei deiner nächsten Anmeldung automatisch und legt Super+Alt+S darauf, Orca zu starten oder neu zu starten. ai-2 accessibility zeigt den aktuellen Stand. Das geschieht nur auf Wunsch. Auf Computern, die nicht danach fragen, ändert sich nichts.
+
+Gesprochene Aktualisierungen. Wenn ein Screenreader läuft, wird die Meldung "Updates verfügbar" gesprochen und nicht nur kurz als Blase gezeigt.
+
+Alles Wichtige ist ein Terminalprogramm. Die Einrichtung, der Chat, ai-2 profile, doctor und die Aktualisierungen laufen alle in einem Terminal mit einfacher zeilenweiser Ausgabe, und alles davon funktioniert über SSH, so dass du einen Computer mit AI-2 ganz von einem anderen Computer aus mit deinem eigenen Screenreader bedienen kannst.
+
+Was noch nicht funktioniert, ehrlich gesagt
+
+Die Installation braucht zurzeit sehende Hilfe. Das grafische Installationsprogramm läuft als root, was es für Orca unsichtbar macht (eine Einschränkung der zugrunde liegenden Software), und das ISO bringt noch keinen Screenreader für die Live-Sitzung mit. Eine sehende Person wird einmal gebraucht, für die Installation selbst. Nach dem ersten Start macht ai-2 accessibility setup das installierte System zu deinem. Wir sagen das offen, statt etwas anderes zu versprechen.
+
+Die Chat-Seite im Browser (ai-2 chat --browser) ist nicht von uns. Sie ist die eingebaute Oberfläche von llama-server. Nimm stattdessen den Chat im Terminal.
+
+Die kleinsten Computer bekommen nur die Grundlagen. Auf der Stufe Tiny (2 GB) gibt es keine Spracheingabe und nur die Stimme von espeak-ng. Die KI antwortet als Text in Lesegeschwindigkeit. Die Einrichtung sagt dir, was dein Computer erreicht hat, im selben ehrlichen Ton, den sie für die Qualität der Modelle benutzt.
+
+Die KI kann sich irren. Die mitgelieferten Modelle sind klein und können falsche Fakten überzeugt behaupten. Nichts, was die KI sagt, führt von selbst Befehle aus oder ändert dein System, und sie sollte nie deine Quelle für genaue Zahlen, medizinische oder finanzielle Fakten oder für Befehle zum Eintippen sein.
+
+Geplant
+
+Natürliche Stimmen je nach Stufe (Piper), eine gesprochene Live-Sitzung auf dem ISO und ein Sprachassistent "frag den Computer", der nur liest und sich auf die echten, deterministischen Fakten des Computers stützt. Der vollständige Plan mit seinen offenen Prüfschritten liegt im Arbeitsbereich des Projekts. Einzelne Punkte werden erst ausgeliefert, nachdem sie auf echter alter Hardware geprüft wurden.
+
+Testen und Rückmeldungen
+
+Berichte von Menschen, die Screenreader benutzen, sind mehr wert als jeder unserer Tests. Wenn du AI-2 ausprobieren kannst, über SSH ist ein vollwertiger Weg, sag Hallo in Discussions (https://github.com/ProWoos-Devs/ai-2/discussions) oder eröffne ein Issue (https://github.com/ProWoos-Devs/ai-2/issues). Hänge ~/ai2-report.txt von ai-2 report an, wenn sich etwas falsch verhält.

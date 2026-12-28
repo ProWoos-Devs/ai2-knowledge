@@ -1,0 +1,15 @@
+Wissenspakete auf einem Handy, einem Tablet oder einem anderen Computer lesen
+
+Ein Computer mit AI-2 kann jedes Handy, jedes Tablet und jeden Computer in seiner Nähe seine Wissenspakete lesen lassen. Die anderen Geräte brauchen nur einen Browser, es muss keine App installiert werden. Der QR-Code im Fenster Wissenspakete ist für das Handy: richte seine Kamera auf den Code, und die Leseseite öffnet sich. Damit andere Geräte nicht mehr von deinem Computer lesen, wähle Teilen beenden oder schließe das Fenster. Das Teilen beginnt nie von selbst.
+
+Bevor du teilst, solltest du wissen, wer was lesen kann. Jeder, der die Adresse erreichen kann, kann die installierten Wissenspakete lesen, ohne Passwort. Dazu gehören Wissenspakete, die aus einer Datei installiert wurden, auch solche, die du selbst aus deinen eigenen Notizen gemacht hast, sieh dir also zuerst die Liste der installierten Wissenspakete an. Deine privaten Sammlungen, deine Chats und das KI-Modell werden nicht geteilt. Die Seiten sind zum Lesen und Suchen da, und es gibt auf ihnen keinen Chat mit der KI.
+
+Wenn der Computer und die anderen Geräte im selben Netzwerk sind, öffne auf dem Computer mit AI-2 Anwendungen > AI-2 > Wissenspakete, wähle Teilen und dann In dem Netzwerk, das du benutzt. Wenn der Computer mehr als eine Netzwerkadresse hat, listet das Fenster sie auf: wähle Hier teilen neben der, in deren Netzwerk die anderen Geräte sind. Das Fenster zeigt dann eine Adresse wie http://192.168.1.20:7080/ und den QR-Code. Die Seite, die sich auf dem Handy öffnet, hat ein Suchfeld und die Wissenspakete unter ihren Kategorien, und jedes Thema öffnet sich als eine Seite zum Lesen.
+
+Wenn es gar kein WLAN gibt, in einem Klassenzimmer, bei einem Stromausfall oder in einem Zelt, wähle Teilen, dann Mit einem eigenen WLAN, dann Netzwerk starten. Der Computer baut selbst ein kleines WLAN-Netz auf, ohne Router und ohne Internet. Das Fenster zeigt dann zwei QR-Codes: der erste verbindet mit dem Netzwerk, und der zweite öffnet die Seite. Du kannst auch den Namen, das Passwort und die Adresse eintippen, die es zeigt. Das Handy meldet vielleicht, dass dieses Netzwerk kein Internet hat. Das ist richtig, bleib damit verbunden. Wenn der Computer in einem WLAN war, verlässt er es solange und versucht danach, sich wieder zu verbinden. Wenn das nicht gelingt, wähle dein übliches WLAN im Netzwerkmenü. Wenn das Fenster warnt, dass das Netzwerk vielleicht noch an ist, wähle noch einmal Teilen beenden.
+
+Nicht jede WLAN-Karte kann ein Netzwerk aufbauen, und das Fenster sagt das. Ein Router ohne Internet oder der Hotspot eines Handys erledigt dann dieselbe Aufgabe: verbinde den Computer und die anderen Geräte damit und wähle In dem Netzwerk, das du benutzt.
+
+Auf einem Tablet, das mehrere Leute benutzen, schließe den Browser, bevor du es weitergibst. Seine Zurück-Schaltfläche kann die letzte Frage noch zeigen, nachdem das Teilen beendet ist.
+
+In einem Terminal macht ai-2 share dasselbe in dem Netzwerk, das du benutzt, ohne den QR-Code. Bei mehr als einer Netzwerkadresse listet es sie auf, und ai-2 share --host ADDRESS wählt eine aus. Ctrl-C beendet es.

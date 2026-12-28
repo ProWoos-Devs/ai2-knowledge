@@ -1,0 +1,49 @@
+Modelle
+
+AI-2 führt einen gepflegten Katalog lokaler Modelle, die es gut ausführen kann. Alles wird mit den Befehlen ai-2 model verwaltet, siehe Befehle.
+
+Der Katalog
+
+Modell Parameter Download Höchster RAM-Verbrauch Lizenz
+Gemma 3 270M Instruct 0.27B 242 MB ~650 MB Gemma Terms of Use
+Qwen2.5 0.5B Instruct 0.5B 380 MB ~900 MB Apache 2.0
+Qwen3.5 0.8B (MTP) 0.8B 525 MB ~1.2 GB Apache 2.0
+Gemma 3 1B Instruct 1.0B 770 MB ~1.5 GB Gemma Terms of Use
+Qwen3 1.7B 1.7B 1.06 GB ~2 GB Apache 2.0
+SmolLM3 3B 3.0B 1.83 GB ~3.3 GB Apache 2.0
+Qwen2.5 7B Instruct 7.0B 4.47 GB ~6.8 GB Apache 2.0
+
+Alle Modelle sind GGUF-Quantisierungen Q4_K_M und lassen sich anonym herunterladen (kein Konto bei Hugging Face, kein Klick zum Annehmen einer Lizenz). Der aktuelle Katalog mit Prüfsummen ist ai2/data/models.yml (https://github.com/ProWoos-Devs/ai-2/blob/main/ai2/data/models.yml). Er wird mit dem Paket ai-2 über sudo pacman -Syu aktualisiert.
+
+Suchmodelle (für deine Dokumente, nicht für den Chat)
+
+ai-2 doc indexiert deine Dokumente mit einem Suchmodell für Text, einer anderen Art von Katalogeintrag, die nie für den Chat angeboten wird. Ausgewählt am 2026-09-14 mit einem spanischen Testdokument (die Verfassung, 37 Teile, 12 Fragen, war der richtige Teil unter den ersten 3):
+
+Modell Parameter Download Höchster RAM-Verbrauch beim Indexieren Spanischer Test Verwendet auf
+Nomic Embed Text v2 MoE (mehrsprachig) 0.475B (0.305B aktiv) 345 MB ~1.1 GB 12/12 Standard und höher
+Nomic Embed Text v1.5 (Englisch) 0.137B 85 MB ~300 MB 11/12 Tiny und Light
+
+Beide Apache 2.0, Repositorys der Hersteller selbst, anonyme Downloads. all-MiniLM-L6-v2 (das Suchmodell, das die Stufendateien früher nannten) fand 4 von 12 und wurde nicht in den Katalog aufgenommen. Der Preis ist die Geschwindigkeit: Auf dem Referenz-Laptop von 2016 (2 Kerne, SSE4.2-Build) verarbeitet jedes der beiden nomic-Modelle etwa 9 Token pro Sekunde, das Indexieren ist dort also eine Aufgabe nach dem Muster "starten und später wiederkommen", siehe Befehle.
+
+Downloads, denen du vertrauen kannst
+
+ai-2 model pull setzt unterbrochene Downloads fort, statt neu zu beginnen, prüft jede Datei gegen die SHA-256 des Katalogs, bevor es sie annimmt, und weigert sich, auf einer vollen Festplatte zu beginnen. ai-2 model verify prüft jederzeit alles auf der Festplatte erneut.
+
+Wie die Empfehlung funktioniert
+
+ai-2 recommend verbindet zwei Tatsachen über deinen Computer:
+
+1. Was hineinpasst. Modelle, deren gemessener höchster RAM-Verbrauch (mit der Spitze beim Laden und dem KV-Cache, nicht nur die Dateigröße) in deinen RAM passt und dem System Reserve lässt.
+2. Was läuft. Die Geschwindigkeit jedes passenden Modells wird aus deiner Messung geschätzt, und die Empfehlung ist das größte Modell, das noch mit brauchbarer Geschwindigkeit läuft.
+
+Wenn ein größeres Modell in den RAM passt, aber zu langsam wäre, oder wenn keines die Untergrenze für die Geschwindigkeit erreicht, empfiehlt AI-2 für die schwere Arbeit eine KI auf einem anderen Computer, statt etwas vorzutäuschen, und sagt, warum. Lokal, wo es geht, entfernt nur nach ausdrücklicher Wahl.
+
+AI-2 startet ein Chat-Modell von selbst nur, wenn dieser Computer es halten kann. Wenn nichts auf der Festplatte mit dieser Reserve passt, nimmt es das kleinste Modell auf der Festplatte, sofern das dem System noch etwa 800 MiB lässt, und sonst startet es keines und sagt, was zu tun ist: ein kleineres Modell, oder --model, um trotzdem eines zu versuchen, was deine Entscheidung ist.
+
+Die Empfehlung hält dich nie auf: Wenn du ihren Download ablehnst, nehmen ai-2 chat und ai-2 serve einfach das beste Modell, das schon auf der Festplatte ist.
+
+Das Startmodell
+
+Die ISO bringt Gemma 3 270M mit, eine frische Installation chattet also ohne Netzwerk. AI-2 sagt offen, was es ist: Modelle unter 1B sind flüssig und schnell, aber bei Fakten und beim Rechnen unzuverlässig. Sobald du online bist, bietet die Einrichtung ein Modell an, das wirklich zu deinem Computer passt.
+
+Ein gemessener Vorbehalt aus dem Katalog: Qwen3.5 0.8B hat einen Kopf für Multi-Token-Prediction, aber spekulatives Dekodieren halbiert seine Geschwindigkeit auf einer alten CPU, deren Rechenleistung die Grenze ist, deshalb schaltet AI-2 es dort nicht ein.

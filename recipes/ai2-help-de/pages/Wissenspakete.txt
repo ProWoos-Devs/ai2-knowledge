@@ -1,0 +1,151 @@
+Wissenspakete
+
+Ein Wissenspaket ist eine Sammlung von Dokumenten, die dein Computer ohne Internetverbindung durchsuchen und aus der er antworten kann, wobei er zu jeder Antwort die Quelle nennt. AI-2 installiert es als Sammlung wie jede andere, sodass ai-2 doc search und ai-2 doc ask es sofort finden.
+
+Im Community-Katalog, https://github.com/ProWoos-Devs/ai2-knowledge, ist jedes Wissenspaket mit seinem Download aufgeführt, und dort teilst du eines, das du erstellt hast. Jeder kann ein Wissenspaket hinzufügen, und die drei, die mit AI-2 kommen, stehen dort zusammen mit denen aller anderen.
+
+Wissenspakete gibt es, weil das Indexieren der langsame Teil ist. Ein Buch durchsuchbar zu machen läuft auf einem Laptop von 2011 mit wenigen Teilen pro Sekunde und dauert Minuten bis Stunden. Es danach zu durchsuchen dauert Sekunden. Ein Wissenspaket ist diese langsame Arbeit, einmal auf einem schnellen Computer erledigt und als eine Datei weitergegeben.
+
+Wissenspakete benutzen
+
+Befehl Was er macht
+
+ai-2 knowledge list Die auf diesem Computer installierten Wissenspakete, mit Version und Lizenz.
+
+ai-2 knowledge available Die Wissenspakete des Community-Katalogs, die dieses AI-2 mit ihrem Namen holen kann, und welche davon du schon hast.
+
+ai-2 knowledge install ID Eines mit seinem Namen holen, prüfen und installieren.
+
+ai-2 knowledge install FILE.ai2pack Eine Wissenspaket-Datei installieren, die du aus dem Katalog (https://github.com/ProWoos-Devs/ai2-knowledge) heruntergeladen hast, die dir jemand gegeben hat oder die du selbst erstellt hast.
+
+ai-2 knowledge remove ID Ein installiertes Wissenspaket entfernen.
+
+ai-2 knowledge export NAME Eine deiner eigenen Dokumentsammlungen in eine Wissenspaket-Datei umwandeln.
+
+Dasselbe geht unter Anwendungen > AI-2 > Wissenspakete. Dort stehen die auf diesem Computer installierten Wissenspakete, jedes mit Entfernen daneben. Ein Wissenspaket, das mit AI-2 kommt, hat keine Schaltfläche Entfernen, weil seine Dateien zu einem Paket gehören.
+
+Dann frag, auf die gewöhnliche Art:
+
+Die Textstellen selbst, mit ihrer Quelle.
+
+ai-2 doc search "how do I find a big file?"
+
+Die KI antwortet aus diesen Textstellen.
+
+ai-2 doc ask "how do I find a big file?"
+
+Im Menü ist es Anwendungen > AI-2 > Wissenspakete. Gib oben im Fenster eine Frage ein und wähle Suchen. Die Listen darunter beschränken die Suche auf eine Sprache oder eine Kategorie. Es zeigt die nächstliegenden Textstellen aus den Dokumenten auf diesem Computer, also ist nichts in der Antwort von der KI geschrieben, und Das ganze Thema lesen öffnet das ganze Thema. Es durchsucht auch deine eigenen Dokumente, die unter der Kategorie Meine Dokumente stehen. Bis Version 0.41.1 war das ein eigener Eintrag, Wissenspakete durchsuchen.
+
+Im AI-2 Chat macht die Schaltfläche Wissenspakete durchsuchen unter dem Nachrichtenfeld dasselbe aus der App AI-2 Gopher heraus (AI-2 0.28.0 mit AI-2 Gopher 1.6.0 oder neuer). Sie öffnet ein Menü mit einer Suche über alle Wissenspakete auf diesem Computer, auch die aus einer Datei installierten, und mit einer Suche und einer Themenliste für jedes einzelne. Die Ergebnisse stehen unter der Überschrift Nächstliegende Textstellen, weil der nächstliegende Text auch dann zurückkommt, wenn kein Wissenspaket die Frage abdeckt. Jedes Ergebnis nennt seine Quelle, Das ganze Thema lesen öffnet das ganze Dokument, und der Pfeil Zurück führt zum Gespräch zurück, so wie du es verlassen hast. Nichts dort ist von der KI geschrieben, und jede Suche steht für sich. Eine Suche über Wissenspakete, die mit verschiedenen Suchmodellen gebaut wurden, wechselt für jedes den Motor des Suchmodells, was viel langsamer ist.
+
+Ab der Version nach 0.29.5 gilt: Wenn du dem Chat eine Frage stellst und kein Wissenspaket auf diesem Computer eine passende Textstelle hat, nennt der Chat vielleicht ein Wissenspaket aus dem Katalog, das nach der Installation eine Textstelle dazu zeigen würde. Er gibt den Titel, Anwendungen > AI-2 > Wissenspakete und den Befehl ai-2 knowledge install ID an, über der Antwort der KI, und er sagt "könnte zu deiner Frage passen", weil eine nahe Textstelle nicht immer die Antwort ist. Der Chat schlägt Wissenspakete vor, die ein Suchmodell benutzen, das für deine Frage schon benutzt wird. Öffne nach der Installation Anwendungen > AI-2 > Wissenspakete und wähle "Durchsuchen und aktualisieren", um ein Wissenspaket in deiner Sprache zu finden.
+
+ai-2 doc search braucht überhaupt kein Chat-Modell, deshalb antwortet es in Sekunden auf einem alten Computer, auf dem ask Minuten braucht. Beide nennen, woher der Text stammt, bei einem PDF bis zur Seite, und die Lizenz und die Namensnennung des Wissenspakets werden mit seinen Ergebnissen ausgegeben.
+
+Ein eigenes Wissenspaket erstellen
+
+Öffne Anwendungen > AI-2 > Wissenspakete und wähle Erstellen. Gib dem Wissenspaket einen Titel, wähle die Sprache der Dokumente, zieh dann Textdateien oder PDFs hinein und füge Notizen ein. Führe für ein eingescanntes PDF zuerst eine Texterkennung durch. Erstellen indexiert die Dokumente auf diesem Computer. Wenn das Suchmodell fehlt, zeigt das Fenster zuerst die Größe des Downloads. Sobald das Modell auf der Festplatte ist, kannst du ohne Internet erstellen und suchen. Das Indexieren auf Spanisch und in anderen Sprachen, die das mehrsprachige Modell benutzen, braucht mehr Arbeitsspeicher als das Indexieren auf Englisch.
+
+Probiere eine Frage in der neuen Sammlung aus. Du kannst sie unter Meine privaten Sammlungen oder im Chat unter Diese Sammlung befragen wieder öffnen. Eine Sammlung, die du erstellst, bleibt in deinem eigenen Konto auf diesem Computer. Wissenspaket-Datei speichern macht eine tragbare Kopie mit dem durchsuchbaren Text der Dokumente. Öffne auf einem anderen Computer mit AI-2 Wissenspakete > Aus einer Datei installieren und wähle die Kopie auf deinem USB-Stick. Auch der andere Computer braucht das passende Suchmodell.
+
+Für die Community vorbereiten ist freiwillig. Gib Autor, Quellenangaben, Lizenz zur Weitergabe und Kategorie an. Das Fenster speichert die Wissenspaket-Datei unter packs/ und eine catalog-entry.yml mit der Prüfsumme und den Katalogangaben. Es prüft den Kandidaten mit dem mitgelieferten Katalogprüfer, einschließlich einer frischen Installation. Nichts wird hochgeladen. Um es einzureichen, füge die Wissenspaket-Datei und ihren Eintrag nach der Anleitung der Community (https://github.com/ProWoos-Devs/ai2-knowledge/blob/main/CONTRIBUTING.md) zum Katalog hinzu.
+
+Im Terminal
+
+Das ist der typische Fall zu Hause: Ein neuerer Computer indexiert, der alte fragt. Auf dem schnellen Computer:
+
+ai-2 doc index --in recipes ~/Documents/recipes/*.pdf
+
+ai-2 knowledge export recipes -o recipes.ai2pack
+
+Kopiere die Datei hinüber, dann auf dem alten Computer:
+
+ai-2 knowledge install recipes.ai2pack
+
+ai-2 doc search "how long do I boil an egg?"
+
+Das Wissenspaket enthält den Text der Dokumente und den Suchindex, nicht deine Dateipfade. Ein Wissenspaket kann nur mit dem Suchmodell durchsucht werden, mit dem es gebaut wurde, und AI-2 holt dieses Modell für dich, wenn es fehlt (bei einer Installation von der ISO vom 2026-09-16 oder später ist das englische schon auf dem Computer).
+
+Ein Thema eines Wissenspakets kann eine kurze Antwort für den AI-2 Chat enthalten, einen Abschnitt mit der Überschrift SHORT ANSWER (RESPUESTA CORTA in einem spanischen Thema, KURZE ANTWORT in einem deutschen), mit der Überschrift in Großbuchstaben allein in ihrer Zeile, einer Leerzeile darüber und darunter, einmal im Thema, und darunter die Antwort in höchstens 150 Wörtern vor der nächsten Überschrift in Großbuchstaben. Wenn eine Frage im Chat zum Anfang eines solchen Themas passt, zeigt der Chat diese Antwort anstelle der gefundenen Textstelle, und ein Thema ohne den Abschnitt, der freiwillig ist, wird wie bisher gezeigt.
+
+Die drei Wissenspakete, die mit AI-2 kommen
+
+Welche davon schon auf deinem Computer sind, hängt davon ab, wie er AI-2 bekommen hat.
+
+Von der ISO vom 2026-09-16 oder später installiert: Alle drei sind schon da, und auch das englische Suchmodell, das sie brauchen. Nichts herunterzuladen, nichts einzurichten. ai-2 knowledge list zeigt sie und ai-2 doc search antwortet sofort, ganz ohne Netzwerk.
+
+Ein älteres AI-2, das aktualisiert wurde: Die Wissenspakete kommen nicht durch eine Aktualisierung dazu, weil eine Aktualisierung Pakete ändert und nicht deine Dokumente. ai-2 knowledge available führt sie auf und ai-2 knowledge install ID holt eines, was beim ersten Mal auch das englische Suchmodell holt.
+
+Wissenspaket Was darin ist
+
+ai2-help Die eigene Dokumentation von AI-2, damit ein Computer ohne funktionierendes Netzwerk trotzdem "how do I get the WiFi working?" beantworten kann
+
+linux-essentials Zwanzig alltägliche Aufgaben auf einem Linux-Computer, für AI-2 geschrieben (das runit benutzt, also gibt es systemctl hier nicht)
+
+everyday 196 Länder mit ihren Hauptstädten, Währungen, Amtssprachen und Ländercodes, aus Wikidata
+
+Alle drei sind auf Englisch und teilen sich ein Suchmodell, also kostet die Installation eines zweiten und dritten Wissenspakets nur das Wissenspaket selbst.
+
+Diese drei sind dazu da, zu zeigen, was ein Wissenspaket macht. Jedes andere Wissenspaket kommt aus dem Community-Katalog: ai-2 knowledge browse führt sie auf, darunter First Aid, und installiert die, die du auswählst.
+
+Wissenspakete in einem Browser lesen, auf einem Handy oder einem anderen Computer
+
+Ein Computer mit AI-2 kann jedes Handy, jedes Tablet und jeden Computer im selben Netzwerk seine Wissenspakete lesen lassen. Diese Geräte brauchen nur einen Browser, und nichts davon braucht das Internet.
+
+Öffne auf dem Computer mit AI-2 Anwendungen > AI-2 > Wissenspakete und wähle Teilen, dann In dem Netzwerk, das du benutzt. Das Fenster zeigt die Adresse, die auf den anderen Geräten zu öffnen ist, einen QR-Code, den die Kamera eines Handys lesen kann, und die Wissenspakete, die es teilt. Teilen beenden oder das Schließen des Fensters beendet es, und ebenso der Verlust dieser Netzwerkadresse.
+
+Dasselbe in einem Terminal, ohne den QR-Code:
+
+ai-2 share
+
+Es gibt die Adresse aus, die auf den anderen Geräten zu öffnen ist, zum Beispiel http://192.168.1.20:7080/, und die Namen der Wissenspakete, die es teilt. Wenn der Computer mehr als eine Netzwerkadresse hat, führt es sie auf und du wählst eine mit --host ADDRESS. Die erste Seite hat ein Suchfeld und die Wissenspakete unter ihren Kategorien, denselben wie im Katalog, und jedes Thema öffnet sich als eine Seite zum Lesen. Wo es mehr als eine Sprache gibt, zeigen Links über der Liste die Wissenspakete in einer davon.
+
+Wo es kein WLAN gibt
+
+Ein Klassenzimmer ohne WLAN, ein Stromausfall, ein Zelt. Wähle im selben Fenster Teilen, Mit einem eigenen WLAN, dann Netzwerk starten. Der Computer baut selbst ein kleines WLAN auf, ohne Router und ohne Internet. Das Fenster zeigt zwei Schritte für die anderen Geräte: mit dem Netzwerk verbinden, mit seinem Namen, seinem Passwort und einem QR-Code, und die Adresse öffnen, mit einem zweiten QR-Code.
+
+Ein Handy meldet vielleicht, dass das Netzwerk kein Internet hat. Das ist richtig, bleib damit verbunden.
+Die Geräte, die sich verbinden, erreichen die Wissenspakete und sonst nichts. Sie bekommen kein Internet über den Computer, auch wenn er welches hat, und erreichen weder seine anderen Programme noch seine anderen Netzwerke noch einander.
+Wenn der Computer in einem WLAN war, verlässt er es in dieser Zeit und versucht danach, dorthin zurückzukehren. Wenn das nicht gelingt, wähle es im Netzwerkmenü der Leiste. Eine Verbindung per Kabel bleibt.
+Der Name und das Passwort sind jedes Mal neu. Teilen beenden schließt die Seiten und beendet das Netzwerk, und ebenso das Schließen des Fensters oder wenn das Programm aus einem anderen Grund endet. Wenn das Fenster warnt, dass das WLAN vielleicht noch an ist, wähle noch einmal Teilen beenden.
+Nicht jede WLAN-Karte kann ein Netzwerk aufbauen. Das Fenster sagt es, und dann erfüllt ein Router ohne Internet oder der Hotspot eines Handys denselben Zweck: Verbinde den Computer und die anderen Geräte damit und wähle In dem Netzwerk, das du benutzt.
+Du musst direkt am Computer angemeldet sein. Es funktioniert nicht aus einer Anmeldung aus der Ferne, und ai-2 share baut kein Netzwerk auf.
+
+Wer sie lesen kann, und was
+
+Wer sie lesen kann: alle, die diese Adresse erreichen können, ohne Passwort. In einem gemeinsam genutzten WLAN sind das alle, die darin sind.
+Was geteilt wird: die Wissenspakete, die installiert waren, als du es gestartet hast, so wie sie damals waren, und sonst nichts. Eines, das du in dieser Zeit aktualisierst, ersetzt oder entfernst, wird nicht mehr geteilt, und das Fenster oder der Befehl sagt es. Starte es neu, um das neue zu teilen. Deine eigenen Dokumente, deine Chats und das KI-Modell sind von diesen Seiten aus nicht erreichbar. AI-2 bis 0.39.0 ließ dich eigene Dokumente zu einem installierten Wissenspaket hinzufügen. Eines, das solche Dokumente enthält, wird ausgelassen, und der Befehl sagt das und wie du es ändern kannst.
+Wann: nur solange das Fenster auf dieser Seite offen ist oder der Befehl läuft. Es startet nie von selbst. Ctrl-C beendet den Befehl.
+Eine Suche eingrenzen: Die Listen Sprache und Kategorie neben dem Suchfeld beschränken sie auf diese Wissenspakete, und die Ergebnisseite behält die Auswahl. Eine Liste mit nur einer Möglichkeit wird weggelassen. Wissenspakete, die nicht im Katalog sind, stehen unter Andere Wissenspakete.
+Suchen: eine Suche nach der anderen, damit das Lesen für alle schnell bleibt. Wenn mehrere Leute suchen, sagt die Seite, wie viele Suchen zuerst kommen, und zeigt das Ergebnis von selbst. Eine Frage, die schon jemand gestellt hat, wird sofort beantwortet.
+Auf einem Tablet, das mehrere Leute benutzen: Die Frage steht nicht in der Adresse und nicht im Titel der Seite, also zeigt der Verlauf des Browsers sie nicht. Der Computer vergisst eine Ergebnisseite nach etwa zehn Minuten ohne Benutzung oder wenn das Teilen endet, aber ein Browser kann die Frage noch zeigen, wenn jemand zurückgeht. Schließe den Browser, bevor du das Tablet an den nächsten Leser weitergibst.
+
+Wissenspakete über Gopher lesen
+
+Gopher ist der eigene Weg von AI-2, die Wissenspakete zu lesen und zu durchsuchen, in der App AI-2 Gopher und in jedem Gopher-Client. Der Computer mit den Wissenspaketen kann für die anderen antworten. Auf ihm:
+
+ai-2 gopher --host 0.0.0.0
+
+Öffne auf einem beliebigen anderen Computer gopher://that-computer:7071/ in einem Textbrowser. AI-2 liefert w3m mit, das Gopher spricht. lynx kann es auch, und es gibt Clients für Handys. Auf der fragenden Seite wird nichts von AI-2 gebraucht.
+
+Das Menü bietet für jedes Wissenspaket einen Sucheintrag und eine Liste seiner Dokumente. Gib eine Frage in den Sucheintrag ein, und die Antwort kommt als die Textstellen selbst zurück, jede mit dem Dokument und der Seite, aus der sie stammt, und darunter die Lizenz und die Namensnennung des Wissenspakets. gopher://that-computer:7071/1/knowledge ist ein Menü mit einer Suche über alle Wissenspakete auf jenem Computer.
+
+Wähle im lokalen Chat Diese Sammlung befragen, wähle eine indexierte Sammlung oder ein Wissenspaket aus und gib dann deine Frage ein. Das Ergebnis zeigt Textstellen mit Quellenangabe nur aus dieser Sammlung, mit der kurzen Antwort eines Themas anstelle einer Textstelle am Anfang des Themas, wie im Chat. Öffne Das ganze Thema lesen, um die Quelle zu lesen, Erneut suchen, um in der Sammlung zu bleiben, oder benutze Zurück, um zum Gespräch zurückzukehren. Eine persönliche Sammlung kann mit ai-2 doc index --in lessons FILE hinzugefügt werden. Die Auswahl der Sammlungen und ihre Links zu privaten Dokumenten stehen nur demselben lokalen Linux-Konto zur Verfügung.
+
+Über das Netzwerk werden in der Voreinstellung nur Wissenspakete angeboten. Deine eigenen indexierten Dokumente bleiben auf deinem Computer, außer du fügst --all hinzu, und der Befehl sagt deutlich, was er offenlegt. Der Chat antwortet nur auf dem Computer, auf dem er läuft, weil Gopher keine Passwörter und keine Verschlüsselung hat. Andere Computer können die Wissenspakete lesen und durchsuchen, aber sie können das Chat-Modell nicht erreichen.
+
+Woher Wissenspakete kommen, und wohin deines geht
+
+Ein Ort, der Community-Katalog unter ProWoos-Devs/ai2-knowledge (https://github.com/ProWoos-Devs/ai2-knowledge). Seine Startseite führt jedes Wissenspaket auf, mit dem, was darin ist, wer es erstellt hat, seiner Sprache, Größe, Lizenz und einem Download-Link. Wissenspakete kann jeder erstellen: Die drei, die mit AI-2 kommen, hat das Projekt erstellt, aus Rezepten in diesem Repository, die jeder lesen und erneut ausführen kann, und sie stehen im Katalog neben denen aller anderen.
+
+Jeder Eintrag wird auf dieselbe Weise geprüft, bevor er angenommen wird: Die Datei wird heruntergeladen, mit ihrer Prüfsumme verglichen, von AI-2 selbst installiert und mit dem verglichen, was der Eintrag angibt. Niemand prüft, ob der Inhalt eines Wissenspakets richtig ist. Jeder Eintrag nennt, wer das Wissenspaket erstellt hat, und danach richtest du dich.
+
+Jede Version von ai-2 trägt eine Kopie des Katalogs im signierten Paket, und ai-2 knowledge install ID löst einen Namen nur mit dieser Kopie auf, sodass das, was ankommt, mit einem Hash verglichen wird, den die Signatur des Pakets abdeckt. Ein Wissenspaket, das nach der Veröffentlichung deines ai-2 zum Katalog hinzugefügt wurde, wird ab der nächsten Version mit seinem Namen aufgeführt. Lade bis dahin seine Datei aus dem Katalog herunter und führe ai-2 knowledge install FILE.ai2pack aus.
+
+Um ein Wissenspaket zu teilen, das du erstellt hast, hat dieses Repository eine Schritt-für-Schritt-Anleitung, CONTRIBUTING.md (https://github.com/ProWoos-Devs/ai2-knowledge/blob/main/CONTRIBUTING.md), die alles abdeckt, von einem Ordner mit Text bis zu einem aufgenommenen Katalogeintrag, auch das Bauen eines Wissenspakets auf einem Computer, auf dem AI-2 nicht läuft. Zwei Dinge sind am wichtigsten: Der Inhalt muss etwas sein, das du weitergeben darfst (gemeinfrei, CC0, CC BY oder CC BY-SA, mit der Zeile zur Namensnennung im Wissenspaket), und er muss Fragen beantworten, die in gewöhnlichen Worten gestellt werden, was in Tests bedeutete, Themen als Aufgaben zu schreiben, statt ein Nachschlagewerk zu kopieren.
+
+Was Wissenspakete nicht sind
+
+Sie bringen der KI nichts bei. Das Modell auf deinem Computer bleibt unverändert. Das Wissenspaket wird durchsucht, und ai-2 doc ask gibt die gefundenen Textstellen mit deiner Frage an das Modell, während jede Suche die Textstellen selbst zeigt und kein Modell fragt. Deshalb kann eine Antwort ihre Quelle nennen, und deshalb ist ein Wissenspaket so aktuell wie an dem Tag, an dem es gebaut wurde, nicht mehr.
+
+Aus diesem Grund vermeiden die Wissenspakete, die mit AI-2 kommen, alles, was veraltet: keine Preise, keine Einwohnerzahlen, keine Sicherheitsratschläge, kein "wer hat dieses Amt gerade inne". Ein Wissenspaket, das zwei Jahre auf einem Computer liegt, sollte immer noch stimmen.

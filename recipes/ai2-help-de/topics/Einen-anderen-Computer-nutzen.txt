@@ -1,0 +1,19 @@
+Einen stärkeren Computer in deinem Netzwerk nutzen
+
+Ein alter Laptop kann einen stärkeren Computer bitten, das Denken zu übernehmen. Der starke Computer lässt die KI laufen, der alte schickt die Frage und gibt die Antwort aus, und sonst ändert sich nichts: du tippst weiterhin ai-2 chat.
+
+Bevor du diese Befehle ausführst, setze an die Stelle von "choose-a-password" einen privaten Schlüssel, den du dir für diese Verbindung ausgedacht hast. Benutze auf beiden Computern denselben Schlüssel. Benutze nicht den aus dem Beispiel. Setze außerdem an die Stelle von "192.168.1.50" die Adresse des starken Computers in deinem Netzwerk.
+
+Teile auf dem starken Computer seine KI im Netzwerk:
+
+ai-2 serve --host 0.0.0.0 --api-key choose-a-password
+
+Es gibt die Adresse aus, auf der es lauscht, meist Port 8080. Lass diesen Befehl laufen. Er ist kein Hintergrunddienst.
+
+Speichere auf dem alten Computer diese Adresse einmal, mit deinem eigenen Schlüssel und der Adresse des starken Computers anstelle derer aus dem Beispiel:
+
+ai-2 remote set http://192.168.1.50:8080 --api-key choose-a-password
+
+Dann spricht ai-2 chat --remote mit ihm, und ai-2 remote default on sorgt dafür, dass auch das einfache ai-2 chat ihn benutzt. ai-2 remote test sagt, ob er erreichbar ist und welche Modelle er anbietet, ai-2 remote show sagt, was eingestellt ist, und ai-2 remote clear vergisst ihn.
+
+AI-2 sagt immer, wenn eine Frage diesen Computer verlässt, denn mit einer KI auf einem anderen Computer tut sie das. Auf dem anderen Computer muss nicht AI-2 laufen: alles, was das OpenAI-kompatible Protokoll spricht, funktioniert.

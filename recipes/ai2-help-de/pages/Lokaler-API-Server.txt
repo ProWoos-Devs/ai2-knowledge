@@ -1,0 +1,46 @@
+Lokaler API-Server
+
+Dein Computer mit AI-2 kann sein lokales Modell auch Programmen anbieten, nicht nur der Chat-Seite. ai-2 serve startet bei Bedarf den llama-server von llama.cpp mit dem empfohlenen Modell und stellt eine OpenAI-kompatible API bereit unter:
+
+http://127.0.0.1:8080
+
+Der Server beendet sich von selbst, wenn er nicht benutzt wird (wie lange, legt deine Stufe fest, 5 Minuten bei Tiny, 10 bei Light), damit ein Computer mit wenig Speicher seinen RAM zurückbekommt. Eine Chat-Seite, die nur offen gelassen wurde, hält ihn nicht am Laufen. Halte ihn sofort an mit ai-2 stop.
+
+Benutzung
+
+Jeder Client im OpenAI-Stil funktioniert, wenn du seine Basis-URL auf den Server richtest. Zum Beispiel:
+
+curl http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application/json" -d '{"messages": [{"role": "user", "content": "Hello"}]}'
+
+ai-2 chat benutzt denselben Server. Es wartet, bis der Server meldet, dass er bereit ist (nicht nur ein offener Port, denn llama-server beantwortet seine Zustandsprüfung, während er auf einer langsamen Festplatte noch ein Modell lädt), und öffnet den Chat. ai-2 chat --browser öffnet die eingebaute Weboberfläche.
+
+Von anderen Geräten aus
+
+In der Voreinstellung bindet sich die API nur an localhost. Um sie von anderen Computern in deinem Netzwerk aus zu benutzen, ist ein API-Schlüssel nötig. YOUR_KEY ist nur ein Beispiel: Setze an seine Stelle einen privaten Schlüssel, den du dir selbst ausgedacht hast, und nimm nicht den aus dem Beispiel.
+
+ai-2 serve --host 0.0.0.0 --api-key YOUR_KEY
+
+Eine Bindung außerhalb von localhost ohne Schlüssel wird abgelehnt, außer du gibst ausdrücklich --insecure an.
+
+ai-2 serve ist ein Befehl im Vordergrund, und es gibt dafür noch keinen Dienst, der beim Start des Computers läuft. Auf einem Computer, der andere Apps bedient, muss der Befehl am Laufen gehalten werden, in tmux oder screen oder in einem eigenen runit-Dienst. ai-2 chat startet einen Server immer nur auf localhost, ohne Schlüssel.
+
+Apps, die ihn benutzen können
+
+Jede App mit einer frei wählbaren OpenAI-kompatiblen Basis-URL nimmt http://HOST:8080/v1 plus den Schlüssel, den du an --api-key übergeben hast. HOST ist die Adresse des Computers mit AI-2 in deinem Netzwerk. Die folgenden dokumentieren ein solches Feld (von ihren Herstellern dokumentiert, Stand 2026-09-14, noch nicht von Anfang bis Ende von einem Computer mit AI-2 aus betrieben):
+
+Open WebUI: Settings, Admin, Connections, füge eine OpenAI-API-Verbindung mit der URL und dem Schlüssel hinzu.
+Paperless-GPT: LLM_PROVIDER=openai, OPENAI_BASE_URL=http://HOST:8080/v1, OPENAI_API_KEY.
+Open Notebook: Settings, Models, OpenAI-kompatibler Anbieter mit der Basis-URL und dem Schlüssel (seine Plätze für Embedding, Sprache-zu-Text und Text-zu-Sprache wollen eigene Endpunkte, die AI-2 heute nicht anbietet).
+Blinko: der Eintrag des Anbieters OpenAI mit einem eigenen API-Endpunkt.
+Home Assistant: nur über die Community-Integrationen Home LLM (Backend Generic OpenAI) oder Extended OpenAI Conversation (Base Url). Die eingebaute OpenAI-Integration von Home Assistant funktioniert nur mit dem offiziellen OpenAI-Endpunkt, seine Ollama-Integration braucht einen Ollama-Server, und seine Anthropic-Integration nimmt nur einen API-Schlüssel.
+
+Diese Apps laufen auf einem anderen Computer, der Computer mit AI-2 ist nur der Server. /v1/models meldet den Pfad der Modelldatei als Modell-ID. Es gibt auch einen Endpunkt für Embeddings: ai-2 serve --model nomic-embed-text-v2-moe --host 0.0.0.0 --api-key KEY (mit deinem eigenen Schlüssel anstelle von KEY) bietet /v1/embeddings auf Port 8081 an (das ist der Server, den ai-2 doc lokal benutzt, siehe Befehle).
+
+Welcher Computer der Server sein kann, ist eine Frage des AI Score, nicht der Stufe. Auf dem Referenz-Laptop von 2011 erzeugt das 0.5B-Modell etwa 2 Token pro Sekunde und liest Prompts nicht schneller, also dauert ein Prompt mit 1.000 Token Minuten bis zum ersten ausgegebenen Token. Solche Computer sind die Clients: Ein stärkerer Computer im Netzwerk führt ai-2 serve aus, und sie führen ai-2 chat --remote aus. Hintergrundaufgaben wie das Verschlagworten von Dokumenten vertragen einen langsamen Server, ein Sprachassistent nicht.
+
+Gut zu wissen
+
+ai-2 serve warnt, wenn der freie RAM unter dem gemessenen Höchstwert des Modells liegt, bevor du es auf die harte Tour merkst.
+ai-2 chat --model X weigert sich, sich mit einem Server zu verbinden, der ein anderes Modell hält.
+Die Voreinstellungen für die Kontextgröße kommen aus der angewendeten Stufe (1.024 Token bei Tiny).
+Solange noch kein AI Score gemessen ist, greifen serve und chat auf das beste Modell zurück, das schon auf der Festplatte ist, ein frischer Computer funktioniert also vor seiner ersten Messung.

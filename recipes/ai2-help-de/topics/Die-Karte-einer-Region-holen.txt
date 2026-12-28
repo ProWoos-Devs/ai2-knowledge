@@ -1,0 +1,17 @@
+Die Karte einer Region bauen und sehen, welche Karten auf diesem Computer sind
+
+Eine Route ohne Internet braucht die Karte der Region, in der sie liegt. AI-2 bringt keine Karten mit. Du baust die Karte einer Region einmal auf deinem eigenen Computer, und danach brauchen Routen in dieser Region kein Internet.
+
+Um zu sehen, welche Karten auf diesem Computer sind, welche Routen möglich sind und wie alt ihre Daten sind, führe ai-2 maps list in einem Terminal aus. Es listet die installierten Regionen mit dem Datum ihrer Kartendaten auf. Eine Route kann zwischen zwei beliebigen Orten einer installierten Region erfragt werden.
+
+Um eine Region zum Bauen zu finden, führe ai-2 maps available mit einem Wort aus ihrem Namen aus, zum Beispiel ai-2 maps available finland. Es listet die Regionen auf, die passen, jede mit ihrem Pfad, etwa europe/finland. Diese Liste ist Teil von AI-2, sie funktioniert also ohne Internet.
+
+Um eine Region zu bauen, führe ai-2 maps build mit ihrem Pfad aus, zum Beispiel ai-2 maps build europe/finland. Dieser Schritt braucht das Internet, weil er die OpenStreetMap-Daten der Region, die Ortsnamen ihres Landes und das Programm herunterlädt, das die Karte baut (38 MB). Der erste Bau installiert auch den Routenmotor, deshalb fragt er einmal nach deinem Passwort.
+
+Das Bauen dauert eine Weile, und die Zeit und der Speicher, die es braucht, wachsen mit der Größe der Region. Auf einem Laptop von 2011 mit 4 GB Speicher brauchte eine Region mit 81 MB Kartendaten viereinhalb Minuten und eine mit 199 MB 15 Minuten. Wenn dem Computer der Speicher knapp wird, hält der Bau von selbst an. Was er heruntergeladen hat, bleibt erhalten, derselbe Befehl macht also dort weiter.
+
+Eine Region, die sich über mehrere Länder erstreckt, braucht --country mit den zwei Buchstaben des Landes, dessen Ortsnamen dazugehören.
+
+Um eine Karte zu löschen, die du nicht mehr brauchst, führe ai-2 maps remove mit ihrem Namen aus, zum Beispiel ai-2 maps remove finland.
+
+Du musst den Namen der Region nicht im Voraus kennen. Frag nach einer Route zu einem Ort, dessen Karte nicht auf dem Computer ist, und die Antwort nennt den Befehl, der seine Region baut.

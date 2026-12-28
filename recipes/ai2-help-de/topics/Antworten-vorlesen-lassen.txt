@@ -1,0 +1,11 @@
+Antworten vorlesen lassen und AI-2 benutzen, ohne zu sehen
+
+AI-2 kann seine Antworten sprechen. Führe in einem Terminal ai-2 chat --terminal --speak aus. Jede Antwort wird dann vorgelesen, auf Englisch, Spanisch oder Deutsch, je nach der Sprache des Systems.
+
+Dafür braucht der Computer die Sprachprogramme, die erst installiert werden, wenn du danach fragst. Führe einmal ai-2 accessibility setup aus. Es installiert den Screenreader Orca und die Stimme, mit der er spricht, fragt einmal nach deinem Passwort, schaltet die Unterstützung des Desktops für Hilfstechnologien ein und startet Orca bei deiner nächsten Anmeldung. Die Tasten Super+Alt+S starten Orca oder starten ihn neu. ai-2 accessibility zeigt, was eingerichtet ist.
+
+Wenn ein Screenreader läuft, öffnet der Eintrag AI-2 Chat im Menü von selbst den Chat im Terminal, weil dieser Chat ganze Sätze ausgibt, einen pro Zeile, denen ein Screenreader gut folgt. Auch der Hinweis, dass Aktualisierungen verfügbar sind, wird gesprochen.
+
+Alles Wichtige in AI-2 läuft in einem Terminal mit einfachen Textzeilen: die Einrichtung, der Chat, die Prüfungen und die Aktualisierungen. So lässt sich ein Computer mit AI-2 auch von einem anderen Computer aus über SSH benutzen, mit dem Screenreader dieses Computers.
+
+Zwei Grenzen. Die Installation von AI-2 braucht einmal eine sehende Person, weil ein Screenreader das Installationsprogramm nicht lesen kann. Nach dem ersten Start macht ai-2 accessibility setup das System benutzbar, ohne zu sehen. Und auf den kleinsten Computern, mit 2 GB Speicher, gibt es keine Spracheingabe, und die Stimme ist eine einfache.

@@ -1,0 +1,33 @@
+Leistungsstufen
+
+AI-2 weist jedem Computer eine von sechs Leistungsstufen zu. Die Stufe entscheidet, wie das System abgestimmt wird und wie sich der KI-Motor verhält. Sieh deine mit ai-2 tier nach, das auch erklärt, warum.
+
+Die sechs Stufen
+
+Stufe Braucht Speicherabstimmung KI-Motor
+Tiny 2 GB RAM, 1 Kern zram (lz4 auf CPUs vor SSE4.1, sonst zstd), hohe Swappiness llama.cpp bei Bedarf, beendet sich nach 5 Minuten ohne Nutzung
+Light 4 GB RAM, 2 Kerne zram (zstd), hohe Swappiness llama.cpp bei Bedarf, beendet sich nach 10 Minuten ohne Nutzung
+Standard 8 GB RAM, 2 Kerne zswap (zstd) llama.cpp, dauerhafter Dienst
+Creator 16 GB RAM, 4 Kerne zswap (zstd) llama.cpp, dauerhafter Dienst (nur CPU, wie heute jede Stufe)
+Studio 32 GB RAM, 4 Kerne dieselbe Konfiguration wie Creator wie Creator
+Workstation 64 GB RAM, 8 Kerne dieselbe Konfiguration wie Creator wie Creator
+
+Die Zuweisung ist einfach, es ist die höchste Stufe, deren Anforderungen an RAM und Kerne der Computer erfüllt. Ein Computer unter allen Anforderungen bekommt trotzdem die kleinste Stufe, AI-2 weist oberhalb seiner kleinen Untergrenze (64-Bit-CPU, 2 GB RAM, etwa 6 GB Platte) keinen Computer ab.
+
+Was die Stufe steuert
+
+sudo ai-2 init --apply wendet die Konfiguration der Stufe an:
+
+Komprimierter Swap im RAM, zram auf den Stufen mit wenig Speicher, zswap mit MGLRU-Abstimmung ab Standard.
+Schutz vor Speichermangel mit earlyoom auf jeder Stufe.
+Kernel-Sysctls für den Speicher (Swappiness und Verwandte), passend zum Mechanismus.
+Keine automatische Bereitschaft bei Inaktivität, damit ein langer Modell-Download oder eine lange Generierung nicht abgebrochen wird.
+Auf den kleinen Stufen bleiben Dienste aus, die ein alter Computer nicht braucht (zum Beispiel cupsd, avahi-daemon, bluetoothd auf Tiny).
+Ob der KI-Motor bei Bedarf läuft (er startet, wenn du chattest, und beendet sich ohne Nutzung, so dass ein Computer mit 2-4 GB sein RAM zurückbekommt) oder als dauerhafter Dienst.
+Standardgrößen des Kontexts für die Modelle, die auf der Stufe üblicherweise laufen.
+
+Alles ist deklarativ, die Definitionen der Stufen liegen in ai2/data/tiers/*.yml (https://github.com/ProWoos-Devs/ai-2/tree/main/ai2/data/tiers).
+
+Die Stufen wählen nicht dein Modell
+
+RAM allein verspricht zu viel. Welches Modell AI-2 empfiehlt, hängt vom gemessenen AI Score ab, nicht von der Stufe. Ein Computer kann das RAM für ein 7B-Modell haben und trotzdem zu einem kleineren gelenkt werden, weil die gemessene Geschwindigkeit sagt, dass das große unbrauchbar wäre.
