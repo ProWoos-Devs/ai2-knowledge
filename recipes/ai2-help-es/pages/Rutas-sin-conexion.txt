@@ -1,0 +1,69 @@
+Rutas sin conexión
+
+AI-2 puede calcular una ruta entre dos lugares sin conexión a internet: a pie, en bicicleta o en coche, con la distancia, el tiempo y cada giro con el nombre de su calle o camino. Necesita el mapa de la región, construido una vez en tu propio ordenador.
+
+Conseguir una región de mapa
+
+Todas las regiones que Geofabrik ofrece para descargar se pueden construir en tu propio ordenador:
+
+ai-2 maps available finland      las regiones cuya ruta de descarga o nombre contiene una palabra
+ai-2 maps build europe/finland   construir una e instalarla
+ai-2 maps list                   las regiones de este ordenador
+ai-2 maps remove finland         volver a borrar una
+
+La ruta de descarga es el lugar de la región en el servidor de descargas de Geofabrik. ai-2 maps available lee la lista de Geofabrik desde el propio AI-2, así que funciona sin conexión, y ai-2 route nombra la región que hay que construir cuando un lugar queda fuera de todas las regiones que tienes. La construcción descarga los datos de OpenStreetMap de la región desde Geofabrik, los nombres de lugares de su país desde GeoNames y el constructor de teselas de Valhalla (38 MB, comprobado con la suma de verificación que lleva AI-2), después calcula los datos de rutas e instala la región. La primera construcción instala también el motor de rutas, el paquete ai2-valhalla, así que sudo pide tu contraseña una vez. Construir necesita internet para esas descargas y tarda un rato. En un portátil de 2011 con 4 GB de memoria, Madrid (81 MB de datos de mapa) tardó cuatro minutos y medio y usó como mucho 805 MiB de memoria, y Andalucía (199 MB), 15 minutos y 1.258 MiB. El tiempo y la memoria crecen con el tamaño de los datos del mapa. La construcción se detiene sola cuando el ordenador se queda con poca memoria, y lo que descargó se conserva, así que el mismo comando sigue desde ahí. Una región que abarca varios países (por ejemplo europe/alps) necesita --country con las dos letras del país cuyos nombres de lugares le corresponden.
+
+Pedir una ruta
+
+En una terminal:
+
+ai-2 route "Vivar del Cid" "Burgos"            a pie
+ai-2 route "Vivar del Cid" "Burgos" --bike     en bicicleta
+ai-2 route "Ponferrada" "Soria" --car          en coche
+
+En AI-2 Chat, pregunta como le preguntarías a una persona, en inglés, español, alemán o polaco:
+
+How far is it from Vivar del Cid to Burgos on foot?
+¿Cómo llego de Vivar del Cid a Burgos en bici?
+Wie weit ist es von Burgos nach León mit dem Auto?
+
+El chat responde a una pregunta sobre una ruta con el mismo motor y el mismo mapa, nunca con el modelo de IA. Reconoce una pregunta sobre una ruta por "de ... a ..." con dos lugares del mapa y una palabra sobre ir allí, como route, far, walk, ruta, Weg o trasa. Una población de cualquier parte del mundo con al menos 1.000 habitantes también cuenta, escrita con mayúscula inicial, incluso cuando no hay ningún mapa instalado: la respuesta nombra entonces la región que hay que construir, por ejemplo ai-2 maps build europe/finland para "How far is it from Helsinki to Espoo?", en lugar de que el modelo de IA se invente un camino. Justo después de una ruta, una pregunta de seguimiento corta conserva los dos lugares:
+
+¿Y si voy en bici? (los mismos lugares en bicicleta)
+¿Y de vuelta en coche? (en sentido contrario, en coche)
+¿Y desde León? (un nuevo origen, el mismo destino)
+
+Una pregunta sobre cualquier otra cosa deja la ruta, y el chat vuelve a los Paquetes de Conocimiento y al modelo de IA.
+
+El chat también responde qué mapas hay: "What routes are available?", "Which maps do I have?", "¿Qué mapas hay?" o "Welche Karten sind installiert?" recibe las regiones de este ordenador con la fecha de sus datos, una pregunta sobre una ruta para probar entre dos poblaciones de una de ellas, y cómo añadir una región. Esa respuesta viene también del propio AI-2, no del modelo de IA. Se da solo a una pregunta corta hecha únicamente con palabras de ese tipo, así que "what maps are there of Middle Earth?" va a los Paquetes de Conocimiento y al modelo de IA como antes.
+
+Qué dice la respuesta
+
+La primera línea da la distancia y el tiempo. Después vienen los giros, en el idioma del escritorio: inglés, español, alemán o polaco. Las líneas que AI-2 añade alrededor están en inglés, español o alemán.
+
+Cada respuesta termina con la fecha de los datos del mapa y los créditos. Las carreteras cambian, así que una ruta solo está tan al día como esa fecha.
+
+Cada ruta se guarda también como un archivo GPX, que un GPS o una aplicación de mapas de un móvil puede abrir. Los archivos van a ~/.local/share/ai2/routes/. En la terminal, --gpx FILE elige el archivo y --no-gpx no guarda ninguno.
+
+Junto a él, con el mismo nombre, va un dibujo de la ruta, un archivo SVG que Firefox abre. Muestra la línea del camino con A en el origen y B en el destino, una marca cada pocos kilómetros, las poblaciones cercanas al camino, una escala y el norte. Se dibuja a partir de la ruta y de la lista de lugares de la región, así que no necesita internet. Es un croquis de por dónde va el camino, no un mapa: las carreteras de alrededor de la ruta no aparecen en él. --no-picture no guarda ninguno.
+
+Nombres de lugares
+
+Los lugares salen de la lista propia de la región con ciudades, pueblos, montañas y otros lugares con nombre (GeoNames). El nombre que escribes se compara sin tener en cuenta acentos ni mayúsculas, así que "leon" encuentra León. Los nombres antiguos o locales también funcionan, como "Bivar" para Vivar del Cid. Un punto también se puede indicar como lat,lon, por ejemplo 42.3408,-3.7040.
+
+Varios lugares con un mismo nombre. AI-2 los muestra en una lista y pregunta cuál. Añade la provincia o la región después de una coma para decirlo de una vez: "Treviño, Burgos".
+Una población grande y algunas pequeñas con el mismo nombre. Cuando una población tiene al menos diez veces los habitantes de cualquier otro lugar con ese nombre, y al menos 1.000, AI-2 la toma sin preguntar. La respuesta dice entonces cómo pedir una de las otras. "León" es la ciudad, no las aldeas llamadas León.
+Un lugar fuera del mapa. La respuesta da el comando ai-2 maps build para la región en la que está el lugar. Un lugar que no aparece en ningún mapa instalado, o cualquier lugar cuando no hay ningún mapa instalado, se busca en la lista propia de AI-2 con las poblaciones del mundo de al menos 1.000 habitantes, que no necesita internet. Cuando un nombre corresponde a poblaciones de varios países, se toman las dos poblaciones más cercanas entre sí, dejando fuera las que tienen menos de una décima parte del tamaño de la mayor población con ese nombre: "from Toledo to Madrid" es Toledo en España, no en Ohio. Todavía no se puede calcular una ruta entre dos poblaciones de regiones distintas, y la respuesta lo dice. Un nombre que un mapa instalado conoce solo como un edificio o un punto, y que en otro sitio es una población, se toma como la población: con las regiones de España instaladas, "from Paris to London" es París en Francia, no un edificio llamado Paris en Madrid.
+
+Límites
+
+Una región cada vez. Los dos lugares deben estar en la misma región instalada. Una ruta que cruce dos regiones todavía no es posible, y construir la otra región no lo cambia. La respuesta lo dice, y cuál de los dos mapas tiene el ordenador.
+Lugares aislados por otra región. Un enclave cuyas carreteras salen todas del mapa de la región, como Treviño (Burgos) dentro del País Vasco, no se puede alcanzar, y la respuesta dice por qué.
+El mapa, no el tráfico. Las rutas salen de los datos de OpenStreetMap a través del motor de rutas Valhalla con sus propios ajustes estándar. Muestran adónde llevan las carreteras y los caminos. No dicen si una carretera tiene mucho tráfico o es segura, y no saben nada del tráfico, los cortes de carretera ni el tiempo meteorológico.
+El chat necesita el nombre exacto. En el chat un nombre mal escrito no se toma como un lugar, y la pregunta pasa a los Paquetes de Conocimiento y al modelo de IA. En la terminal, ai-2 route muestra además los lugares cuyos nombres empiezan por lo que escribiste, para que puedas elegir uno.
+
+Créditos
+
+Datos del mapa (c) colaboradores de OpenStreetMap, bajo la Open Database License (ODbL 1.0). Nombres de lugares de GeoNames, bajo CC BY 4.0. Cada archivo de región lleva estos avisos en su NOTICE.txt. La lista de AI-2 con las poblaciones del mundo procede del archivo cities1000 de GeoNames, bajo CC BY 4.0, y sus contornos de regiones del índice de descargas de Geofabrik, (c) Geofabrik GmbH y colaboradores de OpenStreetMap, ODbL 1.0. El motor de rutas es Valhalla, bajo la licencia MIT.
+
+Consulta también Comandos para ver todas las opciones de ai-2 maps y ai-2 route.

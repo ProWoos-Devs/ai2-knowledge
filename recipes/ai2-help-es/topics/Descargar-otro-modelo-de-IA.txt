@@ -1,0 +1,11 @@
+Descargar otro modelo de IA, y ver cuáles hay en este ordenador
+
+Para ver los modelos de IA que hay en este ordenador y los que AI-2 puede descargar, ejecuta ai-2 model list en una terminal. Muestra cada modelo con su tamaño, y marca el recomendado para este ordenador y el que está en uso.
+
+Para descargar el modelo recomendado para este ordenador, ejecuta ai-2 model pull. Para descargar otro distinto, añade su nombre de la lista, por ejemplo ai-2 model pull qwen2.5-0.5b. La descarga necesita internet. Si se interrumpe, el mismo comando sigue donde se quedó, y cada archivo se comprueba antes de aceptarlo. Una vez que un modelo está en el disco se usa sin conexión, sin internet.
+
+Para saber qué modelo encaja, ejecuta ai-2 recommend. Nombra el modelo más grande que cabe en la memoria de este ordenador y que aún responde a una velocidad aprovechable, a partir de la velocidad que AI-2 midió con ai-2 benchmark. Aquí un modelo más grande no siempre es mejor: uno que cabe en la memoria puede ser aun así demasiado lento para usarlo en un ordenador antiguo.
+
+Para chatear con un modelo distinto del recomendado, inicia el chat con ai-2 chat --model y elígelo. AI-2 inicia un modelo por sí mismo solo cuando cabe en este ordenador. Si el modelo que quieres no cabe, elige uno más pequeño, o usa --model para probarlo de todos modos.
+
+Para liberar espacio en el disco, ai-2 model rm con el nombre del modelo lo borra. ai-2 model verify vuelve a comprobar los archivos descargados.

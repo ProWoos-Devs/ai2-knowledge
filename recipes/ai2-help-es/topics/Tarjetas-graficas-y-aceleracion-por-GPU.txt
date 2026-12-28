@@ -1,0 +1,9 @@
+Tarjetas gráficas y aceleración por GPU
+
+AI-2 ejecuta la IA en el procesador, la CPU. No usa la tarjeta gráfica, la GPU, y ahora no se le puede añadir aceleración por GPU, ni en la instalación ni más tarde. ai-2 detect lo dice junto a cualquier tarjeta gráfica que enumere.
+
+Es una decisión, no un descuido. Las formas habituales de usar una tarjeta gráfica para la IA no convienen a los ordenadores para los que está hecho AI-2. Solo el conjunto de herramientas CUDA de NVIDIA es más grande que toda la imagen de AI-2 y ya no admite las tarjetas más antiguas. ROCm de AMD ocupa más de 9 GB y no admite ninguna de las tarjetas Radeon más antiguas. Los controladores propios de NVIDIA no forman parte del kernel de Linux, el mismo tipo de problema que el controlador wifi de Broadcom, y no estarán en la imagen de AI-2.
+
+Hay una vía en estudio: una versión del motor de IA que usa Vulkan con los controladores gráficos libres que ya forman parte del sistema. Todavía no está hecha. Solo ayudaría en un ordenador con una tarjeta gráfica aparte, aproximadamente de la generación Radeon RX 400 o GeForce GTX 10 o posterior. Los gráficos que comparten la memoria del ordenador, como en la mayoría de los portátiles, no podrían ejecutarla.
+
+Así que un ordenador no necesita una tarjeta gráfica para AI-2, y añadir una hoy no cambia nada. Lo que decide lo bien que funciona la IA es la velocidad del procesador y la cantidad de memoria, que es lo que mide ai-2 benchmark.

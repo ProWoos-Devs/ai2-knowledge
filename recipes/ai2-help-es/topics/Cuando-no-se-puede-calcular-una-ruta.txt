@@ -1,0 +1,17 @@
+Cuando no se puede calcular una ruta
+
+Los dos lugares están en regiones distintas. AI-2 calcula una ruta solo dentro de una región de mapa. Una ruta de un lugar de una región a un lugar de otra, por ejemplo de Londres a Madrid, no se puede calcular, y construir el mapa de la otra región no cambia eso. Pide en su lugar una ruta dentro de una sola región.
+
+Un lugar está fuera de todos los mapas de este ordenador. La respuesta lo dice y da el comando que construye el mapa de su región, por ejemplo ai-2 maps build europe/finland. Constrúyelo, lo que necesita internet una vez, y pregunta de nuevo.
+
+Todavía no hay ningún mapa en este ordenador. Una pregunta sobre una ruta entre dos poblaciones recibe respuesta de todos modos: nombra la región que hay que construir. Ejecuta ai-2 maps list para ver qué mapas están instalados.
+
+Varios lugares comparten un mismo nombre. AI-2 los enumera y pregunta a cuál te refieres. Para decirlo de una vez, añade la provincia o la región después de una coma, por ejemplo "Springfield, Illinois". Cuando una población es al menos diez veces mayor que todos los demás lugares con ese nombre, AI-2 toma la grande y dice cómo pedir otra.
+
+El chat no entendió la pregunta como una ruta. En AI-2 Chat una pregunta sobre una ruta necesita "de ... a ...", los nombres exactos de los dos lugares, mejor escritos con mayúscula inicial, y una palabra sobre ir allí, como ruta, lejos, andando o conducir. Un nombre mal escrito no se toma como un lugar, y la pregunta va entonces a los Paquetes de Conocimiento y al modelo de IA, cuya respuesta sobre carreteras no es de fiar. En una terminal, ai-2 route también enumera los lugares cuyos nombres empiezan por lo que escribiste, para que puedas elegir el correcto.
+
+Un pueblo no aparece. La lista de poblaciones del mundo que AI-2 usa cuando no hay ningún mapa instalado contiene poblaciones de al menos 1.000 habitantes. Un lugar más pequeño se encuentra una vez construido el mapa de su región, porque cada mapa trae su propia lista de poblaciones, pueblos y otros lugares con nombre.
+
+Un lugar queda aislado dentro de otra región. A un pueblo cuyas carreteras salen todas del mapa de la región no se puede llegar, y la respuesta dice por qué.
+
+El motor de rutas no está instalado. La respuesta lo dice y da el comando: ai-2 install ai2-valhalla.

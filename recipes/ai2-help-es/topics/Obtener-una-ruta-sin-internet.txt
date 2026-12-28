@@ -1,0 +1,13 @@
+Obtener una ruta entre dos lugares sin internet
+
+AI-2 puede calcular el camino entre dos lugares sin conexión a internet: a pie, en bicicleta o en coche. La respuesta da la distancia, el tiempo y cada giro con el nombre de su calle o camino. Necesita el mapa de la región en este ordenador, que se construye una sola vez (consulta el tema sobre cómo conseguir el mapa de una región).
+
+En AI-2 Chat, pregunta como le preguntarías a una persona, en inglés, español, alemán o polaco. La pregunta necesita "de ... a ..." con los dos lugares y una palabra sobre ir allí, como ruta, camino, lejos, andando o conducir. Por ejemplo: ¿Qué distancia hay de Helsinki a Espoo a pie? Escribe los nombres de los lugares tal como se escriben, con mayúscula inicial. El chat responde a una pregunta sobre una ruta con el motor de rutas y el mapa, nunca con el modelo de IA, así que las indicaciones no son inventadas.
+
+Justo después de una ruta, una pregunta corta conserva los dos lugares: "¿Y si voy en bici?" da el mismo camino en bicicleta, "¿Y de vuelta en coche?" da el camino de vuelta en coche, y "¿Y desde Vantaa?" da una salida nueva con el mismo destino. Con una pregunta sobre otra cosa, el chat deja de seguir esa ruta.
+
+En una terminal el comando es ai-2 route "FROM" "TO". Va a pie a menos que añadas --bike o --car. Un lugar es un nombre de la lista de lugares del mapa, o un punto escrito como latitud y longitud, por ejemplo 60.1699,24.9384.
+
+Cada ruta se guarda dos veces en la carpeta ~/.local/share/ai2/routes/. Un archivo es un archivo GPX, que puede abrir un dispositivo GPS o una aplicación de mapas de un móvil. El otro es una imagen de la ruta, un archivo SVG que abre Firefox: muestra la línea del camino de A a B, una marca cada pocos kilómetros y las poblaciones cercanas. La imagen es un croquis de por dónde va el camino. No es un mapa, y las carreteras que rodean la ruta no aparecen en ella.
+
+Cada respuesta termina con la fecha de los datos del mapa. Las carreteras cambian, así que una ruta solo es tan actual como esos datos. La ruta muestra adónde llevan las carreteras y los caminos. No sabe nada del tráfico, de carreteras cortadas ni del tiempo que hace, y no dice si una carretera es segura.

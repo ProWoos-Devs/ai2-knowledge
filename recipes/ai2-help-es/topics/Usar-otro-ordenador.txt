@@ -1,0 +1,17 @@
+Usar un ordenador más potente de tu red
+
+Un portátil antiguo puede pedirle a un ordenador más potente que piense por él. La máquina potente ejecuta la IA, la antigua envía la pregunta y muestra la respuesta, y nada más cambia: sigues escribiendo ai-2 chat.
+
+En el ordenador potente, comparte su IA en la red:
+
+ai-2 serve --host 0.0.0.0 --api-key choose-a-password
+
+Muestra la dirección en la que está escuchando, normalmente el puerto 8080. Deja ese comando en marcha; no es un servicio en segundo plano.
+
+En el ordenador antiguo, guarda esa dirección una vez:
+
+ai-2 remote set http://192.168.1.50:8080 --api-key choose-a-password
+
+Después ai-2 chat --remote habla con él, y ai-2 remote default on hace que ai-2 chat a secas lo use también. ai-2 remote test dice si se puede llegar a él y qué modelos ofrece, ai-2 remote show dice lo que está configurado, y ai-2 remote clear lo olvida.
+
+AI-2 siempre avisa cuando una pregunta sale de este ordenador, porque con una IA remota sale. El otro ordenador no tiene que usar AI-2: sirve cualquier cosa que hable el protocolo compatible con OpenAI.

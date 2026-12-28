@@ -1,0 +1,9 @@
+Parar la IA y liberar la memoria
+
+La IA local mantiene su modelo en la memoria mientras funciona, lo que en una máquina pequeña es la mayor parte de la memoria. Para liberarla, ejecuta ai-2 stop. Eso termina el servidor del chat y el servidor del índice de documentos, y la memoria queda libre de inmediato.
+
+No tienes que pararla después de cada pregunta. En las máquinas pequeñas el servidor se cierra por sí solo tras unos minutos sin uso; en las máquinas con más memoria se queda cargado para que la siguiente pregunta se responda enseguida, y ai-2 stop es la forma de terminarlo antes.
+
+Para ver si hay algo en marcha, free -m muestra la memoria en uso, y ai-2 doctor informa del estado del motor y del modelo.
+
+Volver a iniciarla solo cuesta el tiempo de leer el modelo del disco, que son segundos en un SSD y hasta un minuto en un disco duro antiguo. No se pierde nada al pararla: los modelos siguen en el disco y tus documentos indexados quedan intactos.

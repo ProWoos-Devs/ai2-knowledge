@@ -1,0 +1,33 @@
+Accesibilidad
+
+AI-2 aspira a poder usarse sin ver, con la propia IA local como parte de la respuesta. Esta página es el estado honesto, lo que funciona hoy, lo que necesita ayuda y lo que está previsto. Los comentarios, las correcciones y las ofertas para hacer pruebas son muy bienvenidos en Discussions (https://github.com/ProWoos-Devs/ai-2/discussions).
+
+Lo que funciona hoy
+
+Chat con un lector de pantalla. ai-2 chat --terminal imprime frases enteras, una por línea, que los lectores de pantalla siguen con naturalidad, localmente en una terminal o por SSH con el lector en tu propio ordenador. Cuando Orca está en ejecución, la entrada de menú AI-2 Chat abre automáticamente el chat de la terminal en lugar de la aplicación AI-2 Gopher, que no se ha probado con Orca.
+
+Chat hablado. ai-2 chat --terminal --speak dice cada respuesta en voz alta mediante speech-dispatcher, en inglés, español o alemán según el idioma de tu sistema. Transmisión rápida token a token para los usuarios que ven y la prefieren: --stream.
+
+Configuración con un solo comando. ai-2 accessibility setup instala el conjunto del lector de pantalla (Orca, speech-dispatcher, espeak-ng, una sola petición de sudo), activa las tecnologías de asistencia de XFCE, inicia Orca automáticamente en tu próximo inicio de sesión y asigna Super+Alt+S a iniciar o reiniciar Orca. ai-2 accessibility muestra el estado actual. Esto es opcional; nada cambia en las máquinas que no lo piden.
+
+Actualizaciones habladas. Cuando hay un lector de pantalla en ejecución, la notificación de "actualizaciones disponibles" se dice en voz alta, no solo aparece un momento como un globo.
+
+Todo lo importante es un programa de terminal. El asistente de configuración, el chat, ai-2 profile, doctor y las actualizaciones se ejecutan en una terminal con una salida sencilla línea a línea, y todo ello funciona por SSH, así que puedes manejar una máquina con AI-2 por completo desde otro ordenador con tu propio lector de pantalla.
+
+Lo que todavía no funciona, con honestidad
+
+La instalación requiere por ahora la ayuda de una persona que vea. El instalador gráfico se ejecuta como root, lo que lo hace invisible para Orca (una limitación del proyecto de origen), y la ISO todavía no trae un lector de pantalla para la sesión en vivo. Hace falta una persona que vea una sola vez, para la instalación en sí; después del primer arranque, ai-2 accessibility setup hace tuyo el sistema instalado. Lo decimos con claridad en lugar de prometer otra cosa.
+
+La página de chat del navegador (ai-2 chat --browser) no es nuestra. Es la interfaz integrada de llama-server; usa en su lugar el chat de la terminal.
+
+Las máquinas más pequeñas tienen solo lo básico. En el nivel Tiny (2 GB) no hay entrada de voz y la voz es la de espeak-ng; la IA responde en texto a velocidad de lectura. El asistente te dice lo que tu máquina ha conseguido, con el mismo tono honesto que usa para la calidad de los modelos.
+
+La IA puede equivocarse. Los modelos incluidos son pequeños y pueden afirmar datos erróneos con total convicción. Nada de lo que dice la IA ejecuta comandos ni cambia tu sistema por sí solo, y nunca debería ser tu fuente para cifras exactas, datos médicos o financieros, ni comandos que escribir.
+
+Previsto
+
+Voces naturales según el nivel (Piper), una sesión en vivo hablada en la ISO y un asistente de voz de solo lectura para "preguntar a la máquina", basado en los datos reales y deterministas de la máquina. El plan completo, con sus puntos de verificación abiertos, está en el espacio de trabajo del proyecto; las cosas se publican solo después de verificarse en equipos antiguos reales.
+
+Pruebas y comentarios
+
+Los informes de los usuarios de lectores de pantalla valen más que cualquiera de nuestras pruebas. Si puedes probar AI-2, por SSH es una vía de primera clase, saluda en Discussions (https://github.com/ProWoos-Devs/ai-2/discussions) o abre una incidencia (https://github.com/ProWoos-Devs/ai-2/issues); adjunta ~/ai2-report.txt de ai-2 report si algo falla.

@@ -1,0 +1,38 @@
+Instalar en un sistema Arch existente
+
+Una instalación en Arch Linux, o en un sistema construido sobre él como Manjaro, no tiene soporte. AI-2 es Artix Linux con runit. No usa systemd y no incluye nada para él. Arch y los sistemas construidos sobre él funcionan con systemd, así que un ordenador configurado de esta manera no es AI-2 y se ha apartado de Artix. Lo que se deriva de eso:
+
+Nada de lo que hay aquí se prueba en Arch antes de publicar una versión.
+Los ajustes que AI-2 aplica en cada inicio del ordenador no se ejecutan. ai-2 init --apply los aplica una vez, y desaparecen en el siguiente inicio.
+El protector del procesador, que evita que un portátil antiguo se sobrecaliente durante el trabajo de la IA, no se ejecuta.
+ai-2 doctor da un aviso de que la instalación no tiene soporte.
+Las preguntas y los informes de errores sobre una instalación así no se responden.
+
+Para un sistema con soporte, usa la ISO (Instalación) o un sistema Artix existente con runit (Instalar en un sistema Artix existente).
+
+Los paquetes vienen del mismo repositorio de pacman firmado, y los pasos son los mismos que en Artix.
+
+1. Confiar en la clave de firma
+
+curl -fsSL https://raw.githubusercontent.com/ProWoos-Devs/ai2-packages/main/ai2-package-signing.asc | sudo pacman-key --add -
+sudo pacman-key --lsign-key F1889E37B4E5FEC8
+
+2. Añadir el repositorio
+
+Añade al final de /etc/pacman.conf:
+
+[ai2]
+SigLevel = Required DatabaseOptional
+Server = https://github.com/ProWoos-Devs/ai2-packages/releases/download/x86_64
+
+3. Instalar y configurar
+
+sudo pacman -Sy ai2-keyring ai-2
+sudo pacman -S ai2-llama-cpp             # el motor; elige la variante para esta CPU al iniciarse
+sudo ai-2 init --apply                   # o simplemente: ai-2 wizard
+
+ai-2 init --apply también instala el motor por sí solo, así que la línea del medio es opcional. A partir de aquí, Primeros pasos describe la herramienta; lo que dice sobre el sistema en sí se aplica a Artix.
+
+Deshacer el ajuste
+
+sudo ai-2 init --revert deshace un --apply anterior a partir de su manifiesto. Nunca quita paquetes.

@@ -1,0 +1,5 @@
+El wifi está conectado pero no hay internet
+
+Si tu ordenador está conectado al wifi pero no puede navegar por internet, comprueba si otro dispositivo en el mismo wifi tiene internet. Si ninguno de los dos puede conectarse a internet, el problema está en el router o en su conexión: revisa el router y reinícialo. Si solo este ordenador no tiene internet, consulta el tema The internet is not working (en inglés) de Linux Essentials, que comprueba la dirección y el router paso a paso.
+
+Si te conectaste al wifi que AI-2 crea para compartir Paquetes de Conocimiento, ese wifi no tiene internet a propósito. Vuelve a tu wifi habitual para tener internet.

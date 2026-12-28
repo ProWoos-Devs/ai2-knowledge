@@ -1,0 +1,8 @@
+id: ai2-help-es
+title: Ayuda de AI-2
+version: "2026-12-28"
+revision: 1       # raise this for every rebuild you publish, and mirror it in the catalog entry
+languages: [es]
+license: MIT
+attribution: "La documentación de AI-2, de Rafael Minuesa, traducida al español. Licencia MIT, como el resto del proyecto."
+modified: "Traducción al español de AI-2 Help revisión 5: las páginas del manual convertidas a texto y cortadas en partes, más los temas escritos para este paquete."

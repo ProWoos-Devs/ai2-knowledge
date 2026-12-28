@@ -1,0 +1,13 @@
+El wifi no funciona después de instalar AI-2
+
+Cuando el wifi no funciona después de instalar AI-2, una causa conocida es un chip wifi Broadcom, presente en muchos portátiles de entre 2008 y 2012 aproximadamente. La mayoría de los chips Broadcom funcionan con el controlador incluido en el sistema, pero algunos necesitan un controlador aparte que AI-2 no lleva en su imagen.
+
+Para conseguir ese controlador, conecta el ordenador a la red por cable una vez, y después ejecuta ai-2 install broadcom-wifi en una terminal. Descarga unos 320 MB, así que necesita esa conexión de red.
+
+La configuración del primer inicio de sesión lo busca por sí sola: cuando encuentra un chip Broadcom sin su controlador lo dice, y ofrece instalar el controlador si el ordenador tiene conexión. Para que vuelva a mirar, ejecuta ai-2 wizard. ai-2 doctor también comprueba el controlador wifi de Broadcom y dice lo que ha encontrado.
+
+Si el wifi funcionaba y dejó de hacerlo después de una actualización, puede que el controlador se haya sustituido sin los archivos que necesita. Actualiza con ai-2 update o con Aplicaciones > Actualizaciones de software, no con un comando pacman a secas: ai-2 update comprueba primero el controlador de Broadcom y lo arregla.
+
+Si el chip wifi no es de Broadcom, consulta el tema sobre cómo comprobar la conexión de red en el Paquete de Conocimiento Linux Essentials, que también viene con AI-2. Para informar del problema, ai-2 report escribe un archivo con los detalles del equipo para adjuntarlo a un informe de error.
+
+Mientras tanto, un cable de red es una forma de salir del paso, y AI-2 mismo no necesita internet para el chat ni para los Paquetes de Conocimiento.

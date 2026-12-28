@@ -1,0 +1,15 @@
+Leer los Paquetes de Conocimiento en un móvil, una tableta u otro ordenador
+
+Un ordenador con AI-2 puede dejar que todos los móviles, tabletas y ordenadores cercanos lean sus Paquetes de Conocimiento. Los demás dispositivos solo necesitan un navegador, sin instalar ninguna aplicación. El código QR de la ventana Paquetes de Conocimiento es para el móvil: apunta su cámara al código y se abre la página de lectura. Para que los demás dispositivos dejen de leer desde tu ordenador, elige Dejar de compartir o cierra la ventana. Compartir nunca empieza por sí solo.
+
+Antes de compartir, ten claro quién puede leer qué. Cualquiera que pueda llegar a la dirección puede leer los Paquetes de Conocimiento instalados, sin contraseña. Eso incluye los Paquetes de Conocimiento instalados desde un archivo, incluso los que hiciste tú con tus propias notas, así que mira antes la lista de Paquetes de Conocimiento instalados. Tus colecciones privadas, tus chats y el modelo de IA no se comparten. Las páginas son para leer y buscar, y en ellas no hay chat con la IA.
+
+Cuando el ordenador y los demás dispositivos están en la misma red, abre Aplicaciones > AI-2 > Paquetes de Conocimiento en el ordenador con AI-2, elige Compartir, y después En la red que estás usando. Si el ordenador tiene más de una dirección de red, la ventana las enumera: elige Compartir aquí junto a aquella en la que están los demás dispositivos. La ventana muestra entonces una dirección como http://192.168.1.20:7080/ y el código QR. La página que se abre en el móvil tiene un cuadro de búsqueda y los Paquetes de Conocimiento bajo sus categorías, y cada tema se abre como una sola página para leer.
+
+Cuando no hay ningún wifi, en un aula, en un corte de luz o en una tienda de campaña, elige Compartir, después Con una red wifi propia, y después Iniciar la red. El ordenador crea él mismo una pequeña red wifi, sin router y sin internet. La ventana muestra entonces dos códigos QR: el primero conecta a la red y el segundo abre la página. También puedes escribir el nombre, la contraseña y la dirección que muestra. El móvil puede avisar de que esta red no tiene internet. Es correcto, sigue conectado a ella. Si el ordenador estaba en una red wifi, la deja mientras tanto e intenta volver a conectarse después. Si eso falla, elige tu wifi habitual en el menú de redes. Si la ventana avisa de que puede que la red siga encendida, elige otra vez Dejar de compartir.
+
+No todas las tarjetas wifi pueden crear una red, y la ventana lo dice. Un router sin internet o el punto de acceso de un móvil hacen entonces el mismo trabajo: conecta a él el ordenador y los demás dispositivos y elige En la red que estás usando.
+
+En una tableta que usan varias personas, cierra el navegador antes de pasársela a otra. Su botón Atrás (Back) todavía puede mostrar la última pregunta después de dejar de compartir.
+
+Desde una terminal, ai-2 share hace lo mismo en la red que estás usando, sin el código QR. Con más de una dirección de red las enumera, y ai-2 share --host ADDRESS elige una. Ctrl-C lo detiene.

@@ -1,0 +1,82 @@
+Primeros pasos
+
+El asistente de configuración
+
+En tu primer inicio de sesión se abre sola una ventana titulada "AI-2 setup" que te guía por todo. Aparece junto con el escritorio, dice "La configuración de AI-2 se está iniciando, espera un momento..." y empieza unos segundos después. Habla inglés, español o alemán, según el idioma que elegiste en el instalador. Examina el ordenador, ajusta el sistema para su nivel (pide tu contraseña una vez), instala la versión del motor de IA para tu CPU, mide lo que la máquina puede hacer de verdad (el AI Score), recomienda un modelo que encaje y ofrece descargarlo. Unos minutos, tres preguntas.
+
+El asistente termina incluso sin red. Ajusta la máquina e instala el motor, luego dice que el modelo y el AI Score quedan pendientes y ofrece volver cuando tengas conexión. Guarda una transcripción (wizard.log) y un informe (wizard.json), y al ejecutarlo otra vez empieza con un resumen de una línea de lo que hizo la última ejecución.
+
+Si lo cerraste, ejecútalo de nuevo cuando quieras:
+
+ai-2 wizard
+
+La configuración sin preguntas se ejecuta con ai-2 wizard --yes.
+
+Chatea enseguida
+
+Un pequeño modelo inicial (Gemma 3 270M, unos 242 MB) viene en la ISO, así que puedes chatear en cuanto termina la instalación, incluso sin conexión. Es rápido y ligero, pero no es el modelo más inteligente, los modelos de menos de 1B escriben con soltura pero no son fiables con los datos ni con la aritmética. Cuando tengas conexión, AI-2 mide tu máquina y puede descargar un modelo que encaje de verdad con ella, consulta Modelos.
+
+Abre el chat con Aplicaciones > AI-2 > AI-2 Chat (Gopher), o en una terminal:
+
+ai-2 chat
+
+Abre la aplicación AI-2 Gopher en la página del chat, sin navegador. Escribe tu pregunta en el cuadro de abajo y pulsa Intro. La respuesta aparece línea a línea, encima, y la conversación se queda en la página. En un ordenador lento la primera respuesta de todas puede tardar más de un minuto. AI-2 guarda después en el disco su lectura de sus propias instrucciones, así que las siguientes empiezan antes.
+
+Las conversaciones se guardan en este ordenador sobre la marcha, en ~/.local/share/ai2/chats/, y solo tu cuenta puede leerlas. Conversaciones anteriores las muestra en una lista, y al elegir una puedes seguir donde lo dejaste. Borrar esta conversación la elimina del disco. Una conversación larga se vuelve más lenta, y cuando ya no cabe en el modelo, el modelo lee solo la parte más reciente, aunque la página la sigue mostrando entera. El chat de la terminal no guarda nada.
+
+Desde AI-2 0.29.4 el chat busca en los Paquetes de Conocimiento de este ordenador antes de preguntar a la IA. Cuando uno de ellos trata tu pregunta recibes los pasajes mismos, cada uno con su fuente, y la IA no escribe nada. A partir de la versión posterior a 0.29.5, cuando el tema tiene una respuesta corta y tu pregunta coincidió con esa respuesta o con cualquier cosa que esté por encima de ella en el tema, el chat muestra esa respuesta corta en lugar del pasaje encontrado. Leer el tema completo, bajo el cuadro de la pregunta, abre el documento entero, y la flecha Volver regresa a la conversación. Cuando ninguno la trata, la IA responde bajo una línea que dice que la respuesta procede de la memoria del modelo, no tiene fuente y puede ser incorrecta. Un modelo pequeño puede equivocarse y sonar seguro, así que comprueba todo lo que importe. A partir de la versión posterior a 0.29.5, cuando un Paquete de Conocimiento del catálogo que no está en este ordenador mostraría un pasaje para tu pregunta, el chat lo nombra encima de esa línea y dice cómo conseguirlo, con Aplicaciones > AI-2 > Paquetes de Conocimiento o ai-2 knowledge install ID. Es solo una indicación. Puede que el Paquete de Conocimiento trate la pregunta, conseguirlo requiere conexión a internet, y la IA responde igualmente. Una vez instalado ese Paquete de Conocimiento, la conversación guardada ya no te dice que lo consigas. La página Paquetes de Conocimiento dice cuáles puede nombrar el chat.
+
+Desde AI-2 0.40.0, cuatro Paquetes de Conocimiento se tratan con más cuidado, porque un procedimiento equivocado es peor que ninguno: First Aid, Water and Sanitation, Food Without Power y Staying Warm Safely. Cuando un tema de uno de ellos es el más cercano a tu pregunta, la IA normalmente no responde por sí sola y no se sugiere ningún Paquete de Conocimiento. Dos cosas pasan como antes: un mensaje que es solo un saludo o un agradecimiento y, cuando la coincidencia con ese tema es débil, una pregunta que un Paquete de Conocimiento que no tienes trata claramente mejor, que el chat entonces nombra. Si ese tema va claramente por delante, el chat muestra solo su pasaje. Si dos de sus temas están muy cerca uno de otro, o el más cercano no es una coincidencia segura, el chat muestra los títulos de los tres temas más cercanos y nada más. Cada título es un elemento bajo el cuadro de la pregunta que abre el tema entero. Un elemento más, Ninguno de estos temas, preguntar al modelo de IA, hace tu pregunta a la IA, bajo una línea que dice que la respuesta no tiene fuente y puede ser incorrecta. Algunas preguntas corrientes reciben también esa lista, más en un ordenador con pocos Paquetes de Conocimiento, ya que el chat no siempre puede distinguirlas, y ese elemento es la forma de seguir adelante. Cuando ninguno de esos cuatro está en el ordenador, como en una instalación nueva, el chat puede saber aun así que uno de ellos sería el más cercano a tu pregunta, gracias a una firma breve de cada Paquete de Conocimiento que viene con AI-2. Entonces dice que esta pregunta podría ser sobre salud o seguridad, que la IA no ha respondido por sí sola, y que busques ayuda cerca de ti si es una emergencia. Bajo el cuadro de la pregunta están Buscar Paquetes de Conocimiento para esto, que nombra los que pueden ser pertinentes y cómo instalarlos, y Preguntar al modelo de IA de todos modos. Lo mismo ocurre en un ordenador que tiene algunos de los cuatro y no el que tu pregunta necesita. El chat no detecta todas las preguntas de este tipo, y una corriente recibe a veces el aviso. Funciona con preguntas en inglés; en otros idiomas el chat puede no detectarlas.
+
+Desde AI-2 0.41.0, el chat muestra un pasaje por sí solo únicamente cuando coincide bien con tu pregunta, y un segundo pasaje solo cuando coincide casi tan bien como el primero. Cuando el tema más cercano es una coincidencia más débil, el chat no lo muestra como respuesta y la IA tampoco responde por sí sola. El chat dice que no sabe si ha encontrado una respuesta en tus Paquetes de Conocimiento, y muestra uno o dos títulos. Cada título es un elemento bajo el cuadro de la pregunta que abre el tema entero, y Ninguno de estos temas, preguntar al modelo de IA hace tu pregunta a la IA. Esto no dice nada sobre de qué trata tu pregunta, solo lo segura que está la búsqueda. El cuidado con los cuatro Paquetes de Conocimiento de arriba va primero.
+
+A partir de la versión posterior a 0.31.0, cuando la IA responde a una pregunta de seguimiento y una respuesta anterior de la misma conversación salió de un Paquete de Conocimiento, el chat nombra ese Paquete de Conocimiento encima de la respuesta y añade un último elemento, Hacer esta pregunta a «<title>». Busca solo en ese Paquete de Conocimiento, con tu pregunta anterior y la nueva juntas, y muestra los pasajes más cercanos sin preguntar a la IA. El chat lo ofrece solo mientras sigues en el mismo asunto, así que puede no aparecer, y de vez en cuando aparece con una pregunta sobre otra cosa.
+
+Buscar en los Paquetes de Conocimiento, bajo el cuadro de la página del chat, busca en los Paquetes de Conocimiento de este ordenador sin preguntar a la IA, y no necesita internet. Elige Buscar en todos los Paquetes de Conocimiento instalados y escribe lo que quieres saber. Los resultados llevan el encabezado Pasajes más cercanos, porque son el texto original más próximo a tu pregunta, y un pasaje puede no responderla. Cada uno nombra su fuente, y Leer el tema completo abre el documento entero. La flecha Volver regresa, pasando por los resultados, a tu conversación, tal como la dejaste. Cada búsqueda es independiente y no usa la conversación. En un portátil de 2011 la primera búsqueda tarda unos 11 segundos y las siguientes unos 3. Los Paquetes de Conocimiento se explican en la página Paquetes de Conocimiento, y se pueden descargar más del catálogo en https://github.com/ProWoos-Devs/ai2-knowledge.
+
+La IA se para sola cuando llevas un rato sin usarla, o párala ahora con ai-2 stop.
+
+Aplicaciones > AI-2 > AI-2 Chat (navegador), o ai-2 chat --browser, abre en su lugar una página de chat en el navegador. Es el más lento y pesado de los tres en un ordenador antiguo, y no usa las conversaciones guardadas. Su barra de direcciones dice "No seguro" (Not Secure) porque la página la sirve tu propio ordenador en 127.0.0.1. Nada sale de la máquina, no hay nada que proteger. Se abre en Firefox ESR, el navegador que viene con AI-2.
+
+En un PC de gama baja la mejor forma es Aplicaciones > AI-2 > AI-2 Chat (terminal), o:
+
+ai-2 chat --terminal
+
+La misma IA, sin navegador alrededor, así que aparece más rápido y deja la memoria del navegador libre para el modelo. También funciona por SSH, y es lo que ai-2 chat usa automáticamente cuando no hay pantalla gráfica. Intro envía, /new empieza una conversación nueva, Ctrl-C durante una respuesta detiene solo esa respuesta.
+
+Los mismos pasos a mano
+
+ai-2 detect          # lo que ve AI-2: CPU, RAM, GPU, disco, sistema de inicio
+ai-2 tier            # el nivel de capacidad asignado a esta máquina, y por qué
+sudo ai-2 init --apply   # ajustar el sistema para el nivel
+ai-2 benchmark       # medir la velocidad real, calcular el AI Score
+ai-2 recommend       # qué modelo local encaja, y cuándo usar uno remoto
+ai-2 model pull      # descargar el modelo recomendado
+ai-2 chat            # iniciar la IA local y abrir la página del chat
+
+La lista completa está en Comandos. Todos los comandos tienen --help, y AI-2 funciona como sinónimo de ai-2 en todas partes.
+
+Leer una página web como texto
+
+Firefox viene con Gopher Reader, el botón >_ de su barra de herramientas (o Alt+Shift+0). Convierte la página en la que estás en texto sin formato con enlaces numerados, solo del artículo o de la página completa. Abrir en la aplicación Gopher (Open in Gopher app) guarda esa copia y la abre en la aplicación AI-2 Gopher, así que puedes cerrar Firefox, que es el programa más pesado en un ordenador antiguo, y seguir leyendo. Las páginas guardadas se quedan en Páginas web guardadas (Saved web pages) de la aplicación, sin internet. No se envía nada a ningún sitio; la copia se hace a partir de la página ya cargada.
+
+Puedes quitarlo en Firefox en Menú > Complementos y temas > Extensiones (Menu > Add-ons and themes > Extensions), y no vuelve.
+
+Mantenerse al día
+
+AI-2, el motor de IA y el catálogo de modelos se actualizan todos de la forma normal de Artix/Arch, desde el repositorio de paquetes firmado de AI-2 que ya está configurado. Un comando, o Aplicaciones > Actualizaciones de software:
+
+ai-2 update
+
+Ejecuta sudo pacman -Syu, mostrando primero el comando, y después termina la actualización para tu cuenta (consulta Actualizaciones en Preguntas frecuentes y solución de problemas). Escribir sudo pacman -Syu tú mismo también vale; lo que deja pendiente para tu cuenta se termina en tu siguiente inicio de sesión.
+
+Estar basado en Artix significa una distribución de actualización continua, actualizas, nunca reinstalas para tener una versión nueva. AI-2 comprueba las actualizaciones sin que hagas nada y te avisa cuando hay algunas esperando.
+
+Ligero por diseño
+
+AI-2 trae solo lo que necesita, el escritorio, un navegador, un editor de texto y el motor de IA. Cualquier cosa que eches de menos está a un comando de distancia:
+
+sudo pacman -S atril          # visor de PDF
+sudo pacman -S cups           # impresión
+sudo pacman -S vlc            # reproductor multimedia
+sudo pacman -S libreoffice-still
