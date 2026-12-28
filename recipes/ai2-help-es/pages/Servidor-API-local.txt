@@ -10,15 +10,13 @@ Cómo usarlo
 
 Cualquier cliente de tipo OpenAI funciona si apuntas su URL base al servidor. Por ejemplo:
 
-curl http://127.0.0.1:8080/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{"messages": [{"role": "user", "content": "Hello"}]}'
+curl http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application/json" -d '{"messages": [{"role": "user", "content": "Hello"}]}'
 
 ai-2 chat usa este mismo servidor, espera hasta que el servidor informa de que está listo (no basta con un puerto abierto, llama-server responde a su comprobación de estado mientras todavía carga un modelo en un disco lento) y abre el chat. ai-2 chat --browser abre la interfaz web integrada.
 
 Desde otros dispositivos
 
-De forma predeterminada la API solo escucha en localhost. Para usarla desde otras máquinas de tu red, hace falta una clave de API:
+De forma predeterminada la API solo escucha en localhost. Para usarla desde otras máquinas de tu red, hace falta una clave de API. YOUR_KEY es solo un ejemplo: sustitúyelo por una clave privada que hayas creado tú, y no uses la del ejemplo.
 
 ai-2 serve --host 0.0.0.0 --api-key YOUR_KEY
 
@@ -28,7 +26,7 @@ ai-2 serve es un comando que se ejecuta en primer plano, y todavía no hay un se
 
 Aplicaciones que pueden usarlo
 
-Cualquier aplicación con una URL base personalizada compatible con OpenAI admite http://HOST:8080/v1 más la clave que pasaste a --api-key. Las siguientes documentan un campo así (según la documentación de sus proyectos de origen a fecha de 2026-09-14; todavía no se han probado de principio a fin desde una máquina con AI-2):
+Cualquier aplicación con una URL base personalizada compatible con OpenAI admite http://HOST:8080/v1 más la clave que pasaste a --api-key. HOST es la dirección del ordenador con AI-2 en tu red. Las siguientes documentan un campo así (según la documentación de sus proyectos de origen a fecha de 2026-09-14; todavía no se han probado de principio a fin desde una máquina con AI-2):
 
 Open WebUI: Settings, Admin, Connections, añade una conexión de API de OpenAI con la URL y la clave.
 Paperless-GPT: LLM_PROVIDER=openai, OPENAI_BASE_URL=http://HOST:8080/v1, OPENAI_API_KEY.
@@ -36,7 +34,7 @@ Open Notebook: Settings, Models, proveedor compatible con OpenAI con la URL base
 Blinko: la entrada del proveedor OpenAI con un punto de acceso de API personalizado.
 Home Assistant: solo a través de las integraciones de la comunidad Home LLM (backend Generic OpenAI) o Extended OpenAI Conversation (Base Url). La integración de OpenAI incluida en Home Assistant funciona solo con el punto de acceso oficial de OpenAI, su integración de Ollama necesita un servidor Ollama, y su integración de Anthropic solo admite una clave de API.
 
-Estas aplicaciones se ejecutan en otra máquina; la máquina con AI-2 es solo el servidor. /v1/models da la ruta del archivo del modelo como identificador del modelo. También existe un punto de acceso de embeddings: ai-2 serve --model nomic-embed-text-v2-moe --host 0.0.0.0 --api-key KEY sirve /v1/embeddings en el puerto 8081 (es el servidor que ai-2 doc usa localmente, consulta Comandos).
+Estas aplicaciones se ejecutan en otra máquina; la máquina con AI-2 es solo el servidor. /v1/models da la ruta del archivo del modelo como identificador del modelo. También existe un punto de acceso de embeddings: ai-2 serve --model nomic-embed-text-v2-moe --host 0.0.0.0 --api-key KEY (con tu propia clave en lugar de KEY) sirve /v1/embeddings en el puerto 8081 (es el servidor que ai-2 doc usa localmente, consulta Comandos).
 
 Qué máquina puede ser el servidor es una pregunta para el AI Score, no para el nivel. En el portátil de referencia de 2011 el modelo 0.5B genera a unos 2 tokens por segundo y no lee las peticiones más rápido, así que una petición de 1000 tokens tarda minutos antes del primer token de respuesta. Las máquinas así son los clientes: una máquina más potente de la red ejecuta ai-2 serve y ellas ejecutan ai-2 chat --remote. Las tareas en segundo plano, como el etiquetado de documentos, toleran un servidor lento, un asistente de voz no.
 

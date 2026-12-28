@@ -2,7 +2,7 @@ Paquetes de Conocimiento
 
 Un Paquete de Conocimiento es un conjunto de documentos en los que tu ordenador puede buscar y con los que puede responder sin conexión a internet, indicando la fuente de cada respuesta. AI-2 lo instala como una colección más, así que ai-2 doc search y ai-2 doc ask lo encuentran enseguida.
 
-El catálogo de la comunidad, https://github.com/ProWoos-Devs/ai2-knowledge, es donde aparece cada Paquete de Conocimiento con su descarga, y donde compartes uno que hayas hecho. Cualquiera puede añadir un Paquete de Conocimiento, y los tres del propio proyecto AI-2 están en él junto a los de todos los demás.
+El catálogo de la comunidad, https://github.com/ProWoos-Devs/ai2-knowledge, es donde aparece cada Paquete de Conocimiento con su descarga, y donde compartes uno que hayas hecho. Cualquiera puede añadir un Paquete de Conocimiento, y los tres que vienen con AI-2 están en él junto a los de todos los demás.
 
 Los Paquetes de Conocimiento existen porque indexar es la parte lenta. Convertir un libro en algo en lo que se pueda buscar avanza a unas pocas partes por segundo en un portátil de 2011 y tarda de minutos a horas; buscar en él después tarda segundos. Un Paquete de Conocimiento es ese trabajo lento hecho una sola vez, en un ordenador rápido, y entregado como un único archivo.
 
@@ -20,8 +20,13 @@ Lo mismo se puede hacer en Aplicaciones > AI-2 > Paquetes de Conocimiento, que m
 
 Después pregunta, de la forma habitual:
 
-ai-2 doc search "how do I find a big file?"     los propios pasajes, con su fuente
-ai-2 doc ask "how do I find a big file?"        la IA responde a partir de esos pasajes
+Los propios pasajes, con su fuente.
+
+ai-2 doc search "how do I find a big file?"
+
+La IA responde a partir de esos pasajes.
+
+ai-2 doc ask "how do I find a big file?"
 
 En el menú es Aplicaciones > AI-2 > Paquetes de Conocimiento. Escribe una pregunta en la parte superior de la ventana y elige Buscar. Las listas que hay debajo limitan la búsqueda a un Idioma o a una Categoría. Muestra los pasajes más cercanos de los documentos de este ordenador, así que nada de la respuesta lo ha escrito la IA, y Leer el tema completo abre el tema entero. También busca en tus propios documentos, que están en la categoría Mis documentos. Hasta la versión 0.41.1 esto era una entrada aparte, Buscar en los Paquetes de Conocimiento.
 
@@ -41,14 +46,16 @@ Preparar para compartir con la comunidad es opcional. Indica el autor, los créd
 
 Desde la terminal
 
-Este es el caso de una casa: un ordenador reciente indexa y el antiguo pregunta.
+Este es el caso de una casa: un ordenador reciente indexa y el antiguo pregunta. En el ordenador rápido:
 
-ai-2 doc index --in recipes ~/Documents/recipes/*.pdf     en el ordenador rápido
+ai-2 doc index --in recipes ~/Documents/recipes/*.pdf
+
 ai-2 knowledge export recipes -o recipes.ai2pack
 
 Copia el archivo al otro ordenador, y después en el ordenador antiguo:
 
 ai-2 knowledge install recipes.ai2pack
+
 ai-2 doc search "how long do I boil an egg?"
 
 El Paquete de Conocimiento contiene el texto de los documentos y el índice de búsqueda, no las rutas de tus archivos. En un Paquete de Conocimiento solo se puede buscar con el modelo de búsqueda con el que se creó, y AI-2 obtiene ese modelo por ti si falta (en una instalación desde la ISO del 2026-09-16 o posterior, el de inglés ya está en la máquina).
@@ -90,8 +97,8 @@ Un aula sin wifi, un corte de luz, una tienda de campaña. En la misma ventana e
 
 Un móvil puede avisar de que la red no tiene internet. Es correcto, sigue conectado a ella.
 Los dispositivos que se unen llegan a los Paquetes de Conocimiento y a nada más. No obtienen internet a través del ordenador, aunque este lo tenga, y no llegan a sus otros programas, a sus otras redes ni unos a otros.
-Si el ordenador estaba en una red wifi, la deja mientras tanto y después vuelve a ella. Una conexión por cable se mantiene.
-El nombre y la contraseña son nuevos cada vez, y la red termina con Dejar de compartir, cuando se cierra la ventana o si el programa se detiene por cualquier otro motivo.
+Si el ordenador estaba en una red wifi, la deja mientras tanto y después intenta volver a ella. Si no lo consigue, elígela en el menú de redes del panel. Una conexión por cable se mantiene.
+El nombre y la contraseña son nuevos cada vez. Al elegir Dejar de compartir se cierran las páginas y la red termina, y también cuando se cierra la ventana o si el programa se detiene por cualquier otro motivo. Si la ventana avisa de que la red wifi puede seguir encendida, vuelve a elegir Dejar de compartir.
 No todas las tarjetas wifi pueden crear una red. La ventana lo dice, y entonces un router sin internet o el punto de acceso de un móvil hacen el mismo trabajo: conecta el ordenador y los otros dispositivos a él y elige En la red que estás usando.
 Tienes que haber iniciado sesión en el propio ordenador. No funciona desde un inicio de sesión remoto, y ai-2 share no crea una red.
 

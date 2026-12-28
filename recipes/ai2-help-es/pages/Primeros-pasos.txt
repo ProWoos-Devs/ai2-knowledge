@@ -46,13 +46,33 @@ La misma IA, sin navegador alrededor, así que aparece más rápido y deja la me
 
 Los mismos pasos a mano
 
-ai-2 detect          # lo que ve AI-2: CPU, RAM, GPU, disco, sistema de inicio
-ai-2 tier            # el nivel de capacidad asignado a esta máquina, y por qué
-sudo ai-2 init --apply   # ajustar el sistema para el nivel
-ai-2 benchmark       # medir la velocidad real, calcular el AI Score
-ai-2 recommend       # qué modelo local encaja, y cuándo usar uno remoto
-ai-2 model pull      # descargar el modelo recomendado
-ai-2 chat            # iniciar la IA local y abrir la página del chat
+Lo que ve AI-2: CPU, RAM, GPU, disco, sistema de inicio.
+
+ai-2 detect
+
+El nivel de capacidad asignado a esta máquina, y por qué.
+
+ai-2 tier
+
+Ajustar el sistema para el nivel.
+
+sudo ai-2 init --apply
+
+Medir la velocidad real y calcular el AI Score.
+
+ai-2 benchmark
+
+Qué modelo local encaja, y cuándo usar uno remoto.
+
+ai-2 recommend
+
+Descargar el modelo recomendado.
+
+ai-2 model pull
+
+Iniciar la IA local y abrir la página del chat.
+
+ai-2 chat
 
 La lista completa está en Comandos. Todos los comandos tienen --help, y AI-2 funciona como sinónimo de ai-2 en todas partes.
 
@@ -76,7 +96,18 @@ Ligero por diseño
 
 AI-2 trae solo lo que necesita, el escritorio, un navegador, un editor de texto y el motor de IA. Cualquier cosa que eches de menos está a un comando de distancia:
 
-sudo pacman -S atril          # visor de PDF
-sudo pacman -S cups           # impresión
-sudo pacman -S vlc            # reproductor multimedia
+Un visor de PDF.
+
+sudo pacman -S atril
+
+La impresión.
+
+sudo pacman -S cups
+
+Un reproductor multimedia.
+
+sudo pacman -S vlc
+
+Un paquete de ofimática.
+
 sudo pacman -S libreoffice-still

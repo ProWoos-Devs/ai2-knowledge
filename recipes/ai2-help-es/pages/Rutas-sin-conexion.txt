@@ -6,20 +6,37 @@ Conseguir una región de mapa
 
 Todas las regiones que Geofabrik ofrece para descargar se pueden construir en tu propio ordenador:
 
-ai-2 maps available finland      las regiones cuya ruta de descarga o nombre contiene una palabra
-ai-2 maps build europe/finland   construir una e instalarla
-ai-2 maps list                   las regiones de este ordenador
-ai-2 maps remove finland         volver a borrar una
+Las regiones cuya ruta de descarga o nombre contiene una palabra.
+
+ai-2 maps available finland
+
+Construir una e instalarla.
+
+ai-2 maps build europe/finland
+
+Las regiones de este ordenador.
+
+ai-2 maps list
+
+Volver a borrar una.
+
+ai-2 maps remove finland
 
 La ruta de descarga es el lugar de la región en el servidor de descargas de Geofabrik. ai-2 maps available lee la lista de Geofabrik desde el propio AI-2, así que funciona sin conexión, y ai-2 route nombra la región que hay que construir cuando un lugar queda fuera de todas las regiones que tienes. La construcción descarga los datos de OpenStreetMap de la región desde Geofabrik, los nombres de lugares de su país desde GeoNames y el constructor de teselas de Valhalla (38 MB, comprobado con la suma de verificación que lleva AI-2), después calcula los datos de rutas e instala la región. La primera construcción instala también el motor de rutas, el paquete ai2-valhalla, así que sudo pide tu contraseña una vez. Construir necesita internet para esas descargas y tarda un rato. En un portátil de 2011 con 4 GB de memoria, Madrid (81 MB de datos de mapa) tardó cuatro minutos y medio y usó como mucho 805 MiB de memoria, y Andalucía (199 MB), 15 minutos y 1.258 MiB. El tiempo y la memoria crecen con el tamaño de los datos del mapa. La construcción se detiene sola cuando el ordenador se queda con poca memoria, y lo que descargó se conserva, así que el mismo comando sigue desde ahí. Una región que abarca varios países (por ejemplo europe/alps) necesita --country con las dos letras del país cuyos nombres de lugares le corresponden.
 
 Pedir una ruta
 
-En una terminal:
+En una terminal, a pie.
 
-ai-2 route "Vivar del Cid" "Burgos"            a pie
-ai-2 route "Vivar del Cid" "Burgos" --bike     en bicicleta
-ai-2 route "Ponferrada" "Soria" --car          en coche
+ai-2 route "Vivar del Cid" "Burgos"
+
+En bicicleta.
+
+ai-2 route "Vivar del Cid" "Burgos" --bike
+
+En coche.
+
+ai-2 route "Ponferrada" "Soria" --car
 
 En AI-2 Chat, pregunta como le preguntarías a una persona, en inglés, español, alemán o polaco:
 
@@ -39,7 +56,7 @@ El chat también responde qué mapas hay: "What routes are available?", "Which m
 
 Qué dice la respuesta
 
-La primera línea da la distancia y el tiempo. Después vienen los giros, en el idioma del escritorio: inglés, español, alemán o polaco. Las líneas que AI-2 añade alrededor están en inglés, español o alemán.
+La primera línea da la distancia y el tiempo. Después vienen los giros, en inglés, español, alemán o polaco. En la terminal, los giros siguen el idioma del escritorio. En el chat, siguen el idioma de la pregunta cuando AI-2 lo reconoce. Las líneas que AI-2 añade alrededor están en inglés, español o alemán.
 
 Cada respuesta termina con la fecha de los datos del mapa y los créditos. Las carreteras cambian, así que una ruta solo está tan al día como esa fecha.
 

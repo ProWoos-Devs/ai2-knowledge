@@ -2,13 +2,15 @@ Usar un ordenador más potente de tu red
 
 Un portátil antiguo puede pedirle a un ordenador más potente que piense por él. La máquina potente ejecuta la IA, la antigua envía la pregunta y muestra la respuesta, y nada más cambia: sigues escribiendo ai-2 chat.
 
+Antes de ejecutar estos comandos, sustituye «choose-a-password» por una clave privada que hayas creado para esta conexión. Usa la misma clave en los dos ordenadores. No uses la del ejemplo. Sustituye también «192.168.1.50» por la dirección del ordenador potente en tu red.
+
 En el ordenador potente, comparte su IA en la red:
 
 ai-2 serve --host 0.0.0.0 --api-key choose-a-password
 
 Muestra la dirección en la que está escuchando, normalmente el puerto 8080. Deja ese comando en marcha; no es un servicio en segundo plano.
 
-En el ordenador antiguo, guarda esa dirección una vez:
+En el ordenador antiguo, guarda esa dirección una vez, con tu propia clave y la dirección del ordenador potente en lugar de las del ejemplo:
 
 ai-2 remote set http://192.168.1.50:8080 --api-key choose-a-password
 

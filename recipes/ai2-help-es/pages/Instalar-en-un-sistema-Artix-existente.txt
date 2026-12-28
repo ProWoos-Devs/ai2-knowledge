@@ -5,23 +5,34 @@ No necesitas la ISO para usar AI-2. La herramienta ai-2 y el motor de IA se inst
 1. Confiar en la clave de firma
 
 curl -fsSL https://raw.githubusercontent.com/ProWoos-Devs/ai2-packages/main/ai2-package-signing.asc | sudo pacman-key --add -
+
 sudo pacman-key --lsign-key F1889E37B4E5FEC8
 
 2. Añadir el repositorio
 
-Añade al final de /etc/pacman.conf:
+Añade estas tres líneas al final de /etc/pacman.conf, cada una en su propia línea:
 
 [ai2]
+
 SigLevel = Required DatabaseOptional
+
 Server = https://github.com/ProWoos-Devs/ai2-packages/releases/download/x86_64
 
 3. Instalar y configurar
 
-sudo pacman -Sy ai2-keyring ai-2
-sudo pacman -S ai2-llama-cpp             # el motor; elige la variante para esta CPU al iniciarse
-sudo ai-2 init --apply                   # o simplemente: ai-2 wizard
+Primero la clave y la herramienta.
 
-ai-2 init --apply también instala el motor por sí solo, así que la línea del medio es opcional. A partir de aquí, Primeros pasos se aplica igual que en una instalación desde la ISO.
+sudo pacman -Sy ai2-keyring ai-2
+
+Después el motor, que elige la variante para esta CPU al iniciarse.
+
+sudo pacman -S ai2-llama-cpp
+
+Por último el ajuste del sistema. ai-2 wizard hace lo mismo con preguntas.
+
+sudo ai-2 init --apply
+
+ai-2 init --apply también instala el motor por sí solo, así que el comando del medio es opcional. A partir de aquí, Primeros pasos se aplica igual que en una instalación desde la ISO.
 
 Los paquetes
 

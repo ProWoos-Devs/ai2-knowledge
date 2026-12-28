@@ -48,10 +48,10 @@ packs:
   attribution: La documentación de AI-2, de Rafael Minuesa, traducida al español. Licencia MIT, como el resto del proyecto.
   embedder: nomic-embed-text-v2-moe
   url: https://raw.githubusercontent.com/ProWoos-Devs/ai2-knowledge/main/packs/ai2-help-es/ai2-help-es-r1.ai2pack
-  size_bytes: 780996
-  sha256: 24b567d707b226d757c598a28e63e59234060bd63063f9af48c6b429943303a8
+  size_bytes: 793346
+  sha256: 2e0903e9d97aa7bdbc5f85ba4f7fdbfc03008f8ef0e91bea30394914a0d02c10
   documents: 32
-  parts: 244
+  parts: 248
   built_with: ai-2 0.42.1
   contact: ProWoos-Devs
   categories:
