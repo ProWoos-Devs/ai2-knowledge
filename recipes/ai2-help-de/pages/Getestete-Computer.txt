@@ -1,0 +1,28 @@
+Getestete Computer
+
+Die Versprechen von AI-2 werden auf echten, alten Computern geprüft, nicht nur in virtuellen Maschinen. Diese Seite nennt die Hardware, auf der AI-2 getestet wurde. Hast du es auf etwas anderem ausgeführt? Teile den Computer und seinen Score in Discussions (https://github.com/ProWoos-Devs/ai-2/discussions).
+
+HP Pavilion g4 von 2011 (der alte Referenzcomputer)
+
+AMD A4-3305M (kein AVX, nicht einmal SSE4.1), 4 GB RAM, Magnetfestplatte. Stufe Light, AI Score 29-30.
+
+Das ist das älteste getestete Ziel und der Computer, der die Ehrlichkeitsregeln von AI-2 geprägt hat. Auf ihm läuft der Baseline-Build des KI-Motors (reines SSE2), und die dort gemessenen Geschwindigkeiten (2 Threads, Aufgabe mit 150 Token):
+
+Modell Gemessene Geschwindigkeit
+Gemma 3 270M 4,5 tok/s
+Qwen2.5 0.5B 1,8-2,0 tok/s
+Qwen3.5 0.8B 1,0 tok/s
+
+Der Chat im Browser läuft mit etwa 1,45 tok/s, Geduldsmodus, aber wirklich lokal und wirklich funktionierend. Installationen mit BIOS/MBR, auch Dual-Boot neben Windows 7, sind auf diesem Computer geprüft.
+
+Acer ES1-522 von 2016
+
+Stufe Standard, AI Score 23, und der Beweis, dass ein neuerer Computer nicht automatisch ein schnellerer ist, er liegt unter dem Laptop von 2011, trotz fünf Jahren mehr und mehr RAM. Die Installation auf ihm brachte zwei Korrekturen für echte Hardware hervor, die seit ISO 20260825 ausgeliefert werden, seine AMD-GPU aus der Zeit von 2012-2016 wird zum Treiber radeon gelenkt (amdgpu stürzt bei dieser Generation beim Erkennen ab und ließ den Bildschirm schwarz), und übrig gebliebene Swap-Partitionen werden freigegeben, bevor das Installationsprogramm läuft.
+
+Virtuelle Maschinen
+
+Jede ISO-Veröffentlichung wird vor der Auslieferung durch vollständige Installationen in QEMU geprüft, mit BIOS und, seit ISO 20260821b, mit UEFI (OVMF mit einer GPT-Platte und einer EFI-Systempartition), einschließlich der ersten Anmeldung, der Einrichtung und des Chats.
+
+Was "getestet" bedeutet
+
+Nicht "es ist einmal gestartet". Die Checkliste für Veröffentlichungen umfasst einen vollständigen Lauf des Installationsprogramms, den Start des installierten Systems bis zur Anmeldung im AI-2-Design, den Abschluss der Einrichtung bei der ersten Anmeldung, die Abstimmung, die angewendet wird und einen Neustart übersteht, und ai-2 chat, das im Browser antwortet.

@@ -24,6 +24,7 @@ The packs are also listed on the [catalog page](https://prowoos-devs.github.io/a
 | `using-a-computer` | Computing, for children (6 to 9, 10 to 12) | Seventeen topics for children of 6 to 12 using a computer for the first time, from the mouse, the keyboard and windows to files, saving, USB sticks, passwords and staying safe online, written for AI-2, not reviewed by a teacher | [ProWoos-Devs](https://github.com/ProWoos-Devs) | en | 308 KB | MIT | [download](https://raw.githubusercontent.com/ProWoos-Devs/ai2-knowledge/main/packs/using-a-computer/using-a-computer-r1.ai2pack) |
 | `php-essentials` | Programming | Everyday PHP tasks, errors and secure coding, written for AI-2, not reviewed by an outside PHP developer | [ProWoos-Devs](https://github.com/ProWoos-Devs) | en | 237 KB | MIT | [download](https://raw.githubusercontent.com/ProWoos-Devs/ai2-knowledge/main/packs/php-essentials/php-essentials-r1.ai2pack) |
 | `ai2-help` | Operating systems | AI-2's own documentation, the wiki pages plus topics written for the questions people ask | [ProWoos-Devs](https://github.com/ProWoos-Devs) | en | 690 KB | MIT | [download](https://raw.githubusercontent.com/ProWoos-Devs/ai2-knowledge/main/packs/ai2-help/ai2-help-r5.ai2pack) |
+| `ai2-help-de` | Operating systems | AI-2's own documentation in German, the manual pages and the topics of AI-2 Help translated document for document | [ProWoos-Devs](https://github.com/ProWoos-Devs) | de | 722 KB | MIT | [download](https://raw.githubusercontent.com/ProWoos-Devs/ai2-knowledge/main/packs/ai2-help-de/ai2-help-de-r1.ai2pack) |
 | `ai2-help-es` | Operating systems | AI-2's own documentation in Spanish, the manual pages and the topics of AI-2 Help translated document for document | [ProWoos-Devs](https://github.com/ProWoos-Devs) | es | 774 KB | MIT | [download](https://raw.githubusercontent.com/ProWoos-Devs/ai2-knowledge/main/packs/ai2-help-es/ai2-help-es-r1.ai2pack) |
 | `linux-essentials` | Operating systems | Twenty everyday tasks on a Linux machine, written for AI-2 (runit, not systemd) | [ProWoos-Devs](https://github.com/ProWoos-Devs) | en | 125 KB | MIT | [download](https://raw.githubusercontent.com/ProWoos-Devs/ai2-knowledge/main/packs/linux-essentials/linux-essentials-r2.ai2pack) |
 | `mysql-mariadb-essentials` | Databases | Everyday MySQL and MariaDB tasks and errors, written for AI-2, not reviewed by an outside database administrator | [ProWoos-Devs](https://github.com/ProWoos-Devs) | en | 251 KB | MIT | [download](https://raw.githubusercontent.com/ProWoos-Devs/ai2-knowledge/main/packs/mysql-mariadb-essentials/mysql-mariadb-essentials-r1.ai2pack) |
@@ -161,11 +162,12 @@ Only content that may be redistributed, and **a license being on the list is not
 
 ## The packs made by the AI-2 project
 
-Fourteen, kept in [`packs/`](packs/) and listed in the catalog like any other pack.
+Fifteen, kept in [`packs/`](packs/) and listed in the catalog like any other pack.
 
 | Pack | Recipe | License |
 |---|---|---|
 | `ai2-help` | `recipes/ai2-help` | MIT |
+| `ai2-help-de` | `recipes/ai2-help-de` | MIT |
 | `ai2-help-es` | `recipes/ai2-help-es` | MIT |
 | `linux-essentials` | `recipes/linux-essentials` | MIT |
 | `everyday` | `recipes/everyday` | MIT, facts from [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) |

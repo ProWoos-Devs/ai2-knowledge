@@ -1,0 +1,65 @@
+Häufige Fragen und Problemlösung
+
+Beginne auf einem installierten System mit ai-2 doctor. Es prüft den KI-Motor, das Modell, die Abstimmung, die Dienste und den Schlüssel des Repositorys sowie den Zustand der Festplatte, des Akkus und die Temperatur des Prozessors. Für einen Fehlerbericht schreibt ai-2 report die Datei ~/ai2-report.txt, die du an ein Issue anhängst (https://github.com/ProWoos-Devs/ai-2/issues). Fragen und Ideen gehören in die Discussions (https://github.com/ProWoos-Devs/ai-2/discussions).
+
+Vom USB-Stick starten
+
+Der Computer weigert sich, vom USB-Stick zu starten, und erwähnt Secure Boot. Schalte Secure Boot im Firmware-Setup aus (die Taste, die beim Einschalten angezeigt wird, oft F2, Entf, F10 oder Esc). Das Abbild ist nicht für Secure Boot signiert.
+
+Der Bildschirm bleibt nach dem Startmenü schwarz. Starte neu und wähle "Start AI-2 (safe graphics, if the screen stays black)" (AI-2 starten, sichere Grafik, falls der Bildschirm schwarz bleibt). Seit ISO 20260825 werden AMD-GPUs aus den Jahren 2012-2016 (SI/CIK) automatisch zum ausgereiften Treiber radeon gelenkt, weil der neuere Treiber amdgpu auf ihnen unter aktuellen Kerneln schon beim Erkennen der Hardware abstürzt.
+
+Ist mein Computer zu alt? Oberhalb der Untergrenze (eine 64-Bit-CPU x86_64, 2 GB RAM, etwa 6 GB Festplatte) weist AI-2 keinen Computer ab. CPUs ohne AVX oder sogar ohne SSE4.1 werden von eigenen Builds des KI-Motors bedient, siehe Getestete Computer. 32-Bit-Computer werden nicht unterstützt, und das Startmenü sagt es.
+
+Ist der Download beschädigt? Prüfe ihn mit sha256sum -c ai-2-x86_64.iso.sha256, und nimm im Startmenü den Eintrag "Check this stick first" (Zuerst diesen Stick prüfen), um den beschriebenen USB-Stick zu prüfen.
+
+Installieren
+
+"Festplatte löschen" fehlt im Installationsprogramm. Behoben in ISO 20260825. Ältere ISOs aktivierten jede Swap-Partition, die beim Start der Live-Sitzung gefunden wurde, und deshalb lehnte das Installationsprogramm Installationen auf der ganzen Festplatte ab, wenn auf dem Computer vorher Linux lief. Führe mit einer älteren ISO sudo swapoff -a in einem Terminal aus, bevor du das Installationsprogramm startest, oder lade die aktuelle ISO herunter.
+
+Eine Installation mit ISO 20260816 oder 20260817 startet in ein GRUB im Textmodus, ohne Windows im Menü. Diese beiden ISOs hatten die GRUB-Voreinstellungen von Artix verloren. Setze auf einer betroffenen Installation GRUB_DISABLE_OS_PROBER=false in /etc/default/grub und führe dann sudo grub-mkconfig -o /boot/grub/grub.cfg aus. ISOs ab 20260819 sind korrigiert.
+
+Ich habe AI-2 auf einem Computer für jemand anderen installiert. Wie bekommt diese Person ihr eigenes Konto? Installiere es mit "Install for someone else" (Für jemand anderen installieren) auf dem Live-Desktop: Der erste Start fragt den Besitzer nach einem Namen und einem Passwort und macht von dort aus weiter (Installation). Auf einem Computer, der schon auf die gewöhnliche Art installiert wurde, lege ein Konto an mit sudo useradd -m -G wheel NAME und sudo passwd NAME, und lösche danach deines vom neuen Konto aus mit sudo userdel -r YOURNAME.
+
+Die KI benutzen
+
+Die Chat-Seite sagt "Nicht sicher" (Not Secure). Das ist zu erwarten. Die Seite wird von deinem eigenen Computer unter 127.0.0.1 ausgeliefert, nichts verlässt den Computer, es gibt nichts abzusichern.
+
+Die Chat-Seite zeigt beim ersten Mal einen Fehler. Lade sie neu. Auf einer langsamen Festplatte braucht der Server einen Moment, um das Modell zu laden.
+
+Der KI-Motor stürzt sofort ab ("illegal instruction", ungültiger Befehl). Mit dem einen Paket ai2-llama-cpp sollte das nicht passieren. Der Motor wählt beim Start den Build für die CPU (x64 als Untergrenze), und jede Datei, die auf einem Computer mit reinem SSE2 laufen muss, wird geprüft, bevor sie ausgeliefert wird. Wenn es doch passiert, führe ai-2 report aus und hänge ~/ai2-report.txt an ein Issue an. Die Datei sagt, welches Modul geladen wurde. Ein Computer, der noch eines der alten Pakete je CPU hat (ai2-llama-cpp-baseline, -noavx, -avx2), bekommt das neue Paket mit der nächsten Aktualisierung.
+
+Warum lädt die Messung ein Modell herunter, um das ich nicht gebeten habe? Der AI Score wird immer mit einem festen Modell gemessen, damit die Werte zwischen Computern vergleichbar bleiben. Eine Messung mit dem Modell, das gerade zufällig vorhanden ist, würde Zahlen ergeben, die sich nicht vergleichen lassen, deshalb lehnt AI-2 das ab.
+
+Warum ist das empfohlene Modell so klein? Ich habe genug RAM für ein größeres. Der RAM sagt, was hineinpasst, nicht, was läuft. Die Empfehlung richtet sich nach der gemessenen Geschwindigkeit, und AI-2 sagt dir lieber, dass ein großes Modell auf diesem Computer unbrauchbar langsam ist, als etwas vorzutäuschen, siehe Modelle.
+
+Der Chat hat ein Wissenspaket genannt, ich habe es installiert und trotzdem keine Textstelle bekommen. Der Chat nennt ein Wissenspaket, wenn eine seiner Textstellen deiner Frage nahekommt. Das ist ein Hinweis auf das Thema, kein Versprechen, dass die Textstelle deine Frage beantwortet, und eine Suche kann ein Thema verfehlen, das das Wissenspaket durchaus behandelt. Frage noch einmal mit anderen Worten, oder nimm Wissenspakete durchsuchen unter dem Fragefeld, das die nächstliegenden Textstellen zeigt, auch wenn keine eindeutig passt. Die frühere Antwort bleibt im Gespräch, wie sie war, weil sie aus dem Gedächtnis des Modells kam.
+
+Die KI wurde nach ein paar Minuten langsamer, oder der Laptop ist sehr heiß. KI-Arbeit nutzt den ganzen Prozessor, und die Kühlung eines alten Laptops kommt oft nicht mehr mit. Wo AI-2 die Temperatur lesen und die Geschwindigkeit einstellen kann, liest es die Temperatur des Prozessors alle 5 Sekunden. An seiner Obergrenze, 85 °C, außer wenn der eigene Drosselpunkt des Computers weniger als 5 °C darüber liegt, schaltet es zuerst den Boost aus, wo es einen gibt, und senkt dann die Höchstgeschwindigkeit Schritt für Schritt. Dabei wartet es nach jeder Änderung 30 Sekunden und geht nie unter die Hälfte der Höchstgeschwindigkeit. Sobald der Prozessor 6 °C unter der Obergrenze ist (79 °C bei der üblichen), erhöht es die Geschwindigkeit auf dieselbe Weise wieder. Die KI antwortet dann langsamer, und der Schutz kann nicht versprechen, dass der Laptop kühl bleibt. ai-2 doctor zeigt die Temperatur, die eigene Grenze des Computers, wenn er eine nennt, und wann AI-2 den Prozessor bremst. Die Abhilfe ist die Kühlung: Prüfe, ob sich der Lüfter dreht, reinige die Lüftungsschlitze und stelle den Laptop auf eine harte Unterlage. Um eine andere Obergrenze zu wählen, schreibe als Administrator ceiling = 80 (jeder Wert von 50 bis 100) in /etc/ai2/cpu-guard.conf und starte den Computer neu. Der Schutz hält seine Obergrenze trotzdem mindestens 5 °C unter dem eigenen Drosselpunkt des Computers, und ceiling = off schaltet ihn aus.
+
+Ton
+
+Es gibt keinen Ton, oder der Lautstärkeregler sagt, dass er sich nicht verbinden kann. Vor ai-2 0.39.0 startete AI-2 keinen Soundserver. Aktualisiere mit ai-2 update und melde dich neu an: AI-2 startet dann PipeWire bei jeder Anmeldung. Zum Prüfen führe pactl info in einem Terminal aus. In der Zeile "Server Name" sollte PipeWire stehen. Wenn du PulseAudio selbst installiert hast, um Ton zu bekommen, bleibt es, und für dich ändert sich nichts.
+
+Wo ist der Lautstärkeregler? In der Leiste oben, gleich nach dem Benachrichtigungsbereich, seit ai-2 0.39.0: Klicke auf das Symbol für den Schieberegler und den Stummschalter. AI-2 setzt ihn für jedes Konto einmal bei einer Anmeldung dorthin. Wenn du ihn entfernt hast und zurückhaben willst, klicke mit der rechten Maustaste auf die Leiste, wähle Leiste > Neue Elemente hinzufügen (Panel > Add New Items) und füge PulseAudio Plugin hinzu. Die vollständigen Einstellungen stehen unter Anwendungen > Multimedia > PulseAudio-Lautstärkeregler (Volume Control).
+
+Aktualisierungen
+
+Eine Benachrichtigung sagt, dass Updates verfügbar sind, und Software-Aktualisierungen hat dann nichts zu installieren. Behoben in ai-2 0.19.3. In früheren Versionen konnte eine Prüfung auf Aktualisierungen, die lief, während Aktualisierungen installiert wurden, danach ihre alte Anzahl speichern, und die Benachrichtigung wiederholte diese Anzahl bei den nächsten Anmeldungen. Das verschwindet innerhalb eines Tages von selbst. Um es sofort zu beheben, führe ai-2 update-check in einem Terminal aus. Es prüft noch einmal und antwortet "The system is current." (Das System ist aktuell.)
+
+Wird eine Aktualisierung von selbst fertig? Die Pakete ja, sofort. Was ein Paket nicht erreichen kann, sind die eigenen Dateien jedes Kontos in seinem persönlichen Ordner. Deshalb kann eine Veröffentlichung seit der Version nach 0.19.3 eine Migration für diese Dateien mitbringen (migrations/README.md im Repository sagt, was eine Migration tun darf). ai-2 update führt die ausstehenden Migrationen nach der Aktualisierung aus, und jede Anmeldung führt sie für das Konto aus, das sich anmeldet, ohne Meldung. Eine Aktualisierung über Software-Aktualisierungen ist also fertig, wenn du dich das nächste Mal anmeldest. ai-2 migrate --pending listet auf, was wartet, ai-2 migrate führt es aus, und ai-2 doctor meldet es. Eine Migration fragt nie nach einem Passwort und fasst nur die Dateien dieses Kontos an.
+
+sudo pacman -Syu fragt mich nach einem Broadcom-Treiber. Dieser Computer hat das Paket broadcom-wl oder broadcom-wl-dkms. Eine einfache Aktualisierung kann den Treiber gegen den dkms-Build tauschen, ohne die Kernel-Header, die er braucht, und nach dem Neustart ist das WLAN weg. ai-2 update prüft das vorher (es entfernt einen wl-Treiber, für den der Computer keinen Chip hat, oder fügt die Header hinzu). Antworte also mit Nein und führe ai-2 update aus, oder nimm Software-Aktualisierungen. Auf einem Computer ohne dieses Paket läuft pacman genau wie vorher.
+
+Abstürze
+
+Eine Benachrichtigung sagte, dass ein Programm unerwartet beendet wurde. Der Kernel sagt AI-2, wenn ein Programm abstürzt (ein ungültiger Befehl, ein Speicherzugriffsfehler, ein Abbruch), und der Desktop sagt es einmal, bei der nächsten Runde der Prüfung auf Aktualisierungen nach einer Anmeldung. Nur der Name des Programms, das Signal und die Uhrzeit werden aufbewahrt, in /var/lib/ai2/crashes.log. Es wird kein Speicherabbild geschrieben, und nichts verlässt den Computer. ai-2 crashes listet die letzten 7 Tage auf, mit einem Satz dazu, was zu tun ist, und ai-2 doctor führt dasselbe als Prüfung. Einen Fall kann AI-2 von sich aus erklären: Wenn der KI-Motor mit einem ungültigen Befehl abbricht, passt sein Build nicht zu dieser CPU, und die Meldung sagt, dass du ai-2 doctor ausführen und, wenn es keinen Fehler findet, ai-2 report schicken sollst.
+
+Ich will nicht, dass Abstürze aufgezeichnet werden. Lege in /etc/sysctl.d/ eine Datei an, die nach unserer kommt, zum Beispiel /etc/sysctl.d/99-no-crash-record.conf mit der Zeile kernel.core_pattern = core, und führe sudo sysctl --system aus. ai-2 doctor sagt dann, dass die Aufzeichnungen aus sind.
+
+Fernzugriff
+
+Hilfe von jemandem aus der Ferne bekommen, in der Live-Sitzung. Mach einen Doppelklick auf "Remote help (SSH)" (Fernhilfe) auf dem Live-Desktop. Es zeigt genau den Befehl und das Passwort, die die helfende Person auf ihrem Computer eingibt. Nur Computer in deinem eigenen Netzwerk können sich verbinden, und es endet beim Herunterfahren.
+
+SSH auf einem installierten System. In der Voreinstellung aus. Um es zu erlauben:
+
+sudo ln -s /etc/runit/sv/sshd /run/runit/service/

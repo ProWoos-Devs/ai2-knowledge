@@ -1,0 +1,3 @@
+Wie wähle ich ein WLAN aus und verbinde mich?
+
+Um zu Hause oder in der Schule ins WLAN zu kommen, klicke auf deinem Laptop auf das Netzwerksymbol in der Leiste. Wähle den Namen des WLAN-Netzes, mit dem du dich verbinden willst. Wenn es nach einem Passwort fragt, gib das WLAN-Passwort ein und wähle Verbinden (Connect).

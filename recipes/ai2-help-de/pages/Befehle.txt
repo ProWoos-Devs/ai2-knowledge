@@ -1,0 +1,147 @@
+Befehle
+
+Jeder Befehl hat --help. AI-2 funktioniert überall als Synonym für ai-2, und ai-2 allein listet die Befehle auf.
+
+Deinen Computer ansehen
+
+Befehl Was er tut
+
+ai-2 detect Was AI-2 sieht: CPU (und welchen Build von llama.cpp sie braucht), RAM, GPU, Festplatte, Init-System.
+
+ai-2 tier Die zugewiesene Leistungsstufe, und warum.
+
+ai-2 profile Alles, was AI-2 über diesen Computer weiß, in einer Ansicht: Hardware, Stufe, AI Score, Fähigkeitssterne. --json für Skripte.
+
+ai-2 benchmark Lässt llama.cpp eine feste Aufgabe rechnen und berechnet den AI Score von 0-100 und die Fähigkeitssterne.
+
+ai-2 recommend Welches lokale Modell zu diesem Computer passt, und wann eine KI auf einem anderen Computer besser ist.
+
+Das System abstimmen
+
+Befehl Was er tut
+
+ai-2 init Probelauf, gibt den Abstimmungsplan für diesen Computer aus.
+
+sudo ai-2 init --apply Wendet ihn an: komprimierter Swap im RAM (zram oder zswap je nach Stufe), Schutz vor Speichermangel (earlyoom), sysctl-Abstimmung, kein Ruhezustand bei Inaktivität, und der Build des KI-Motors für diese CPU.
+
+sudo ai-2 init --revert Macht es anhand des Manifests rückgängig: stellt das Original jeder Datei wieder her, die AI-2 überschrieben hat, entfernt Dateien, die es angelegt hat, und deaktiviert die Dienste, die es aktiviert hat. Entfernt nie Pakete.
+
+sudo ai-2 runtime install Installiert das llama.cpp-Paket für diese CPU-Klasse.
+
+Modelle
+
+Befehl Was er tut
+
+ai-2 model pull Lädt das empfohlene Modell herunter, oder ein bestimmtes mit ai-2 model pull <id>. Downloads werden fortgesetzt, und jede Datei wird per SHA-256 geprüft.
+
+ai-2 model list Die Modelle auf diesem Computer und im Katalog, mit Größen und den Markierungen für empfohlen und geladen.
+
+ai-2 model rm <id> Löscht ein Modell, um Speicherplatz freizugeben (lehnt ein Modell ab, das der Server gerade benutzt).
+
+ai-2 model verify Prüft heruntergeladene Modelle gegen die Prüfsummen des Katalogs.
+
+Mehr zum Katalog und dazu, wie Empfehlungen entstehen: Modelle.
+
+Die KI benutzen
+
+Befehl Was er tut
+
+ai-2 chat Chatte mit der lokalen KI in der App AI-2 Gopher. Mit einem Bildschirmleser bleibt es beim Chat im Terminal.
+
+ai-2 chat --browser Die Chat-Seite in Firefox ESR statt in der App.
+
+ai-2 chat --terminal Chatte direkt im Terminal, ohne Browser drumherum: erscheint am schnellsten, ist neben dem Modell am leichtesten, und funktioniert über SSH. Wird automatisch benutzt, wenn es keine grafische Anzeige gibt. /new beginnt ein neues Gespräch.
+
+ai-2 serve llama-server bei Bedarf mit dem empfohlenen Modell, eine OpenAI-kompatible API unter http://127.0.0.1:8080, beendet sich bei Inaktivität. Siehe Lokaler API-Server.
+
+ai-2 stop Hält die lokale KI an (und die Server des Dokumentenindex, und den Gopher-Server, den AI-2 Chat gestartet hat) und gibt ihren Speicher frei.
+
+ai-2 wizard Die geführte Einrichtung, jederzeit wiederholbar (--yes für unbeaufsichtigt).
+
+Deine Dokumente
+
+Befehl Was er tut
+
+ai-2 doc index FILE... Bei einem wiederholten Import werden unveränderte Dateien mit denselben Indexeinstellungen übersprungen, bevor OCR oder das Modell starten. Ältere Indexe bekommen bei ihrem nächsten erfolgreichen Import Fingerabdrücke. Nimm --force, um eine Datei neu aufzubauen, zum Beispiel nach einer Aktualisierung von OCR. Liest Textdateien, PDFs, DOCX oder Scans (--lang spa für spanische OCR) in den Index documents ein. Der Text wird in Teile von etwa 110 Wörtern geschnitten, und jeder Teil wird von einem zweiten, kleinen Server, der bei Bedarf startet, in einen Vektor umgerechnet. Langsam auf einer alten CPU, etwa 9 Token pro Sekunde auf dem Referenz-Laptop von 2016, ein Dokument von 20 Seiten braucht dort also ungefähr 20 Minuten; der Befehl zeigt die fertigen Teile und die verbleibenden Minuten und kann weiterlaufen. Ein Import, der angehalten wird (Ctrl+C, ein Stromausfall, der zugeklappte Deckel, das Ende des Suchmodells), behält jeden Teil, den er fertiggestellt hat. Wenn du denselben Befehl noch einmal ausführst, sagt er, wie viele Teile schon fertig sind, und macht von dort weiter, und --force beginnt wieder von vorn. ai-2 doc list zeigt einen angehaltenen Import, und ai-2 doc forget NAME verwirft ihn. Eine neue Sammlung nimmt das Suchmodell, das am besten zum RAM dieses Computers passt; --embedder ID entscheidet stattdessen, und das ist es, was ein Wissenspaket für andere Leute braucht (nomic-embed-text-v1.5, 85 MB und schon auf jeder Installation von der ISO, statt des mehrsprachigen mit 345 MB). Eine Sammlung behält das Modell, mit dem sie gebaut wurde.
+
+ai-2 doc ask "question" Die nächstliegenden Teile deiner Dokumente gehen zusammen mit der Frage an die KI, und die Antwort nennt ihre Quellen, mit der Seite bei PDFs ("constitucion.pdf, page 8") und der Nummer des Teils bei anderen Dateien. Die Antwort kommt von diesem Computer, wenn du nichts anderes sagst: Die Frage und die Auszüge verlassen den Computer nur mit --remote, oder wenn du die KI auf einem anderen Computer zum Standard gemacht hast (ai-2 remote default on), und der Befehl sagt das vorher. Wenn die lokale Antwort von einem Startmodell oder nach langer Wartezeit käme, sagt er es dir und nennt --remote. --local behält die Antwort auf diesem Computer, auch wenn die KI auf einem anderen Computer der Standard ist, --doc NAME durchsucht ein einzelnes Dokument, --top N ändert, wie viele Teile übergeben werden.
+
+ai-2 doc search "question" Die Teile deiner Dokumente, die der Frage am nächsten liegen, mit ihren Seiten ausgegeben, und ohne ein Chat-Modell. Ganz ohne Frage bittet er um eine und fragt immer weiter. Anwendungen > AI-2 > Wissenspakete macht dieselbe Suche in einem Fenster. Der Text ist der des Dokuments selbst, also kann nichts erfunden sein, und es dauert Sekunden statt der Minuten, die eine Antwort auf einem alten Computer braucht (18,9 s bei kaltem Festplatten-Cache auf dem Referenz-Laptop von 2011, 4,1 s für die nächste Frage). --top N und --doc NAME wie bei ask.
+
+ai-2 doc list Was indexiert ist, nach Sammlung, mit dem Suchmodell, mit dem jede Sammlung gebaut wurde.
+
+ai-2 doc forget NAME Entfernt ein Dokument; seine Sammlung wird über den Namen gefunden, und --in NAME wird nur verlangt, wenn zwei Sammlungen ein Dokument dieses Namens haben. --all --in NAME entfernt eine ganze Sammlung (--all allein die Sammlung documents; eine neue kann dann ein anderes Suchmodell wählen).
+
+ai-2 knowledge export NAME Schreibt eine Sammlung als eine .ai2pack-Datei (ohne die Pfade der Dokumente). --manifest FILE liefert eine YAML-Datei mit id, version, title, languages, license, attribution, modified und sources (file, title, url); ohne sie wird das Wissenspaket nach der Sammlung benannt.
+
+ai-2 knowledge install FILE Installiert ein Wissenspaket als Sammlung und lädt sein Suchmodell herunter, wenn es fehlt. Ein Wissenspaket mit gleicher oder höherer Revision ersetzt das installierte mit dieser id; eine ältere Revision wird abgelehnt und braucht --force. Ein Wissenspaket überschreibt nie eine eigene Sammlung von dir (--as NAME). Suchen zeigen dann die URL der Quelle neben den Quellenangaben sowie Lizenz und Urheberangabe des Wissenspakets.
+
+ai-2 knowledge available [TERM] Die Wissenspakete des Community-Katalogs (https://github.com/ProWoos-Devs/ai2-knowledge), die dieses AI-2 über den Namen holen kann, und welche davon installiert sind.
+
+ai-2 knowledge install ID Holt ein Wissenspaket aus dem Katalog, prüft Größe und SHA-256 und installiert es. Ein unterbrochener Download wird fortgesetzt.
+
+ai-2 knowledge list / remove NAME Die hier installierten Wissenspakete, und das Entfernen eines davon.
+
+ai-2 gopher Stellt die installierten Wissenspakete über Gopher bereit (lies sie von einem anderen Computer aus mit w3m gopher://this-computer:7071/), sodass jeder Computer im Netzwerk sie mit einem gewöhnlichen Gopher-Client und ohne eigenes AI-2 befragen kann. Sucheinträge antworten mit den Textstellen selbst, mit Namen und Urheberangabe. Nur Wissenspakete, außer mit --all; --host 0.0.0.0 teilt es mit dem Netzwerk, --port ist standardmäßig 7071, und es wird eine Frage auf einmal beantwortet (--workers N für mehr, was auf einem alten Computer selten besser ist). Auf demselben Computer hat das erste Menü auch einen Chat-Eintrag: Die Antwort kommt Zeile für Zeile, und das Gespräch geht mit dem nächsten Eintrag weiter. Der Chat lehnt andere Computer ab, weil Gopher keine Passwörter und keine Verschlüsselung hat.
+
+ai-2 share Teilt die installierten Wissenspakete als Webseiten, für Handys, Tablets und Computer im selben Netzwerk, die nur einen Browser haben. Er gibt die Adresse aus, die dort zu öffnen ist, zum Beispiel http://192.168.1.20:7080/, und die Wissenspakete, die er teilt, und läuft bis Ctrl-C. Nur zum Lesen: kein Chat, und nie deine eigenen Dokumente. Auf einem Computer mit mehr als einer Netzwerkadresse listet er sie auf, und --host ADDRESS wählt eine; --port ist standardmäßig 7080.
+
+Dokumente liegen in Sammlungen. ai-2 doc index --in NAME FILE fügt einer benannten Sammlung hinzu (ohne --in der Sammlung documents), und ask und search suchen in allen, außer --in NAME wählt eine; bei mehreren nennen die Quellen die Sammlung. Jede Sammlung ist ~/.local/share/ai2/doc/NAME/index.sqlite, schlichtes SQLite, ein Suchmodell pro Sammlung. Eine Frage wird einmal in einen Vektor umgerechnet, deshalb bleibt eine Sammlung, die mit einem anderen Suchmodell gebaut wurde, bei einer Suche über mehrere Sammlungen außen vor, und der Befehl sagt das. Der einzelne Index von 0.14 und 0.15 wird von selbst zur Sammlung documents.
+
+Mit einem Wissenspaket wandert der langsame Teil auf einen schnellen Computer (die Seite Wissenspakete behandelt sie für sich). Das Indexieren läuft mit etwa 9 Token pro Sekunde auf dem Referenz-Laptop von 2016 und in Sekunden auf einem neueren, und eine Suche braucht nur die in einen Vektor umgerechnete Frage. Also dort indexieren, ai-2 knowledge export, die Datei kopieren, ai-2 knowledge install auf dem alten Computer. Die Installation prüft die Datei, bevor sie benutzt wird (die Tabellen, die ai-2 doc anlegt, und sonst nichts, die Anzahl der Teile und den SHA-256 im Manifest), weil es eine Datenbank ist, die auf einem anderen Computer entstanden ist. Dafür wird nichts Neues installiert: Der Server für die Suche ist der llama-server, den AI-2 schon mitbringt, mit einem der beiden Suchmodelle im Katalog. pdftotext (poppler) und tesseract kommen mit dem Workflow documents (ai-2 workflow install documents gibt die Paketzeile aus).
+
+Routen zwischen Orten
+
+Die ganze Geschichte, mit den Grenzen, steht auf Routen ohne Internet.
+
+Befehl Was er tut
+
+ai-2 maps list Die Kartenregionen auf diesem Computer, mit dem Datum, bis zu dem ihre Kartendaten aktuell sind.
+
+ai-2 maps available [TEXT] Die Regionen, die ai-2 maps build bauen kann, aus der Liste der kleinsten Downloads von Geofabrik, mit ihren Pfaden. Ein Wort beschränkt die Liste auf die Regionen, deren Pfad oder Name es enthält (ai-2 maps available spain); Akzente und Großbuchstaben spielen keine Rolle.
+
+ai-2 maps build PATH Baut eine Region auf diesem Computer aus OpenStreetMap-Daten, über ihren Pfad auf dem Download-Server von Geofabrik (zum Beispiel europe/finland, der Pfad, den ai-2 route für einen Ort nennt, den keine Region abdeckt), und installiert sie in ~/.local/share/ai2/maps/. Braucht das Internet für die Downloads. Beim ersten Mal installiert er auch den Routenmotor, das Paket ai2-valhalla (sudo fragt nach deinem Passwort). --country XX für eine Region über mehrere Länder, --name für den angezeigten Namen.
+
+ai-2 maps remove REGION Löscht eine installierte Region.
+
+ai-2 route "FROM" "TO" Eine Route zwischen zwei Orten ohne Internet: die Entfernung, die Zeit und jede Abzweigung mit dem Namen ihrer Straße oder ihres Weges, in der Sprache des Desktops. Standardmäßig zu Fuß, sonst --bike oder --car. Ein Ort ist ein Name aus der Ortsliste der Region ("Vivar del Cid") oder lat,lon. Wenn ein Name auf mehr als einen Ort passt, fragt er, welcher gemeint ist; "Treviño, Burgos" benennt ihn direkt. Eine Stadt, die zehnmal größer ist als jede andere Stadt dieses Namens, wird ohne Nachfrage genommen, und die Antwort sagt, wie man nach einer anderen fragt. Die Route wird als GPX-Datei für ein GPS-Gerät oder eine Karten-App gespeichert (--gpx FILE, um den Speicherort zu wählen, --no-gpx, um nicht zu speichern) und daneben als Bild des Weges mit den Städten in seiner Nähe (eine SVG-Datei; --no-picture, um nicht zu speichern), und --json gibt sie als Daten aus. Beide Enden müssen in einer einzigen installierten Region liegen; sonst nennt er die Region, die zu bauen ist, auch für eine Stadt, die keine installierte Region aufführt, aus der Liste von AI-2 mit den Städten der Welt ab 1.000 Einwohnern. Routen stammen aus OpenStreetMap-Daten (ODbL) über den Routenmotor Valhalla mit seinen eigenen Standardeinstellungen, sie zeigen also, wohin die Straßen und Wege führen, nicht, ob eine Straße stark befahren oder sicher ist. Jede Antwort nennt das Datum der Kartendaten.
+
+AI-2 Chat beantwortet auch Routen, aus denselben Regionen und mit demselben Routenmotor, nie aus dem KI-Modell: Frage "How far is it from Vivar del Cid to Burgos on foot?" oder "¿Cómo llego de Vivar del Cid a Burgos en bici?" (Englisch, Spanisch, Deutsch oder Polnisch, mit "von ... nach ..." oder "from ... to ..." und einem Wort für das Unterwegssein, etwa route, far, walk oder ruta). Direkt nach einer Route behält eine kurze Anschlussfrage die beiden Orte: "What if I cycle?", "And back by car?", "And from León?". Eine Frage zu einem anderen Thema lässt die Route fallen.
+
+Sprache zu Text
+
+Befehl Was er tut
+
+ai-2 transcribe FILE Macht aus einer Aufnahme, einer Sprachnotiz oder dem Ton eines Videos mit whisper.cpp die Datei FILE.txt, ohne Internet. Alles, was kein WAV mit 16 kHz in Mono ist, wird zuerst mit ffmpeg umgewandelt. --lang es nennt die Sprache (sonst wird sie erkannt), --model tiny, base oder small wählt das Sprachmodell (Standard: tiny auf der Stufe Tiny, sonst base), das bei der ersten Benutzung heruntergeladen wird, -o legt die Ausgabedatei fest. Braucht das Paket ai2-whisper-cpp, eines für jede CPU; ai-2 workflow install speech lädt das Sprachmodell herunter und gibt die Paketzeile aus, ohne AI Score und ohne Chat-Modell. Nur Transkription von Dateien, langsam auf einem alten Computer: Der Motor arbeitet in Fenstern von 30 Sekunden, und das Modell tiny brauchte auf dem Referenz-Laptop von 2011 etwa 13 Sekunden pro Fenster.
+
+Software und Aktualisierungen
+
+Befehl Was er tut
+
+ai-2 update Aktualisiert AI-2, den KI-Motor, den Modellkatalog und das ganze System in einem Schritt. Er gibt das sudo pacman -Syu aus, das er ausführt, prüft zuerst einen Broadcom-WLAN-Treiber und schließt dann die Aktualisierung für dein Konto ab (die Migrationen weiter unten). --gui öffnet stattdessen Software-Aktualisierungen.
+
+ai-2 install <name> Installiert Software, die AI-2 weglässt, über einen Kurznamen (office, pdf, printing, media, ...) oder über den Paketnamen, und aktiviert den Dienst, den ein Daemon auf runit braucht. --list zeigt die Kurznamen, --gui öffnet Software hinzufügen/entfernen (Add/Remove Software). Auf einer neuen Installation, die noch keine Paketlisten hat, lädt er sie zuerst herunter.
+
+ai-2 migrate Schließt eine Aktualisierung für dieses Konto ab: führt die noch ausstehenden Migrationen pro Benutzer aus. ai-2 update und jede Anmeldung tun das von selbst; --pending listet sie nur auf. Siehe Aktualisierungen in Häufige Fragen und Problemlösung.
+
+ai-2 update-check Prüft, ob Systemaktualisierungen ausstehen, ohne etwas zu installieren. Der Desktop führt ai-2 update-check --notify --every 6 aus, solange die Sitzung läuft, und daher kommen die Sprechblase "Updates verfügbar" und der einzeilige Hinweis in einem neuen Terminal.
+
+Zustand und Hilfe
+
+Befehl Was er tut
+
+ai-2 doctor Prüft Motor, Modell, Abstimmung, Dienste und den Schlüssel des Repositorys, und den Computer selbst: die eigenen Aufzeichnungen jeder eingebauten Festplatte über Schäden, was der Akku noch hält, und die Temperatur des Prozessors. Die Aufzeichnungen der Festplatte werden bei jedem Start des Computers gelesen; sudo ai-2 doctor liest sie in diesem Moment.
+
+ai-2 report Schreibt ~/ai2-report.txt zum Anhängen an einen Fehlerbericht.
+
+ai-2 owner-setup Auf einem Computer, der mit "Install for someone else" (Für jemand anderen installieren) installiert wurde: der Name des Besitzers, der Anmeldename, das Passwort und der Name des Computers, abgefragt beim ersten Start (root; der erste Start führt es von selbst aus). Siehe Installation.
+
+ai-2 crashes Die Programme, die in den letzten 7 Tagen für dieses Konto unerwartet beendet wurden, und was jeweils zu tun ist. Der Desktop sagt es einmal in einer Sprechblase; ai-2 doctor hat dasselbe als Prüfung. Es werden nur ein Name, ein Signal und eine Uhrzeit aufbewahrt, nie ein Speicherabbild, und nichts wird irgendwohin gesendet.
+
+ai-2 guide Die AI-2 Anleitung für diesen Computer in der Systemsprache (--lang es, --open im Texteditor, --path). Die erste Anmeldung legt sie auf den Desktop.
+
+ai-2 accessibility Status des Bildschirmlesers; ai-2 accessibility setup installiert Orca und den gesprochenen Chat für diesen Benutzer. Siehe Barrierefreiheit.
+
+ai-2 logo Das Zeichen, in der Größe, die das Terminal erlaubt.
+
+ai-2 about Die Version von AI-2, das System, auf dem es basiert, der AI Score dieses Computers, die Website und die Lizenz. Der Menüeintrag Anwendungen > AI-2 > Über AI-2 zeigt dasselbe in einem Terminalfenster.

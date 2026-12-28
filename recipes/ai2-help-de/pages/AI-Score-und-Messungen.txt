@@ -1,0 +1,30 @@
+AI Score und Messungen
+
+ai-2 benchmark misst, was dein Computer wirklich kann, und macht daraus den AI Score, eine Zahl von 0 bis 100, die sich zwischen Computern vergleichen lässt. Der Score, nicht dein RAM, entscheidet, zu welchem Modell ai-2 recommend dich lenkt.
+
+Wie gemessen wird
+
+Die Messung führt immer dieselbe feste Aufgabe aus, das Modell Qwen2.5 0.5B Instruct (Q4_K_M) unter llama-bench von llama.cpp, mit dem Build des KI-Motors, der zu deiner CPU passt. Scores von verschiedenen Modellen wären nicht vergleichbar, deshalb weigert sich AI-2, mit einem Ersatzmodell zu messen.
+Es werden zwei Wiederholungen ausgeführt, und die Streuung wird angegeben. Der Lauf ist je nach CPU-Klasse zeitlich begrenzt (150 bis 300 Sekunden), so dass ein alter Computer nicht in einer Messung von 10 Minuten festhängt.
+Der Score hält neben der Zahl den Build des KI-Motors, die CPU, den Kernel und das Datum fest und wird pro Benutzer gespeichert, so dass recommend, model pull, serve und chat danach ohne sudo funktionieren.
+
+Was die Zahl bedeutet
+
+Die gemessene Geschwindigkeit der Generierung (Token pro Sekunde) wird auf einer Sättigungskurve auf 0-100 abgebildet, die so kalibriert ist, dass ungefähr gilt:
+
+tok/s AI Score Fühlt sich an wie
+2 ~30 brauchbar, aber langsam, Geduldsmodus
+5 ~48
+10 ~65 angenehm zum Chatten
+20 ~82
+40+ 100
+
+Die Ausgabe sagt in einfachen Worten, wie sich die Geschwindigkeit anfühlt, und wirklich gemessene Computer stehen unter Getestete Computer.
+
+Fähigkeitssterne
+
+Neben dem Score bewertet die Messung acht Fähigkeiten mit 0 bis 5 Sternen. Die Textfähigkeiten (Chat, Übersetzung, OCR, Fragen zu Dokumenten, Sprache, Programmieren) werden aus der gemessenen Geschwindigkeit der Generierung abgeleitet, wobei Programmieren am meisten verlangt, weil lange Ausgaben Geschwindigkeit brauchen. Bilderzeugung und Video brauchen eine GPU, die die Textmessung nicht prüfen kann, und einen Motor, der sie ansteuern kann. Der Motor aus dem Paket läuft nur auf der CPU, deshalb haben beide heute auf jedem Computer 0 Sterne, egal wie viel VRAM die Karte hat (seit ai-2 0.13.4; davor bekam ein Computer mit installiertem NVIDIA-Treiber Bildsterne für einen Weg, den es nicht gibt). Die VRAM-Schwellen bleiben erhalten für den Tag, an dem ein Motor für die GPU ausgeliefert wird.
+
+Warum nicht einfach das RAM nehmen?
+
+RAM sagt, was hineinpasst, nicht, was läuft. Die Empfehlungslogik nimmt beides, aus den Modellen, die in dein RAM passen (mit Reserve für das System), wählt sie das größte, dessen geschätzte Geschwindigkeit auf deiner gemessenen Hardware noch brauchbar ist. Wenn ein größeres Modell passt, aber zu langsam wäre, oder keines die Mindestgeschwindigkeit erreicht, sagt AI-2 das und schlägt für die schwere Arbeit eine KI auf einem anderen Computer vor, statt etwas vorzutäuschen. Einzelheiten unter Modelle.

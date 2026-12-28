@@ -1,0 +1,45 @@
+Auf einem vorhandenen Artix-System installieren
+
+Du brauchst die ISO nicht, um AI-2 zu benutzen. Das Werkzeug ai-2 und der KI-Motor lassen sich als normale Pakete auf einem vorhandenen Artix-Linux-System mit runit installieren, aus dem signierten pacman-Repository von AI-2. Für Arch Linux und Systeme, die darauf aufbauen, siehe Auf einem vorhandenen Arch-System installieren.
+
+1. Dem Signaturschlüssel vertrauen
+
+curl -fsSL https://raw.githubusercontent.com/ProWoos-Devs/ai2-packages/main/ai2-package-signing.asc | sudo pacman-key --add -
+
+sudo pacman-key --lsign-key F1889E37B4E5FEC8
+
+2. Das Repository hinzufügen
+
+Füge diese drei Zeilen am Ende von /etc/pacman.conf hinzu, jede in einer eigenen Zeile:
+
+[ai2]
+
+SigLevel = Required DatabaseOptional
+
+Server = https://github.com/ProWoos-Devs/ai2-packages/releases/download/x86_64
+
+3. Installieren und einrichten
+
+Zuerst der Schlüssel und das Werkzeug.
+
+sudo pacman -Sy ai2-keyring ai-2
+
+Dann der Motor, der beim Start den Build für diese CPU wählt.
+
+sudo pacman -S ai2-llama-cpp
+
+Zuletzt die Abstimmung des Systems. ai-2 wizard macht dasselbe mit Fragen.
+
+sudo ai-2 init --apply
+
+ai-2 init --apply installiert auch den Motor von selbst, der mittlere Befehl ist also freiwillig. Von hier an gilt Erste Schritte genauso wie bei einer Installation von der ISO.
+
+Die Pakete
+
+ai-2, das Werkzeug selbst.
+ai2-keyring, der Schlüssel für die Paketsignaturen für pacman.
+ai2-llama-cpp, der Motor, ein Paket für jede CPU-Klasse. llama.cpp aus einer festgelegten Veröffentlichung, gebaut für einfaches x86-64, dazu ein CPU-Backend-Modul je Stufe des Befehlssatzes (x64, sse42, sandybridge, ivybridge, piledriver, haswell, ...). ggml bewertet die Module beim Start gegen die CPU und lädt das beste, wobei x64 immer infrage kommt. Bevor das Paket ausgeliefert wird, wird jede Datei, die auf einem Computer mit reinem SSE2 laufen muss, disassembliert und gegen diesen Befehlssatz geprüft, und ebenso jeder Konstruktor, den ein Modul beim Laden ausführt, weil ein einziger verirrter SSE4.1-Befehl einen alten Computer zum Absturz bringt. ai-2 benchmark hält fest, welches Modul lief. (Computer, die vor diesem Paket installiert wurden, haben ai2-llama-cpp-baseline, -noavx oder -avx2. Die nächste Aktualisierung tauscht sie gegen dieses Paket.)
+
+Die Abstimmung rückgängig machen
+
+sudo ai-2 init --revert macht ein früheres --apply anhand seines Manifests rückgängig. Es stellt das Original jeder Datei wieder her, die AI-2 überschrieben hat (aufbewahrt als *.ai2-orig), oder entfernt Dateien, die es angelegt hat, und schaltet die Dienste aus, die es eingeschaltet hat. Es entfernt nie Pakete.

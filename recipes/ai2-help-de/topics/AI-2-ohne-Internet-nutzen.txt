@@ -1,0 +1,11 @@
+AI-2 benutzen, wenn es kein Internet gibt
+
+AI-2 funktioniert ohne Internetverbindung. Die KI läuft auf diesem Computer selbst, wenn also das Internet ausfällt oder es nie eines gab, antwortet der Chat trotzdem, und nichts von dem, was du schreibst, verlässt den Computer.
+
+Was offline funktioniert: AI-2 Chat mit dem KI-Modell, das auf der Platte ist, die installierten Wissenspakete durchsuchen, Fragen zu deinen eigenen Dokumenten stellen, eine Aufnahme in Text umwandeln, und Routen zwischen zwei Orten, sobald die Karte der Region gebaut ist. Auch die Installation von AI-2 braucht kein Internet: ein kleines Startmodell ist auf dem Image dabei, du kannst also chatten, sobald die Installation fertig ist, und die Einrichtung bei der ersten Anmeldung wird auch ohne Netzwerk fertig.
+
+Was das Internet braucht: ein anderes KI-Modell herunterladen, ein Wissenspaket aus dem Katalog installieren oder aktualisieren, die Karte einer Region bauen, und AI-2 und das System aktualisieren. Jedes davon wird einmal erledigt, solange eine Verbindung da ist, und was heruntergeladen wurde, funktioniert weiter, nachdem sie weg ist.
+
+Die Ausnahme ist eine KI auf einem anderen Computer. Wenn du AI-2 so eingerichtet hast, dass es mit ai-2 chat --remote einen stärkeren Computer oder einen Anbieter im Internet fragt, braucht dieser Chat die Verbindung dorthin. Der gewöhnliche Chat tut das nie von selbst.
+
+Wenn die Einrichtung kein Modell herunterladen oder den Computer nicht messen konnte, weil er offline war, sagt sie das und bietet an, später weiterzumachen. Führe ai-2 wizard noch einmal aus, wenn du online bist.

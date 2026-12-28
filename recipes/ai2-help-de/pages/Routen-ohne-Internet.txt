@@ -1,0 +1,86 @@
+Routen ohne Internet
+
+AI-2 kann ohne Internetverbindung eine Route zwischen zwei Orten berechnen: zu Fuß, mit dem Fahrrad oder mit dem Auto, mit der Entfernung, der Zeit und jeder Abzweigung mit dem Namen der Straße oder des Weges. Es braucht die Karte der Region, die einmal auf deinem eigenen Computer gebaut wird.
+
+Eine Kartenregion holen
+
+Jede Region, die Geofabrik zum Herunterladen anbietet, kann auf deinem eigenen Computer gebaut werden:
+
+Die Regionen, deren Pfad oder Name ein Wort enthält.
+
+ai-2 maps available finland
+
+Eine bauen und installieren.
+
+ai-2 maps build europe/finland
+
+Die Regionen auf diesem Computer.
+
+ai-2 maps list
+
+Eine wieder löschen.
+
+ai-2 maps remove finland
+
+Der Pfad ist der Platz der Region auf dem Download-Server von Geofabrik. ai-2 maps available liest die Liste von Geofabrik aus AI-2 selbst, also funktioniert es ohne Internet, und ai-2 route nennt die Region, die zu bauen ist, wenn ein Ort außerhalb aller Regionen liegt, die du hast. Der Bau lädt die OpenStreetMap-Daten der Region von Geofabrik herunter, die Ortsnamen ihres Landes von GeoNames und das Programm von Valhalla, das die Kacheln baut (38 MB, mit der Prüfsumme verglichen, die AI-2 mitbringt), berechnet dann die Routendaten und installiert die Region. Der erste Bau installiert auch den Routenmotor, das Paket ai2-valhalla, also fragt sudo einmal nach deinem Passwort. Das Bauen braucht für diese Downloads das Internet und dauert eine Weile. Auf einem Laptop von 2011 mit 4 GB Arbeitsspeicher brauchte Madrid (81 MB Kartendaten) viereinhalb Minuten und höchstens 805 MiB Arbeitsspeicher, Andalucía (199 MB) 15 Minuten und 1.258 MiB. Die Zeit und der Arbeitsspeicher wachsen mit der Größe der Kartendaten. Der Bau hält von selbst an, wenn dem Computer der Arbeitsspeicher knapp wird, und was er heruntergeladen hat, bleibt, also macht derselbe Befehl von dort weiter. Eine Region, die sich über mehrere Länder erstreckt (zum Beispiel europe/alps), braucht --country mit den zwei Buchstaben des Landes, dessen Ortsnamen dazugehören.
+
+Nach einer Route fragen
+
+In einem Terminal, zu Fuß.
+
+ai-2 route "Vivar del Cid" "Burgos"
+
+Mit dem Fahrrad.
+
+ai-2 route "Vivar del Cid" "Burgos" --bike
+
+Mit dem Auto.
+
+ai-2 route "Ponferrada" "Soria" --car
+
+Frag in AI-2 Chat so, wie du einen Menschen fragen würdest, auf Englisch, Spanisch, Deutsch oder Polnisch:
+
+How far is it from Vivar del Cid to Burgos on foot?
+¿Cómo llego de Vivar del Cid a Burgos en bici?
+Wie weit ist es von Burgos nach León mit dem Auto?
+
+Der Chat beantwortet eine Routenfrage mit demselben Routenmotor und derselben Karte, nie mit dem KI-Modell. Er erkennt eine Routenfrage an "von ... nach ..." (auf Englisch "from ... to ...") mit zwei Orten auf der Karte und einem Wort über den Weg dorthin, wie route, far, walk, ruta, Weg oder trasa. Eine Stadt irgendwo auf der Welt mit mindestens 1.000 Einwohnern zählt auch, mit großem Anfangsbuchstaben geschrieben, selbst wenn keine Karte installiert ist: Die Antwort nennt dann die Region, die zu bauen ist, zum Beispiel ai-2 maps build europe/finland für "How far is it from Helsinki to Espoo?", statt dass das KI-Modell einen Weg erfindet. Gleich nach einer Route behält eine kurze Anschlussfrage die beiden Orte:
+
+What if I cycle? (dieselben Orte mit dem Fahrrad)
+And back by car? (in die andere Richtung, mit dem Auto)
+And from León? (ein neuer Start, dasselbe Ziel)
+
+Eine Frage zu irgendetwas anderem lässt die Route fallen, und der Chat kehrt zu den Wissenspaketen und dem KI-Modell zurück.
+
+Der Chat beantwortet auch, welche Karten es gibt: "What routes are available?", "Which maps do I have?", "¿Qué mapas hay?" oder "Welche Karten sind installiert?" bekommt die Regionen auf diesem Computer mit dem Datum ihrer Daten, eine Routenfrage zum Ausprobieren zwischen zwei Städten einer davon und wie man eine Region hinzufügt. Auch diese Antwort kommt von AI-2 selbst, nicht vom KI-Modell. Sie wird nur auf eine kurze Frage gegeben, die allein aus solchen Wörtern besteht, also geht "what maps are there of Middle Earth?" wie bisher an die Wissenspakete und das KI-Modell.
+
+Was die Antwort sagt
+
+Die erste Zeile gibt die Entfernung und die Zeit an. Dann kommen die Abzweigungen, auf Englisch, Spanisch, Deutsch oder Polnisch. Im Terminal folgen die Abzweigungen der Sprache des Desktops. Im Chat folgen sie der Sprache der Frage, wenn AI-2 sie erkennt. Die Zeilen, die AI-2 darum herum hinzufügt, sind auf Englisch, Spanisch oder Deutsch.
+
+Jede Antwort endet mit dem Datum der Kartendaten und den Quellenangaben. Straßen ändern sich, also ist eine Route nur so aktuell wie dieses Datum.
+
+Jede Route wird auch als GPX-Datei gespeichert, die ein GPS-Gerät oder eine Karten-App auf einem Handy öffnen kann. Die Dateien kommen nach ~/.local/share/ai2/routes/. Im Terminal wählt --gpx FILE die Datei und --no-gpx speichert keine.
+
+Daneben kommt unter demselben Namen ein Bild der Route, eine SVG-Datei, die Firefox öffnet. Es zeigt die Linie des Weges mit A am Start und B am Ziel, eine Markierung alle paar Kilometer, die Städte in der Nähe des Weges, einen Maßstab und Norden. Es wird aus der Route und der Ortsliste der Region gezeichnet, also braucht es kein Internet. Es ist eine Skizze davon, wo der Weg verläuft, keine Karte: Die Straßen rund um die Route sind nicht darauf. --no-picture speichert keines.
+
+Ortsnamen
+
+Orte kommen aus der eigenen Liste der Region mit Städten, Dörfern, Bergen und anderen benannten Orten (GeoNames). Der Name, den du eingibst, wird ohne Rücksicht auf Akzente oder Großbuchstaben verglichen, also findet "leon" León. Ältere oder örtliche Namen funktionieren auch, wie "Bivar" für Vivar del Cid. Ein Punkt kann auch als lat,lon angegeben werden, zum Beispiel 42.3408,-3.7040.
+
+Mehrere Orte mit einem Namen. AI-2 führt sie auf und fragt, welcher gemeint ist. Füge die Provinz oder Region nach einem Komma hinzu, um es gleich zu sagen: "Treviño, Burgos".
+Eine große Stadt und einige kleine mit demselben Namen. Wenn eine Stadt mindestens zehnmal so viele Einwohner hat wie jeder andere Ort dieses Namens, und mindestens 1.000, nimmt AI-2 sie, ohne zu fragen. Die Antwort sagt dann, wie man nach einem der anderen fragt. "León" ist die Stadt, nicht die Weiler namens León.
+Ein Ort außerhalb der Karte. Die Antwort gibt den Befehl ai-2 maps build für die Region an, in der der Ort liegt. Ein Ort, den keine installierte Karte aufführt, oder jeder Ort, wenn keine Karte installiert ist, wird in der eigenen Liste von AI-2 mit den Städten der Welt mit mindestens 1.000 Einwohnern nachgeschlagen, die kein Internet braucht. Wenn ein Name zu Städten in mehreren Ländern passt, werden die zwei Städte genommen, die einander am nächsten liegen, wobei alle ausgelassen werden, die weniger als ein Zehntel so groß sind wie die größte Stadt dieses Namens: "from Toledo to Madrid" ist Toledo in Spanien, nicht in Ohio. Zwischen zwei Städten in verschiedenen Regionen kann noch keine Route berechnet werden, und die Antwort sagt das. Ein Name, den eine installierte Karte nur als Gebäude oder Stelle kennt und der anderswo eine Stadt ist, wird als die Stadt genommen: Mit den Regionen Spaniens installiert ist "from Paris to London" Paris in Frankreich, nicht ein Gebäude namens Paris in Madrid.
+
+Grenzen
+
+Eine Region auf einmal. Beide Orte müssen in derselben installierten Region liegen. Eine Route über zwei Regionen ist noch nicht möglich, und die andere Region zu bauen ändert daran nichts. Die Antwort sagt das, und welche der beiden Karten der Computer hat.
+Orte, die durch eine andere Region abgeschnitten sind. Eine Enklave, deren Straßen alle die Karte der Region verlassen, wie Treviño (Burgos) im Baskenland, kann nicht erreicht werden, und die Antwort sagt, warum.
+Die Karte, nicht der Verkehr. Routen kommen aus OpenStreetMap-Daten über den Routenmotor Valhalla mit seinen eigenen Standardeinstellungen. Sie zeigen, wohin Straßen und Wege führen. Sie sagen nicht, ob eine Straße stark befahren oder sicher ist, und sie wissen nichts über Verkehr, Sperrungen oder das Wetter.
+Der Chat braucht den genauen Namen. Im Chat wird ein falsch geschriebener Name nicht als Ort genommen, und die Frage geht weiter an die Wissenspakete und das KI-Modell. Im Terminal führt ai-2 route auch die Orte auf, deren Namen mit dem beginnen, was du eingegeben hast, sodass du einen auswählen kannst.
+
+Quellenangaben
+
+Kartendaten (c) OpenStreetMap-Mitwirkende, unter der Open Database License (ODbL 1.0). Ortsnamen von GeoNames, unter CC BY 4.0. Jede Regionsdatei trägt diese Hinweise in ihrer NOTICE.txt. Die Liste von AI-2 mit den Städten der Welt stammt aus der Datei cities1000 von GeoNames, unter CC BY 4.0, und seine Umrisse der Regionen aus dem Download-Index von Geofabrik, (c) Geofabrik GmbH und OpenStreetMap-Mitwirkende, ODbL 1.0. Der Routenmotor ist Valhalla, unter der MIT-Lizenz.
+
+Siehe auch Befehle für jede Option von ai-2 maps und ai-2 route.

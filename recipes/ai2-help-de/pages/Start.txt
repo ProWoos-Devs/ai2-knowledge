@@ -1,0 +1,37 @@
+Start
+
+Gib deinem Computer ein KI-Gehirn.
+
+AI-2 ist eine Linux-Distribution für gewöhnliche und ältere PCs, die auf Artix Linux (runit) beruht. Es erkennt deine Hardware, weist eine Leistungsstufe zu, stimmt das System darauf ab, misst, was der Computer wirklich kann, und empfiehlt KI-Modelle, die wirklich passen, lokal, wo es möglich ist, und aus der Ferne nur nach ausdrücklicher Wahl.
+
+Der älteste getestete Computer ist ein Laptop von 2011 mit 4 GB RAM und ohne SSE4.1, auf dem ein 0.5B-Modell lokal läuft. Das Installationsprogramm, die geführte Einrichtung und der Chat sprechen Englisch, Spanisch und Deutsch.
+
+Einstieg
+
+Installation, die ISO herunterladen und prüfen, den USB-Stick beschreiben, den Live-Desktop ausprobieren, das Installationsprogramm starten.
+Erste Schritte, die geführte Einrichtung bei der ersten Anmeldung, den Chat öffnen, die grundlegenden Befehle.
+Auf einem vorhandenen Artix-System installieren, das signierte pacman-Repository [ai2].
+Auf einem vorhandenen Arch-System installieren, möglich, aber nicht unterstützt.
+Prüfen und Versionen festhalten, das Abbild und die Pakete mit dem Signaturschlüssel von AI-2 prüfen und bei einer älteren Version bleiben.
+
+Nachschlagen
+
+Befehle, jeder Unterbefehl von ai-2 erklärt.
+Leistungsstufen, die sechs Stufen (Tiny, Light, Standard, Creator, Studio, Workstation) und wie eine zugewiesen wird.
+AI Score und Messungen, was der Wert von 0-100 misst und warum er, nicht der RAM, über die Modellempfehlungen entscheidet.
+Modelle, der Katalog, Modelle herunterladen, prüfen und entfernen, und die Suchmodelle, die ai-2 doc für deine Dokumente benutzt.
+Wissenspakete, Sammlungen ohne Internet, die dein Computer durchsuchen und aus denen er antworten kann, die drei, die mit AI-2 kommen, und wie du dein eigenes erstellst. Der Community-Katalog, in dem jedes Wissenspaket mit seinem Download aufgeführt ist und in dem du deines teilst, ist unter https://github.com/ProWoos-Devs/ai2-knowledge.
+Routen ohne Internet, Routen zu Fuß, mit dem Fahrrad oder mit dem Auto ohne Internet, aus einer Kartenregion, die du einmal herunterlädst, im Terminal oder in AI-2 Chat.
+Lokaler API-Server, ai-2 serve, eine OpenAI-kompatible API auf deinem eigenen Computer.
+
+Hilfe
+
+Häufige Fragen und Problemlösung, Secure Boot, Build-Varianten für die CPU, Ausweichlösung für die Grafik, häufige Fehler.
+Barrierefreiheit, AI-2 mit einem Bildschirmleser benutzen, gesprochener Chat, ehrlicher Stand und Grenzen.
+Getestete Computer, Computer, auf denen AI-2 getestet wurde, mit ihren Werten.
+
+Anderswo
+
+Downloads liegen auf der Seite Releases (https://github.com/ProWoos-Devs/ai-2/releases), gespiegelt auf SourceForge (https://sourceforge.net/projects/ai-2/).
+Fragen und Ideen gehören in Discussions (https://github.com/ProWoos-Devs/ai-2/discussions), bestätigte Fehler in Issues (https://github.com/ProWoos-Devs/ai-2/issues). Hänge ~/ai2-report.txt (aus ai-2 report) an Fehlerberichte an.
+Projektseite: prowoos.com/software-development/linux/ai-2 (https://prowoos.com/software-development/linux/ai-2/)

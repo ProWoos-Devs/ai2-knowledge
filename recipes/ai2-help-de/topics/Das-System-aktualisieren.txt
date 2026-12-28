@@ -1,0 +1,13 @@
+Das System aktualisieren
+
+Um das System zu aktualisieren, öffne ein Terminal und führe aus:
+
+ai-2 update
+
+Es aktualisiert AI-2, den KI-Motor, den Modellkatalog und das ganze System in einem Schritt. Es zeigt, was sich ändern wird, und fragt, bevor es etwas installiert. Der grafische Weg ist Software-Aktualisierungen im Menü Anwendungen, das auflistet, was ansteht, und es mit einem Knopf installiert.
+
+Unterbrich eine Aktualisierung nicht, sobald Pakete installiert werden. Wenn der Computer mittendrin den Strom verliert, starte ihn wieder und führe ai-2 update noch einmal aus.
+
+Nach einer Aktualisierung, die einen neuen Kernel bringt, starte den Computer neu.
+
+ai-2 update-check sucht nur nach anstehenden Aktualisierungen, ohne etwas zu installieren. Der Desktop macht das von selbst und zeigt einen Hinweis, wenn Aktualisierungen verfügbar sind.

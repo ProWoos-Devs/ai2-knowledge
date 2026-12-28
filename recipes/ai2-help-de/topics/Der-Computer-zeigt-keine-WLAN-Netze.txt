@@ -1,0 +1,3 @@
+Der Computer zeigt keine WLAN-Netze an
+
+Wenn der Laptop keine WLAN-Netze anzeigt, prüfe zuerst, ob sein WLAN eingeschaltet ist: viele Laptops haben dafür eine Taste oder einen kleinen Schalter. Klicke dann auf das Netzwerksymbol in der Leiste und sieh dir die Liste an. Wenn dort nach der Installation von AI-2 nie ein WLAN-Netz erscheint, braucht der WLAN-Chip vielleicht einen Treiber. Sieh das Thema Das WLAN funktioniert nach der Installation von AI-2 nicht, und führe ai-2 doctor aus, das sagt, was es gefunden hat.

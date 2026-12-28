@@ -1,0 +1,49 @@
+Auf einem vorhandenen Arch-System installieren
+
+Eine Installation auf Arch Linux oder auf einem System, das darauf aufbaut, wie Manjaro, wird nicht unterstützt. AI-2 ist Artix Linux mit runit. Es benutzt kein systemd und bringt nichts dafür mit. Arch und die Systeme, die darauf aufbauen, laufen mit systemd, also ist ein so eingerichteter Computer nicht AI-2 und hat sich von Artix entfernt. Was daraus folgt:
+
+Nichts hiervon wird vor einer Veröffentlichung auf Arch ausprobiert.
+Die Einstellungen, die AI-2 bei jedem Start des Computers anwendet, laufen nicht. ai-2 init --apply wendet sie einmal an, und beim nächsten Start sind sie weg.
+Der Prozessorschutz, der einen alten Laptop bei KI-Arbeit vor dem Überhitzen bewahrt, läuft nicht.
+ai-2 doctor gibt eine Warnung aus, dass die Installation nicht unterstützt wird.
+Fragen und Fehlerberichte zu einer solchen Installation werden nicht beantwortet.
+
+Für ein unterstütztes System nimm die ISO (Installation) oder ein vorhandenes Artix-System mit runit (Auf einem vorhandenen Artix-System installieren).
+
+Die Pakete kommen aus demselben signierten pacman-Repository, und die Schritte sind dieselben wie auf Artix.
+
+1. Dem Signaturschlüssel vertrauen
+
+curl -fsSL https://raw.githubusercontent.com/ProWoos-Devs/ai2-packages/main/ai2-package-signing.asc | sudo pacman-key --add -
+
+sudo pacman-key --lsign-key F1889E37B4E5FEC8
+
+2. Das Repository hinzufügen
+
+Füge diese drei Zeilen am Ende von /etc/pacman.conf hinzu, jede in einer eigenen Zeile:
+
+[ai2]
+
+SigLevel = Required DatabaseOptional
+
+Server = https://github.com/ProWoos-Devs/ai2-packages/releases/download/x86_64
+
+3. Installieren und einrichten
+
+Zuerst der Schlüssel und das Werkzeug.
+
+sudo pacman -Sy ai2-keyring ai-2
+
+Dann der Motor, der beim Start den Build für diese CPU wählt.
+
+sudo pacman -S ai2-llama-cpp
+
+Zuletzt die Abstimmung des Systems. ai-2 wizard macht dasselbe mit Fragen.
+
+sudo ai-2 init --apply
+
+ai-2 init --apply installiert auch den Motor von selbst, der mittlere Befehl ist also freiwillig. Von hier an beschreibt Erste Schritte das Werkzeug. Was dort über das System selbst steht, gilt für Artix.
+
+Die Abstimmung rückgängig machen
+
+sudo ai-2 init --revert macht ein früheres --apply anhand seines Manifests rückgängig. Es entfernt nie Pakete.

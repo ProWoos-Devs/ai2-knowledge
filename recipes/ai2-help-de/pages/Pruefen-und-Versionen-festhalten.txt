@@ -1,0 +1,62 @@
+Prüfen und Versionen festhalten
+
+Alles, was AI-2 veröffentlicht, ist mit einem einzigen Schlüssel signiert, und diese Seite sagt, wie du jeden Teil selbst prüfst: das Installationsabbild, die Pakete und ältere Versionen, wenn du bei einer bleiben willst.
+
+Der Signaturschlüssel
+
+AI-2 Package Signing, ein Ed25519-Schlüssel.
+
+Fingerabdruck: 0895 C4AA 07DA 5912 6D7F  6F3E F188 9E37 B4E5 FEC8
+Schlüssel-ID:  F1889E37B4E5FEC8
+
+Der öffentliche Schlüssel ist im Paket-Repository veröffentlicht, https://github.com/ProWoos-Devs/ai2-packages (Datei ai2-package-signing.asc), und steckt auf jedem AI-2-System im Paket ai2-keyring. Bevor du ihm vertraust, prüfe, dass der Fingerabdruck, den gpg zeigt, der oben genannte ist:
+
+curl -fsSL https://raw.githubusercontent.com/ProWoos-Devs/ai2-packages/main/ai2-package-signing.asc -o ai2-key.asc
+
+gpg --show-keys --with-fingerprint ai2-key.asc
+
+gpg --import ai2-key.asc
+
+Das Installationsabbild
+
+Jede Veröffentlichung auf der Seite Releases (https://github.com/ProWoos-Devs/ai-2/releases) hat drei Dateien je Name, das Abbild, seine SHA-256-Prüfsumme und eine Signatur dieser Prüfsumme. Dieselben Dateien werden auf SourceForge gespiegelt (https://sourceforge.net/projects/ai-2/).
+
+sha256sum -c ai-2-x86_64.iso.sha256
+
+gpg --verify ai-2-x86_64.iso.sha256.sig ai-2-x86_64.iso.sha256
+
+Der erste Befehl beweist, dass der Download vollständig und unverändert ist. Der zweite beweist, dass die Prüfsumme die ist, die der AI-2-Schlüssel signiert hat. Er sollte eine korrekte Signatur von F1889E37B4E5FEC8 melden. Nur die Prüfsumme zu prüfen reicht allein nicht, denn wer das Abbild auf einer Download-Seite ersetzen könnte, könnte auch seine Prüfsumme ersetzen.
+
+Die Dateien mit Datum (artix-ai2-runit-YYYYMMDD-x86_64.iso) sind dasselbe Abbild unter seinem Build-Datum, mit eigener Prüfsumme und Signatur.
+
+Pakete
+
+Die Pakete von AI-2 kommen aus dem Repository [ai2], das in pacman.conf mit diesen drei Zeilen steht:
+
+[ai2]
+
+SigLevel = Required DatabaseOptional
+
+Server = https://github.com/ProWoos-Devs/ai2-packages/releases/download/x86_64
+
+Required bedeutet, dass pacman jedes Paket daraus ablehnt, das keine gültige Signatur eines vertrauenswürdigen Schlüssels trägt. Es gibt keinen Weg, aus Versehen ein unsigniertes AI-2-Paket aus dem Repository zu installieren. Die Datenbank des Repositorys ist ebenfalls signiert. Um zu sehen, wie ein installiertes Paket geprüft wurde:
+
+LC_ALL=C pacman -Qi ai-2 | grep "Validated By"
+
+LC_ALL=C bittet pacman, auf Englisch zu antworten, weil das Feld auf einem System in einer anderen Sprache anders heißt und der Befehl nichts finden würde. Dort sollte Signature stehen (oder SHA-256 Sum Signature).
+
+Bei einer Version bleiben
+
+Ein älteres Paket. Ältere ai-2-Pakete bleiben in der Veröffentlichung des Repositorys, jedes ab 0.3.0. Installiere eines über seine Adresse. pacman holt die Signatur daneben und prüft sie auf dieselbe Weise:
+
+sudo pacman -U https://github.com/ProWoos-Devs/ai2-packages/releases/download/x86_64/ai-2-0.19.1-1-any.pkg.tar.zst
+
+Damit es nicht aktualisiert wird, füge ai-2 zur Zeile IgnorePkg in /etc/pacman.conf hinzu, und entferne es dort wieder, wenn du wieder Aktualisierungen willst. AI-2 ist ein Rolling Release, deshalb wird nicht empfohlen, ein Paket lange zurückzuhalten.
+
+Ein älteres Abbild. Die Seite Releases bewahrt die neuesten Abbilder auf. Jedes jemals veröffentlichte Abbild behält seinen git-Tag (iso-YYYYMMDD), ein älteres lässt sich also aus dem Profil iso/ im Stand dieses git-Tags neu bauen. Der Build braucht die artools von Artix Linux.
+
+Was AI-2 nicht tut
+
+Kein Installationsprogramm der Art curl | bash. Das einzige curl in den Anleitungen holt den öffentlichen Schlüssel, den du mit dem Fingerabdruck oben vergleichst.
+Keine unsignierten Pakete im Repository, und kein Repository, das so eingerichtet ist, dass es sie annimmt.
+Kein Konto und keine Telemetrie. AI-2 sendet nichts über dich oder deinen Computer irgendwohin.

@@ -1,0 +1,113 @@
+Erste Schritte
+
+Der Einrichtungsassistent
+
+Bei deiner ersten Anmeldung öffnet sich von selbst ein Fenster mit dem Titel "AI-2 setup" (AI-2-Einrichtung) und führt dich durch alles. Es erscheint zusammen mit dem Desktop, sagt "Die AI-2-Einrichtung startet, bitte warten..." und beginnt ein paar Sekunden später. Es spricht Englisch, Spanisch oder Deutsch, je nach der Sprache, die du im Installationsprogramm gewählt hast. Es untersucht den Computer, stimmt das System auf seine Stufe ab (fragt einmal nach deinem Passwort), installiert den Build des KI-Motors für deine CPU, misst, was der Computer wirklich kann (der AI Score), empfiehlt ein passendes Modell und bietet an, es herunterzuladen. Ein paar Minuten, drei Fragen.
+
+Der Assistent wird auch ohne Netzwerk fertig. Er stimmt den Computer ab und installiert den Motor, sagt dann, dass das Modell und der AI Score noch ausstehen, und bietet an, wiederzukommen, wenn du online bist. Er führt ein Protokoll (wizard.log) und einen Bericht (wizard.json), und ein erneuter Lauf beginnt mit einer einzeiligen Zusammenfassung dessen, was der letzte Lauf getan hat.
+
+Wenn du ihn geschlossen hast, starte ihn jederzeit neu:
+
+ai-2 wizard
+
+Die unbeaufsichtigte Einrichtung läuft mit ai-2 wizard --yes.
+
+Sofort chatten
+
+Ein kleines Startmodell (Gemma 3 270M, etwa 242 MB) ist auf der ISO dabei, du kannst also chatten, sobald die Installation fertig ist, auch ohne Internet. Es ist schnell und leicht, aber es ist nicht das klügste Modell, Modelle unter 1B schreiben flüssig, sind aber bei Fakten und beim Rechnen unzuverlässig. Sobald du online bist, misst AI-2 deinen Computer und kann ein Modell holen, das wirklich zu ihm passt, siehe Modelle.
+
+Öffne den Chat mit Anwendungen > AI-2 > AI-2 Chat (Gopher), oder in einem Terminal:
+
+ai-2 chat
+
+Er öffnet die App AI-2 Gopher auf der Chat-Seite, ohne Browser. Schreib deine Frage in das Feld unten und drücke die Eingabetaste. Die Antwort erscheint Zeile für Zeile darüber, und das Gespräch bleibt auf der Seite. Auf einem langsamen Computer kann die allererste Antwort mehr als eine Minute dauern. AI-2 behält danach das, was es aus seinen eigenen Anweisungen gelesen hat, auf der Festplatte, sodass spätere Antworten früher beginnen.
+
+Gespräche werden laufend auf diesem Computer gespeichert, in ~/.local/share/ai2/chats/, und nur dein Konto kann sie lesen. Frühere Gespräche listet sie auf, und wenn du eines wählst, kannst du dort weitermachen, wo du aufgehört hast. Dieses Gespräch löschen entfernt es von der Festplatte. Ein langes Gespräch wird langsamer, und sobald es nicht mehr in das Modell passt, liest das Modell nur noch den neuesten Teil, obwohl die Seite weiterhin alles zeigt. Der Chat im Terminal speichert nichts.
+
+Seit AI-2 0.29.4 sieht der Chat in den Wissenspaketen auf diesem Computer nach, bevor er die KI fragt. Wenn eines davon deine Frage behandelt, bekommst du die Textstellen selbst, jede mit ihrer Quelle, und die KI schreibt nichts. Ab der Version nach 0.29.5 zeigt der Chat, wenn das Thema eine kurze Antwort hat und deine Frage zu dieser Antwort oder zu etwas darüber im Thema passte, diese kurze Antwort anstelle der gefundenen Textstelle. Das ganze Thema lesen, unter dem Fragefeld, öffnet das ganze Dokument, und der Pfeil Zurück führt zum Gespräch zurück. Wenn keines sie behandelt, antwortet die KI unter einer Zeile, die sagt, dass die Antwort aus dem Gedächtnis des Modells stammt, keine Quelle hat und falsch sein kann. Ein kleines Modell kann falsch liegen und sicher klingen, prüfe also alles, worauf es ankommt. Ab der Version nach 0.29.5 nennt der Chat, wenn ein Wissenspaket aus dem Katalog, das nicht auf diesem Computer ist, eine Textstelle zu deiner Frage zeigen würde, dieses Wissenspaket über dieser Zeile und sagt, wie du es bekommst, mit Anwendungen > AI-2 > Wissenspakete oder ai-2 knowledge install ID. Es ist nur ein Hinweis. Das Wissenspaket behandelt die Frage vielleicht, es zu holen braucht eine Internetverbindung, und die KI antwortet trotzdem. Sobald dieses Wissenspaket installiert ist, fordert dich das gespeicherte Gespräch nicht mehr auf, es zu holen. Die Seite Wissenspakete sagt, welche der Chat nennen kann.
+
+Seit AI-2 0.40.0 werden vier Wissenspakete mit mehr Vorsicht behandelt, weil ein falsches Vorgehen schlimmer ist als keines: First Aid, Water and Sanitation, Food Without Power und Staying Warm Safely. Wenn ein Thema von einem davon deiner Frage am nächsten liegt, antwortet die KI meistens nicht von sich aus, und es wird kein Wissenspaket vorgeschlagen. Zwei Dinge werden wie bisher durchgelassen: eine Nachricht, die nur ein Gruß oder ein Dank ist, und, wenn die Übereinstimmung mit diesem Thema schwach ist, eine Frage, die ein Wissenspaket, das du nicht hast, eindeutig besser behandelt, und das der Chat dann nennt. Wenn dieses Thema klar vorn liegt, zeigt der Chat nur dessen Textstelle. Wenn zwei ihrer Themen dicht beieinander liegen oder das nächstliegende kein sicherer Treffer ist, zeigt der Chat die Titel der drei nächstliegenden Themen und sonst nichts. Jeder Titel ist ein Eintrag unter dem Fragefeld, der das ganze Thema öffnet. Ein weiterer Eintrag, Keines dieser Themen, das KI-Modell fragen, stellt deine Frage der KI, unter einer Zeile, die sagt, dass die Antwort keine Quelle hat und falsch sein kann. Auch manche gewöhnlichen Fragen bekommen diese Liste, mehr davon auf einem Computer mit wenigen Wissenspaketen, da der Chat sie nicht immer unterscheiden kann, und dieser Eintrag ist der Weg weiter. Wenn keines dieser vier auf dem Computer ist, wie bei einer neuen Installation, kann der Chat trotzdem erkennen, dass eines davon deiner Frage am nächsten läge, anhand einer kurzen Signatur jedes Wissenspakets, das mit AI-2 kommt. Er sagt dann, dass es bei dieser Frage um Gesundheit oder Sicherheit gehen könnte, dass die KI nicht von sich aus geantwortet hat, und dass du dir in deiner Nähe Hilfe holen sollst, wenn es ein Notfall ist. Unter dem Fragefeld stehen Wissenspakete dazu finden, das die nennt, die passen könnten, und wie man sie installiert, und Das KI-Modell trotzdem fragen. Dasselbe geschieht auf einem Computer, der einige der vier hat und nicht das, das deine Frage braucht. Der Chat bemerkt nicht jede solche Frage, und eine gewöhnliche bekommt manchmal die Warnung. Es funktioniert bei Fragen auf Englisch; in anderen Sprachen bemerkt der Chat es vielleicht nicht.
+
+Seit AI-2 0.41.0 zeigt der Chat eine Textstelle nur dann für sich allein, wenn sie gut zu deiner Frage passt, und eine zweite Textstelle nur, wenn sie fast so gut passt wie die erste. Wenn das nächstliegende Thema schwächer passt, zeigt der Chat es nicht als Antwort, und auch die KI antwortet nicht von sich aus. Der Chat sagt, dass er nicht sicher ist, ob er in deinen Wissenspaketen eine Antwort gefunden hat, und zeigt einen oder zwei Titel. Jeder Titel ist ein Eintrag unter dem Fragefeld, der das ganze Thema öffnet, und Keines dieser Themen, das KI-Modell fragen stellt deine Frage der KI. Das sagt nichts darüber, worum es in deiner Frage geht, nur darüber, wie sicher die Suche ist. Die Vorsicht bei den vier Wissenspaketen oben kommt zuerst.
+
+Ab der Version nach 0.31.0 nennt der Chat, wenn die KI eine Anschlussfrage beantwortet und eine frühere Antwort im selben Gespräch aus einem Wissenspaket stammte, dieses Wissenspaket über der Antwort und fügt einen letzten Eintrag hinzu, Diese Frage an „<title>“ stellen. Er durchsucht nur dieses Wissenspaket, mit deiner früheren und der neuen Frage zusammen, und zeigt die nächstliegenden Textstellen, ohne die KI zu fragen. Der Chat bietet ihn nur an, solange du beim selben Thema bleibst, er erscheint also vielleicht nicht, und hin und wieder erscheint er bei einer Frage zu etwas anderem.
+
+Wissenspakete durchsuchen, unter dem Feld auf der Chat-Seite, schlägt in den Wissenspaketen auf diesem Computer nach, ohne die KI zu fragen, und braucht kein Internet. Wähle Alle installierten Wissenspakete durchsuchen und schreib, was du wissen willst. Die Ergebnisse stehen unter der Überschrift Nächstliegende Textstellen, weil sie der Originaltext sind, der deiner Frage am nächsten liegt, und eine Textstelle beantwortet sie vielleicht nicht. Jede nennt ihre Quelle, und Das ganze Thema lesen öffnet das ganze Dokument. Der Pfeil Zurück führt über die Ergebnisse zu deinem Gespräch zurück, so wie du es verlassen hast. Jede Suche steht für sich und verwendet das Gespräch nicht. Auf einem Laptop von 2011 dauert die erste Suche etwa 11 Sekunden und spätere etwa 3. Wissenspakete werden auf der Seite Wissenspakete erklärt, und weitere lassen sich aus dem Katalog unter https://github.com/ProWoos-Devs/ai2-knowledge herunterladen.
+
+Die KI hält von selbst an, wenn du sie eine Weile nicht benutzt hast, oder halte sie jetzt an mit ai-2 stop.
+
+Anwendungen > AI-2 > AI-2 Chat (Browser), oder ai-2 chat --browser, öffnet stattdessen eine Chat-Seite im Browser. Auf einem alten Computer ist sie die langsamste und schwerste der drei, und sie nutzt die gespeicherten Gespräche nicht. Ihre Adressleiste sagt "Nicht sicher" (Not Secure), weil die Seite von deinem eigenen Computer unter 127.0.0.1 bereitgestellt wird. Nichts verlässt den Computer, es gibt nichts zu sichern. Sie öffnet sich in Firefox ESR, dem Browser, den AI-2 mitbringt.
+
+Auf einem schwachen PC ist der bessere Weg Anwendungen > AI-2 > AI-2 Chat (Terminal), oder:
+
+ai-2 chat --terminal
+
+Dieselbe KI, ohne Browser drumherum, sie erscheint also schneller und lässt den Speicher des Browsers für das Modell frei. Es funktioniert auch über SSH, und es ist das, was ai-2 chat automatisch benutzt, wenn es keine grafische Anzeige gibt. Die Eingabetaste sendet, /new beginnt ein neues Gespräch, Ctrl-C während einer Antwort hält nur diese Antwort an.
+
+Dieselben Schritte von Hand
+
+Was AI-2 sieht: CPU, RAM, GPU, Festplatte, Init-System.
+
+ai-2 detect
+
+Die Leistungsstufe, die diesem Computer zugewiesen wurde, und warum.
+
+ai-2 tier
+
+Das System auf die Stufe abstimmen.
+
+sudo ai-2 init --apply
+
+Die echte Geschwindigkeit messen und den AI Score berechnen.
+
+ai-2 benchmark
+
+Welches lokale Modell passt, und wann eine KI auf einem anderen Computer besser ist.
+
+ai-2 recommend
+
+Das empfohlene Modell herunterladen.
+
+ai-2 model pull
+
+Die lokale KI starten und die Chat-Seite öffnen.
+
+ai-2 chat
+
+Die vollständige Liste steht auf Befehle. Jeder Befehl hat --help, und AI-2 funktioniert überall als Synonym für ai-2.
+
+Eine Webseite als Text lesen
+
+Firefox bringt Gopher Reader mit, die Schaltfläche >_ in seiner Symbolleiste (oder Alt+Shift+0). Er macht aus der Seite, auf der du bist, reinen Text mit nummerierten Links, nur aus dem Artikel oder aus der ganzen Seite. Open in Gopher app (In der Gopher-App öffnen) speichert diese Kopie und öffnet sie in der App AI-2 Gopher, sodass du Firefox schließen kannst, das auf einem alten Computer das schwerste Programm ist, und weiterlesen kannst. Gespeicherte Seiten bleiben ohne Internet in der App unter Saved web pages (Gespeicherte Webseiten). Nichts wird irgendwohin gesendet; die Kopie entsteht aus der schon geladenen Seite.
+
+Du kannst ihn in Firefox unter Menü > Add-ons und Themes > Erweiterungen (Menu > Add-ons and themes > Extensions) entfernen, und er kommt nicht zurück.
+
+Auf dem neuesten Stand bleiben
+
+AI-2, der KI-Motor und der Modellkatalog werden alle auf dem normalen Weg von Artix/Arch aktualisiert, aus dem signierten Paket-Repository von AI-2, das schon eingerichtet ist. Ein Befehl, oder Anwendungen > Software-Aktualisierungen:
+
+ai-2 update
+
+Er führt sudo pacman -Syu aus, gibt den Befehl vorher aus und schließt dann die Aktualisierung für dein Konto ab (siehe Aktualisierungen in Häufige Fragen und Problemlösung). Du kannst sudo pacman -Syu auch selbst eingeben; was das für dein Konto übrig lässt, wird bei deiner nächsten Anmeldung erledigt.
+
+Auf Artix zu basieren bedeutet Rolling Release, du aktualisierst, du installierst nie für eine neue Version neu. AI-2 prüft im Hintergrund auf Aktualisierungen und sagt dir, wenn welche warten.
+
+Schlank per Design
+
+AI-2 bringt nur mit, was es braucht, den Desktop, einen Browser, einen Texteditor und den KI-Motor. Was dir fehlt, ist einen Befehl entfernt:
+
+Ein PDF-Betrachter.
+
+sudo pacman -S atril
+
+Drucken.
+
+sudo pacman -S cups
+
+Ein Medienplayer.
+
+sudo pacman -S vlc
+
+Ein Büropaket.
+
+sudo pacman -S libreoffice-still

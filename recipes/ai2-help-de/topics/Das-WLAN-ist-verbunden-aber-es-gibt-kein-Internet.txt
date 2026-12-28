@@ -1,0 +1,5 @@
+Das WLAN ist verbunden, aber es gibt kein Internet
+
+Wenn dein Computer mit dem WLAN verbunden ist, aber nicht ins Internet kommt, prüfe, ob ein anderes Gerät im selben WLAN Internet hat. Wenn keines von beiden ins Internet kommt, liegt das Problem beim Router oder seiner Verbindung: prüfe den Router und starte ihn neu. Wenn nur dieser Computer kein Internet hat, sieh das Thema The internet is not working (auf Englisch) in Linux Essentials, das die Adresse und den Router Schritt für Schritt prüft.
+
+Wenn du dich mit dem WLAN verbunden hast, das AI-2 aufbaut, um Wissenspakete zu teilen, hat es absichtlich kein Internet. Wechsle zurück zu deinem üblichen WLAN, um ins Internet zu kommen.

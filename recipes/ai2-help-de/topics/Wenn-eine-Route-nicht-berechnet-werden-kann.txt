@@ -1,0 +1,17 @@
+Wenn eine Route nicht berechnet werden kann
+
+Die zwei Orte liegen in verschiedenen Regionen. AI-2 berechnet eine Route nur innerhalb einer Kartenregion. Eine Route von einem Ort in einer Region zu einem Ort in einer anderen, zum Beispiel von London nach Madrid, kann nicht berechnet werden, und die Karte der anderen Region zu bauen ändert daran nichts. Frag stattdessen nach einer Route innerhalb einer Region.
+
+Ein Ort liegt außerhalb aller Karten auf diesem Computer. Die Antwort sagt das und nennt den Befehl, der die Karte seiner Region baut, zum Beispiel ai-2 maps build europe/finland. Baue sie, wofür einmal das Internet nötig ist, und frag noch einmal.
+
+Auf diesem Computer ist noch keine Karte. Eine Frage nach einer Route zwischen zwei Orten bekommt trotzdem eine Antwort: sie nennt die Region, die zu bauen ist. Führe ai-2 maps list aus, um zu sehen, welche Karten installiert sind.
+
+Mehrere Orte haben denselben Namen. AI-2 listet sie auf und fragt, welchen du meinst. Um es gleich zu sagen, füge nach einem Komma die Provinz oder Region hinzu, zum Beispiel "Springfield, Illinois". Wenn ein Ort mindestens zehnmal größer ist als jeder andere Ort mit diesem Namen, nimmt AI-2 den großen und sagt, wie du nach einem anderen fragst.
+
+Der Chat hat die Frage nicht als Route verstanden. In AI-2 Chat braucht eine Routenfrage "von ... nach ..." (auf Englisch "from ... to ..."), die genauen Namen der zwei Orte, am besten mit einem Großbuchstaben am Anfang geschrieben, und ein Wort über das Hinkommen, etwa Route, Weg, weit, gehen oder fahren. Ein falsch geschriebener Name wird nicht als Ort verstanden, und die Frage geht dann an die Wissenspakete und das KI-Modell, dessen Antwort über Straßen man nicht trauen kann. In einem Terminal listet ai-2 route auch die Orte auf, deren Namen mit dem beginnen, was du getippt hast, so dass du den richtigen auswählen kannst.
+
+Ein Dorf erscheint nicht. Die Liste der Orte der Welt, die AI-2 benutzt, wenn keine Karte installiert ist, enthält Orte mit mindestens 1.000 Einwohnern. Ein kleinerer Ort wird gefunden, sobald die Karte seiner Region gebaut ist, weil jede Karte ihre eigene Liste von Städten, Dörfern und anderen benannten Orten mitbringt.
+
+Ein Ort ist innerhalb einer anderen Region abgeschnitten. Ein Dorf, dessen Straßen alle aus der Karte der Region hinausführen, kann nicht erreicht werden, und die Antwort sagt, warum.
+
+Der Routenmotor ist nicht installiert. Die Antwort sagt das und nennt den Befehl: ai-2 install ai2-valhalla.
