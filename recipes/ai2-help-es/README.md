@@ -37,7 +37,7 @@ The questions are the ones `ai2-help` revision 5 was measured with, put into Spa
 
 None of the Wi-Fi questions shows the instructions for starting a Wi-Fi network: where the chat shows no passage, it offers the topic on connecting or asks the model. The chat shows a passage less often than for the English questions, because it shows one only when the passage stands clearly above the rest.
 
-A known miss, kept as a case for a later revision: "Me pide la clave del wifi, ¿dónde la pongo?" finds the two documents on sharing ahead of the topic on connecting, and the chat shows no passage for it.
+A known miss, kept as a case for a later revision: "Me pide la clave del wifi, ¿dónde la pongo?" finds a document on sharing first and the topic on connecting second, and the chat shows no passage for it.
 
 With this Knowledge Pack installed, the same 40 of the 538 test questions (389 English, 142 Spanish, 7 German) get a passage as without it. The chat's response changes for 54 of them: for 48, questions in Spanish about subjects of other Spanish Knowledge Packs now get the suggestion to install that Knowledge Pack, which the chat makes only for a search model already in use on the computer. Of the other six, two lose a second passage, one topic choice goes from two topics to one, "how do I update the system" shows the Spanish topic after the English one, one first aid question is offered two Knowledge Packs to look in where it was offered three, and for "do I need a lawyer to write a will" a health warning that did not belong there is gone, so the question goes to the model straight away where the chat waited for a click before.
 
