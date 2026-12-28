@@ -13,6 +13,8 @@ Three topics cover routes with no internet: how to ask for one, how to get the m
 
 Revision 4 adds five topics for questions revision 3 did not answer well: using AI-2 with no internet, downloading another AI model, graphics cards and GPU acceleration, WiFi that does not work after installing, and having answers read aloud.
 
+Revision 5 is built from the manual as it stands for ai-2 0.42.0, where the search is part of the Knowledge Packs window and the separate menu entry is gone, and adds one topic: reading Knowledge Packs on a phone, a tablet or another computer.
+
 The project README was part of the pack until revision 3 and is left out since revision 4. It says in short what the manual pages say in full, so its parts stood beside theirs in every search and the summary often came first.
 
 ## Rebuilding
@@ -21,13 +23,29 @@ Convert the wiki pages to plain text (the markup goes, the words stay) with `pag
 
 ```
 python3 pages.py /path/to/ai-2 pages/
-ai-2 doc index --in ai2-help-r4 --embedder nomic-embed-text-v1.5 pages/*.txt topics/*.txt
-ai-2 knowledge export ai2-help-r4 --manifest manifest.yml -o ai2-help-r4.ai2pack
+ai-2 doc index --in ai2-help-r5 --embedder nomic-embed-text-v1.5 pages/*.txt topics/*.txt
+ai-2 knowledge export ai2-help-r5 --manifest manifest.yml -o ai2-help-r5.ai2pack
 ```
 
 The collection is indexed under another name than `ai2-help`, because a computer with AI-2 has this Knowledge Pack installed as a package and `ai-2 doc index` does not write into a packaged one. The id in the exported file comes from the manifest.
 
 ## Measured
+
+Revision 5 (2026-12-28): 27 documents (16 manual pages, 11 topics), 213 parts, built on a 2011 laptop with ai-2 0.42.0 and llama.cpp b13368 from the manual as it stands for ai-2 0.42.0. Asked the same questions as revision 4 with the same script, the same day:
+
+| Questions | Revision 4 | Revision 5 |
+|---|---|---|
+| An outside set of 20: answer first | 17 | 18 |
+| An outside set of 20: answer among the first three | 20 | 20 |
+| 14 questions written for a test of the chat: answer first | 11 | 11 |
+| 14 questions written for a test of the chat: among the first three | 14 | 13 |
+| 8 questions about routes: answer first | 6 | 6 |
+| 8 questions about routes: among the first three | 8 | 8 |
+| 8 questions about reading on a phone, written with the topic: answer first | 4 | 7 |
+| 8 questions about reading on a phone: among the first three | 5 | 8 |
+| Of 538 test questions on every subject, the chat shows a passage of the three Knowledge Packs | 40 | 40 |
+
+Two questions do worse than in revision 4. "The laptop does not see any wireless networks" now finds the Knowledge Packs page first and the WiFi topic third: the manual's new section on sharing where there is no Wi-Fi uses the same words. "Can other programs use the AI through an API" no longer has the Local API Server page among the first three (it was third; the Home page is first in both). Each of the 538 gets the same verdict as with revision 4.
 
 Revision 4 (2026-12-10): 26 documents (16 manual pages, 10 topics), 191 parts, built on a 2011 laptop with ai-2 0.37.0 and llama.cpp b12977 from the manual as it stood for ai-2 0.37.1.
 

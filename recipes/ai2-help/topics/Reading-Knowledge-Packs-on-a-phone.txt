@@ -1,0 +1,13 @@
+Reading Knowledge Packs on a phone, a tablet or another computer
+
+One computer with AI-2 can let every phone, tablet and computer near it read its Knowledge Packs. The other devices need only a browser. Nothing has to be installed on them, and none of it needs the internet.
+
+When the computer and the other devices are on the same network, open Applications > AI-2 > Knowledge Packs on the computer with AI-2, choose Share, and then On the network you are using. The window shows an address such as http://192.168.1.20:7080/ and a QR code. Type the address in the browser of the phone, or point the phone's camera at the QR code. The page that opens has a search box and the Knowledge Packs under their categories, and every topic opens as one page to read.
+
+When there is no Wi-Fi at all, in a classroom, in a power cut or in a tent, choose Share, then With a Wi-Fi network of its own, then Start the network. The computer makes a small Wi-Fi network itself, with no router and no internet. The window shows two steps for the phone: join the network, with its name, its password and a QR code, and then open the address, with a second QR code. The phone may say that this network has no internet. That is right, stay connected to it. If the computer was on a Wi-Fi network, it leaves that one meanwhile and goes back to it afterwards.
+
+Stop sharing, or closing the window, ends it. Sharing never starts by itself.
+
+Everyone who can reach the address can read the Knowledge Packs, without a password. Your own documents, your chats and the AI model are not shared. The pages are for reading and searching: they show passages from the Knowledge Packs, and there is no chat with the AI on them.
+
+From a terminal, ai-2 share does the same on the network you are using, without the QR code.
