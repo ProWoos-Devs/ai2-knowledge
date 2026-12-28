@@ -28,10 +28,10 @@ packs:
   attribution: AI-2's own documentation, by Rafael Minuesa. MIT licensed, like the rest of the project.
   embedder: nomic-embed-text-v1.5
   url: https://raw.githubusercontent.com/ProWoos-Devs/ai2-knowledge/main/packs/ai2-help/ai2-help-r5.ai2pack
-  size_bytes: 703498
-  sha256: 736737d3b4b4a62f26fe93704e085ec0bafd2b7a2f0eecf559fcc6dfb2945e3d
-  documents: 31
-  parts: 220
+  size_bytes: 706561
+  sha256: 19a567c3852d103b5886960eab7bae621ecb76e3d5da3828460cd4dc4fe88ecd
+  documents: 32
+  parts: 221
   built_with: ai-2 0.42.0
   contact: ProWoos-Devs
   categories:
