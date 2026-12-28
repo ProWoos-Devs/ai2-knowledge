@@ -1,3 +1,3 @@
-How do I connect to Wi-Fi?
+How do I choose a Wi-Fi network and connect?
 
-To get on the Wi-Fi network or connect to the internet, click the network icon in the panel on your computer. Choose the name of the wireless network you want to join. If it asks for a password, type the WiFi password and choose Connect.
+To get on the Wi-Fi network at home or at school, click the network icon in the panel on your laptop. Choose the name of the wireless network you want to join. If it asks for a password, type the WiFi password and choose Connect.
