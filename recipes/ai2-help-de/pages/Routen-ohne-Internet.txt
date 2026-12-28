@@ -41,14 +41,18 @@ ai-2 route "Ponferrada" "Soria" --car
 Frag in AI-2 Chat so, wie du einen Menschen fragen würdest, auf Englisch, Spanisch, Deutsch oder Polnisch:
 
 How far is it from Vivar del Cid to Burgos on foot?
+
 ¿Cómo llego de Vivar del Cid a Burgos en bici?
+
 Wie weit ist es von Burgos nach León mit dem Auto?
 
-Der Chat beantwortet eine Routenfrage mit demselben Routenmotor und derselben Karte, nie mit dem KI-Modell. Er erkennt eine Routenfrage an "von ... nach ..." (auf Englisch "from ... to ...") mit zwei Orten auf der Karte und einem Wort über den Weg dorthin, wie route, far, walk, ruta, Weg oder trasa. Eine Stadt irgendwo auf der Welt mit mindestens 1.000 Einwohnern zählt auch, mit großem Anfangsbuchstaben geschrieben, selbst wenn keine Karte installiert ist: Die Antwort nennt dann die Region, die zu bauen ist, zum Beispiel ai-2 maps build europe/finland für "How far is it from Helsinki to Espoo?", statt dass das KI-Modell einen Weg erfindet. Gleich nach einer Route behält eine kurze Anschlussfrage die beiden Orte:
+Der Chat beantwortet eine Routenfrage mit demselben Routenmotor und derselben Karte, nie mit dem KI-Modell. Er erkennt eine Routenfrage an "von ... nach ..." (auf Englisch "from ... to ...") mit zwei Orten auf der Karte und einem Wort über den Weg dorthin, wie route, far, walk, ruta, Weg oder trasa. Sag auch, wie du unterwegs bist: "zu Fuß", "mit dem Fahrrad" oder "mit dem Auto". "Fahren" allein wählt keine Autofahrt aus, und ohne diese Angabe wird der Weg zu Fuß berechnet. Eine Stadt irgendwo auf der Welt mit mindestens 1.000 Einwohnern zählt auch, mit großem Anfangsbuchstaben geschrieben, selbst wenn keine Karte installiert ist: Die Antwort nennt dann die Region, die zu bauen ist, zum Beispiel ai-2 maps build europe/finland für "How far is it from Helsinki to Espoo?", statt dass das KI-Modell einen Weg erfindet. Gleich nach einer Route behält eine kurze Anschlussfrage die beiden Orte:
 
-What if I cycle? (dieselben Orte mit dem Fahrrad)
-And back by car? (in die andere Richtung, mit dem Auto)
-And from León? (ein neuer Start, dasselbe Ziel)
+Und mit dem Fahrrad? (dieselben Orte mit dem Fahrrad)
+
+Und zurück mit dem Auto? (in die andere Richtung, mit dem Auto)
+
+Und von Vivar del Cid? (ein neuer Start, dasselbe Ziel)
 
 Eine Frage zu irgendetwas anderem lässt die Route fallen, und der Chat kehrt zu den Wissenspaketen und dem KI-Modell zurück.
 

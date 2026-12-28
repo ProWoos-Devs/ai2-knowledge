@@ -25,4 +25,4 @@ Jede ISO-Veröffentlichung wird vor der Auslieferung durch vollständige Install
 
 Was "getestet" bedeutet
 
-Nicht "es ist einmal gestartet". Die Checkliste für Veröffentlichungen umfasst einen vollständigen Lauf des Installationsprogramms, den Start des installierten Systems bis zur Anmeldung im AI-2-Design, den Abschluss der Einrichtung bei der ersten Anmeldung, die Abstimmung, die angewendet wird und einen Neustart übersteht, und ai-2 chat, das im Browser antwortet.
+Nicht "es ist einmal gestartet". Die Checkliste für Veröffentlichungen umfasst einen vollständigen Lauf des Installationsprogramms, den Start des installierten Systems bis zur Anmeldung im AI-2-Design, den Abschluss der Einrichtung bei der ersten Anmeldung, die Abstimmung, die angewendet wird und einen Neustart übersteht, und eine Antwort auf eine Frage in AI-2 Chat.
