@@ -10,22 +10,22 @@ It is built with the multilingual search model `nomic-embed-text-v2-moe`, which 
 - Names of buttons, menu entries and messages are the ones a German AI-2 shows, taken from AI-2's own interface text (`ai2/data/i18n/de.json` in the ai-2 repository) and its German guides. Names that AI-2 shows only in English (the boot menu, the icons of the live desktop, some command output) stay in English, with their meaning in German in parentheses.
 - An independent second reading compared every line with its source. It found no change of meaning. Its findings were applied: one word for the AI engine throughout ("KI-Motor", as the interface says), "eine KI auf einem anderen Computer" where "entfernt" could be read as "removed", and wording.
 - The English text it was translated from is revision 5 with the corrections that [`ai2-help-es`](../ai2-help-es) received after its content review: every command and configuration line the reader enters stands in a paragraph of its own, with its explanation in the sentence before it, the commands for another computer are preceded by the note on choosing a key of one's own, the package check also works on a system that is not in English, and the page on Knowledge Packs says what to do when the Wi-Fi network stays on or the computer does not return to its own. Here every row of the command tables is a paragraph as well. The table of the three Knowledge Packs that come with AI-2 has no sizes, as in the manual of ai-2 0.42.1.
-- Differences from the English text: where it says that a route question needs "from ... to ..." and gives English words, the German gives "von ... nach ..." with German words and German follow-up questions, and adds that the question should say how you travel ("zu Fuß", "mit dem Fahrrad", "mit dem Auto"), because "fahren" by itself does not choose the car and a route with no such word is on foot. The content review tried these questions in the chat with a real map. The topic on connecting to Wi-Fi has wording of its own, chosen in the content review so that questions about joining a network find it and not the instructions for starting one. The page on Knowledge Packs points to a Knowledge Pack in the reader's language where the English names a Spanish one.
+- Differences from the English text: where it says that a route question needs "from ... to ..." and gives English words, the German gives "von ... nach ..." with German words and German follow-up questions, and adds that the question should say how you travel ("zu Fuß", "mit dem Fahrrad", "mit dem Auto"), because "fahren" by itself does not choose the car. If you leave out the travel mode, the first route is on foot. A question immediately following a route keeps its travel mode. The content review tried these questions in the chat with a real map. The topic on connecting to Wi-Fi has wording of its own, chosen in the content review so that questions about joining a network find it and not the instructions for starting one. The page on Knowledge Packs points to a Knowledge Pack in the reader's language where the English names a Spanish one.
 
 No native speaker outside the project has read it yet, and the German names of other programs (Firefox, the Xfce panel, the volume control, the network menu) were not checked on a German desktop. Corrections are welcome: [REVIEWING.md](../../REVIEWING.md) says how to report them.
 
 ## Rebuilding
 
 ```
-ai-2 doc index --in ai2-help-de-r1 --embedder nomic-embed-text-v2-moe pages/*.txt topics/*.txt
-ai-2 knowledge export ai2-help-de-r1 --manifest manifest.yml -o ai2-help-de-r1.ai2pack
+ai-2 doc index --in ai2-help-de-r2 --embedder nomic-embed-text-v2-moe pages/*.txt topics/*.txt
+ai-2 knowledge export ai2-help-de-r2 --manifest manifest.yml -o ai2-help-de-r2.ai2pack
 ```
 
 When `ai2-help` gets a new revision, translate what changed and rebuild both from the same manual.
 
 ## Measured
 
-Revision 1 (2026-12-28): 32 documents, 229 parts, built on a 2011 laptop with ai-2 0.42.2 and llama.cpp b13368 in 45 minutes.
+Revision 2 (2026-12-28): 32 documents, 229 parts, built on a 2011 laptop with ai-2 0.42.3 and llama.cpp b13368 in 46 minutes. It corrects one statement of revision 1 in the page and the two topics on routes, after a second content review: a route question with no travel mode is on foot only for the first route, and a question right after a route keeps that route's travel mode. Revision 1 had been built with ai-2 0.42.2 the same day. The figures below are those of revision 2, and they are the same as revision 1's except for one question of the outside set, "AI-2 sagt, das Modell, das ich möchte, passt nicht auf diesen Rechner, was kann ich tun?", for which the chat offered a topic to open and now asks the model.
 
 The questions are the ones `ai2-help` revision 5 was measured with, put into German for this measurement, so they are not an outside set written by German speakers. "Accepted document" means a document written down beforehand as holding the answer; the columns say where it stands among the documents of this Knowledge Pack. The chat was replayed with this Knowledge Pack beside the three that come with AI-2.
 
