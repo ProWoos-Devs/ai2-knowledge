@@ -8,7 +8,9 @@ Three layers, each stricter than the last:
              hashes the right shape, the maker named, categories, audience
              and ages taken from catalog/categories.yml; the pack's file
              is in this repository under packs/, in the right place, and
-             matches the entry's size and SHA-256
+             matches the entry's size and SHA-256; every search terms record
+             names a file in packs/, by id, revision and the index SHA-256 in
+             its manifest, and each label it states is found in that file
   --install  install the pack with AI-2 itself and compare the manifest
              inside it against what the catalog entry claims
 
@@ -39,6 +41,7 @@ import shutil
 import sqlite3
 import sys
 import tempfile
+import zipfile
 
 import yaml
 
@@ -252,6 +255,116 @@ def check(path: str, fetch: bool, install: bool = False, seen_ids: set | None = 
                 problems += install_check(where, p, downloaded)
             if downloaded:
                 os.remove(downloaded)
+    problems += check_records(path, data.get(RECORDS))
+    return problems
+
+
+# A search terms record describes one published file and nothing else: the
+# pack with this id and revision whose manifest gives this SHA-256 for its
+# index. It states the label found in that file's search terms paragraphs, for
+# files published before a manifest could declare `search_terms_labels`. A
+# record is checked against the file itself, so it can stay when the catalog
+# lists a newer revision, and it cannot say more than the file does.
+RECORDS = "search_terms_records"
+RECORD_FIELDS = {"id", "revision", "index_sha256", "search_terms_labels"}
+
+
+def labels_problem(labels) -> str | None:
+    """What a pack's manifest may declare too: a list of distinct labels, each
+    one line, with no colon, exactly as written in the topics."""
+    if not isinstance(labels, list) or not labels:
+        return "search_terms_labels is not a list with at least one label"
+    for label in labels:
+        if not isinstance(label, str) or not label.strip() or label != label.strip():
+            return f"label {label!r} is empty or has spaces around it"
+        if ":" in label or "\n" in label or "\r" in label:
+            return f"label {label!r} must be one line without a colon"
+    if len(set(labels)) != len(labels):
+        return "a label is listed twice"
+    return None
+
+
+def labels_found(index: bytes, labels: list[str]) -> dict[str, int]:
+    """How many documents of an index have, as the first paragraph after the
+    title, one that begins with the label and a colon. Case and accents count."""
+    fd, path = tempfile.mkstemp(suffix=".sqlite")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(index)
+        conn = sqlite3.connect(path)
+        try:
+            first = [row[0] or "" for row in conn.execute("SELECT text FROM chunks WHERE ord = 0")]
+        finally:
+            conn.close()
+    finally:
+        os.remove(path)
+    found = dict.fromkeys(labels, 0)
+    for text in first:
+        paragraphs = [x.strip() for x in re.split(r"\n\s*\n", text) if x.strip()]
+        for label in labels:
+            if len(paragraphs) > 1 and paragraphs[1].startswith(label + ":"):
+                found[label] += 1
+    return found
+
+
+def check_records(path: str, records) -> list[str]:
+    if records is None:
+        return []
+    if not isinstance(records, list):
+        return [f"{path}: {RECORDS} is not a list"]
+    problems, seen = [], set()
+    for i, r in enumerate(records):
+        where = f"{path} {RECORDS}[{i}]"
+        if not isinstance(r, dict):
+            problems.append(f"{where}: not a mapping")
+            continue
+        where = f"{path} {RECORDS} {r.get('id', '?')} revision {r.get('revision', '?')}"
+        if set(r) != RECORD_FIELDS:
+            problems.append(f"{where}: a record has exactly {', '.join(sorted(RECORD_FIELDS))}")
+            continue
+        if not ID.match(str(r["id"])) or type(r["revision"]) is not int or not SHA.match(str(r["index_sha256"])):
+            problems.append(f"{where}: needs a pack id, a whole number as revision and 64 hex characters "
+                            "as index_sha256")
+            continue
+        trouble = labels_problem(r["search_terms_labels"])
+        if trouble:
+            problems.append(f"{where}: {trouble}")
+            continue
+        if (r["id"], r["revision"]) in seen:
+            problems.append(f"{where}: this file has a record already; one file, one record")
+            continue
+        seen.add((r["id"], r["revision"]))
+        name = f"packs/{r['id']}/{r['id']}-r{r['revision']}.ai2pack"
+        try:
+            with zipfile.ZipFile(os.path.join(ROOT, *name.split("/"))) as archive:
+                manifest = yaml.safe_load(archive.read("manifest.yml")) or {}
+                index = archive.read("index.sqlite")
+        except (OSError, KeyError, zipfile.BadZipFile, yaml.YAMLError):
+            problems.append(f"{where}: {name} is not a Knowledge Pack file in this repository; "
+                            "a record is only for a file published here")
+            continue
+        stated = (manifest.get("index") or {}).get("sha256") if isinstance(manifest, dict) else None
+        if not isinstance(manifest, dict) or manifest.get("id") != r["id"] or \
+                manifest.get("revision", 1) != r["revision"]:
+            problems.append(f"{where}: the manifest in {name} is of another pack or revision")
+        elif stated != r["index_sha256"]:
+            problems.append(f"{where}: the manifest in {name} gives {stated} for its index, "
+                            f"the record says {r['index_sha256']}")
+        elif hashlib.sha256(index).hexdigest() != stated:
+            problems.append(f"{where}: the index in {name} is not the one its manifest describes")
+        elif "search_terms_labels" in manifest:
+            problems.append(f"{where}: {name} declares its labels in its own manifest, "
+                            "so it needs no record and may not have one")
+        else:
+            try:
+                found = labels_found(index, r["search_terms_labels"])
+            except sqlite3.Error as exc:
+                problems.append(f"{where}: the index in {name} cannot be read ({exc})")
+                continue
+            for label, count in found.items():
+                if not count:
+                    problems.append(f"{where}: no topic of {name} has a paragraph after its title that begins "
+                                    f"with {label + ':'!r}; a record states only a label found in the file")
     return problems
 
 
