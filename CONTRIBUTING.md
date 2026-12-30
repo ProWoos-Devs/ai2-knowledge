@@ -58,6 +58,24 @@ One plain text file or PDF per document. What they say matters far more than how
 
 Five things are measured, not preferences, and they are the difference between a pack that answers and one that does not. They are in the [README](README.md#what-makes-a-pack-answer-well-measured); the shortest form is **write for the question, not for the reference shelf**. Topics phrased as tasks answered 15 of 15 questions asked in everyday words, while reference documentation answered 6 of 14.
 
+### Search terms
+
+Search terms are optional. Put the title in the first paragraph. Leave a blank line, put the search terms in one paragraph of their own, leave another blank line and begin the topic. Use a label in your own language followed by a colon. Separate words or phrases with ordinary commas. Spaces within a phrase are fine. Choose expressions a reader might type. Without this paragraph, Find in titles still matches the title. Readers can see the terms in the topic.
+
+A complete topic looks like this. The author writes in Polish and chose the label `Słowa kluczowe`.
+
+```text
+Jak kliknąć prawym przyciskiem myszy
+
+Słowa kluczowe: menu kontekstowe, drugi przycisk myszy, kliknięcie
+
+Wskaż element i naciśnij prawy przycisk myszy.
+```
+
+AI-2 keeps no list of labels or languages. Your pack says which label it uses, in its manifest (step 4), and that declaration travels with the file.
+
+**Coming with a later AI-2 release.** Find in titles and the manifest field are being built and are in no released AI-2 yet. Until that release is out, the paragraph is ordinary text of the topic, shown to the reader and searched like the rest, so writing it now costs nothing.
+
 ## 3. Index it
 
 ```bash
@@ -96,6 +114,14 @@ sources:
 
 `file` is matched against the document name character for character, and the document name is the file's base name with its extension (`/home/you/text/chapter-one.txt` becomes `chapter-one.txt`). Write `chapter-one` and the source URL silently attaches to nothing: answers from that document will name the pack but never its source. Check your names with `ai-2 doc list` and copy them.
 
+**Search term labels.** If your topics have a search terms paragraph (step 2), the pack declares its label. In Create a Knowledge Pack, enter `Słowa kluczowe` in Search term labels. For several labels, enter each once on a separate line. Copy the spelling from the topics and leave off the colon. If you prepare the manifest by hand, use the same labels in a list.
+
+```yaml
+search_terms_labels: ["Słowa kluczowe"]
+```
+
+If your pack has no search terms, leave the field blank or omit the key. Use a version of the exporter that supports this field: no released AI-2 does yet, and a released `ai-2 knowledge export` refuses a manifest with a key it does not know. This page will name the release when it is out. Until then, leave the key out.
+
 `revision` is the field people get wrong. It is the number AI-2 orders by, a `version` string cannot be compared reliably, and **the copy that counts is the one in this file**. The catalog entry repeats it, and CI fails if the two disagree.
 
 ## 5. Export the pack
@@ -120,6 +146,8 @@ XDG_DATA_HOME="$tmp" ai-2 doc search --in my-pack "the question you most expect"
 ```
 
 Ask it the ten questions you expect people to ask. If the answers are poor, the fix is almost always the text, not the settings, and step 2 says how.
+
+**Once your AI-2 has Find in titles**, try that too. Save the file to USB and install it on another computer with no catalog entry for your pack. Disconnect from the internet. With the search model absent, try the title, a phrase from your list that is absent from the title, and an unrelated word. Check that the right topic is offered and opens in full. If you omitted the terms paragraph, try the title alone.
 
 ## 7. Put the file in your pull request
 
