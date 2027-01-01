@@ -20,7 +20,7 @@ The sources list these foods as still safe after a power cut. None says how long
 
 1. Some foods do not need a refrigerator and can be used unless they turn moldy or smell unusual. [USDA]
 
-- Needs no refrigerator, and can be used unless it turns moldy or smells unusual. Fruit and vegetables: whole fresh fruit and vegetables; unopened fruit and vegetable juices; dried fruit; fresh herbs and spices. [USDA]
+- Needs no refrigerator, and can be used unless it turns moldy or smells unusual. Fruit and vegetables: whole fresh fruit and vegetables; unopened shelf-stable fruit and vegetable juices; dried fruit; fresh herbs and spices. [USDA] This does not include juice labeled "Keep Refrigerated". USDA's list says only "unopened"; the limit to shelf-stable juice is our own addition.
 
 - Needs no refrigerator, and can be used unless it turns moldy or smells unusual. Bread and baked foods: bread, rolls, muffins and cakes without cream cheese frosting or cream filling; fruit pies. [USDA]
 
@@ -69,6 +69,8 @@ WHAT HAS NO EFFECTIVE SUBSTITUTE
 - A can that is whole. Damaged cans are thrown out. [USDA, CDC]
 
 WHERE SOURCES DIFFER OR ARE SILENT
+
+- USDA lists "fruit and vegetable juices (unopened)" as safe and says nothing of juice that is sold cold. Some juice must be kept refrigerated even before it is opened, so step 1 leaves out juice labeled "Keep Refrigerated". That is our own addition.
 
 - USDA lists "dried fruits and coconut" as safe; FoodSafety.gov says throw out sliced or shredded coconut from the refrigerator.
 
