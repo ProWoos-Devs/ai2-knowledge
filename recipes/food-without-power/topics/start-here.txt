@@ -22,7 +22,7 @@ WHAT TO DO
 
 3. When the closed refrigerator reaches 4 hours without power, move perishable refrigerator food into a cool box with enough ice or frozen gel packs to keep it at 4 °C (40 °F) or below, if you have them. If the power has been off longer than 4 hours and no ice or other cold source kept the food cold, throw out the perishable food instead. See Moving food to a cool box. [CDC, USDA]
 
-4. When you must decide about a food, see Refrigerator food: keep or throw out, and Freezer food: refreeze or throw out. [Chart]
+4. When you must decide about a food, see Refrigerator food: keep or throw out, and Freezer food: refreeze or throw out. [FoodSafety.gov]
 
 5. Never taste food to find out if it is safe. When in doubt, throw it out. [USDA, CDC]
 
@@ -48,11 +48,11 @@ WITH NO SUPPLIES
 
 ALTERNATIVES USING WHAT IS AVAILABLE
 
-- Many foods do not need a refrigerator at all. See Food that keeps without a refrigerator. [USDA, Chart]
+- Many foods do not need a refrigerator at all. See Food that keeps without a refrigerator. [USDA, FoodSafety.gov]
 
 IF HELP IS DELAYED OR CANNOT BE REACHED
 
-- If the power stays off for days and there is no ice, the refrigerator's 4 hours have passed. Throw out what the chart says to throw out, and rely on food that keeps without a refrigerator. Freezer food is judged by ice crystals or temperature; see Freezer food: refreeze or throw out. [CDC, USDA, Chart]
+- If the power stays off for days and there is no ice, the refrigerator's 4 hours have passed. Throw out what FoodSafety.gov says to throw out (see Refrigerator food: keep or throw out), and rely on food that keeps without a refrigerator. Freezer food is judged by ice crystals or temperature; see Freezer food: refreeze or throw out. [CDC, USDA, FoodSafety.gov]
 
 WHAT HAS NO EFFECTIVE SUBSTITUTE
 
@@ -60,7 +60,7 @@ WHAT HAS NO EFFECTIVE SUBSTITUTE
 
 WHERE SOURCES DIFFER OR ARE SILENT
 
-- The USDA page (2013) and the FoodSafety.gov chart (reviewed 2024) differ on a few foods. These topics follow the newer chart and note each difference.
+- The USDA page (2013) and the FoodSafety.gov page (reviewed 2024) differ on a few foods. These topics follow the newer FoodSafety.gov page and note each difference.
 
 - No source read covers cooking with no power. For stoves, grills and carbon monoxide, see the Staying Warm Safely Knowledge Pack.
 
@@ -68,4 +68,4 @@ LEFT OFF THIS TOPIC
 
 - Drinking water. See the Water and Sanitation Knowledge Pack.
 
-Source: USDA Food Safety and Inspection Service, Keep Your Food Safe During Emergencies, last updated 2013 (USDA); FoodSafety.gov, Food Safety During Power Outage charts, reviewed 2024 (Chart); CDC, Keep Food Safe After a Disaster or Emergency, 2025 (CDC).
+Source: USDA Food Safety and Inspection Service, Keep Your Food Safe During Emergencies, last updated 2013 (USDA); FoodSafety.gov, Food Safety During Power Outage, reviewed 2024 (FoodSafety.gov); CDC, Keep Food Safe After a Disaster or Emergency, 2025 (CDC).

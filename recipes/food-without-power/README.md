@@ -23,7 +23,8 @@ The same as First Aid and Water and Sanitation.
 
 - One situation per file, first line the title, then the search terms people would type.
 - Every topic says "Written from USDA, FoodSafety.gov and CDC sources. Not reviewed by a food safety specialist." and, on the next line, "Last reviewed:" with the date the topic was last checked against its sources. Each instruction cites its source in square brackets.
-- The FoodSafety.gov chart (reviewed 2024) wins a conflict with the older USDA page (2013), and the topic notes the difference. The USDA and CDC bleach solutions differ by about three times in strength; both are given as their source states them. Where two sources give different guidance, as USDA and the CDC formula page do on formula cans after a flood, the topic gives both, each with its source. If no source covers a case, the topic says so and nothing is added.
+- The FoodSafety.gov page (reviewed 2024) wins a conflict with the older USDA page (2013), and the topic notes the difference.
+- FoodSafety.gov gives its rules as two tables. The topics write them out food by food, one line each, and every line says again what to do ("Throw out:", "Keep:"), because search shows a passage without the lines above it. The topics never say "the chart": a reader looks for one, and there is none (reported 2027-01-01). The USDA and CDC bleach solutions differ by about three times in strength; both are given as their source states them. Where two sources give different guidance, as USDA and the CDC formula page do on formula cans after a flood, the topic gives both, each with its source. If no source covers a case, the topic says so and nothing is added.
 - Metric figures come first. Where the source gives only US units, the conversion is ours and the topic says so.
 - Every topic has a section for when help is delayed or cannot be reached.
 - Search shows passages of about 110 words, so a passage can lack a warning from elsewhere in its topic. A number opens the whole topic.
@@ -33,7 +34,7 @@ The same as First Aid and Water and Sanitation.
 | In the topics | Source | Read |
 |---|---|---|
 | USDA | USDA Food Safety and Inspection Service, Keep Your Food Safe During Emergencies: Power Outages, Floods & Fires, last updated 2013-08-07, https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/emergencies/keep-your-food-safe-during-emergencies | 2026-11-27 |
-| Chart | FoodSafety.gov, Food Safety During Power Outage (refrigerated and frozen food charts), reviewed 2024-08-08, https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage | 2026-11-27 |
+| FoodSafety.gov | FoodSafety.gov, Food Safety During Power Outage (its tables for refrigerated and for frozen food), reviewed 2024-08-08, https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage | 2026-11-27 |
 | CDC | Centers for Disease Control and Prevention, Keep Food Safe After a Disaster or Emergency, 2025-11-24, https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html | 2026-11-27 |
 | Formula | Centers for Disease Control and Prevention, Prepare and Store Powdered Infant Formula in an Emergency, 2026-08-10, https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/powdered-infant-formula.html , cited only in the two topics on babies | 2026-11-30 |
 

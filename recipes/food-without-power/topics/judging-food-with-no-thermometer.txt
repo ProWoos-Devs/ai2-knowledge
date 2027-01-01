@@ -19,7 +19,7 @@ WHAT TO DO
 
 2. After 4 hours without power and with no cold source like ice, throw out perishable refrigerator food: meat, fish, cut fruit and vegetables, eggs, milk and leftovers. [CDC]
 
-3. For frozen food, the test with no thermometer is whether it "contains ice crystals and feels cold as if refrigerated". If so, it can be refrozen, except ice cream and frozen yogurt that has started to thaw, which the chart throws out. [Chart]
+3. For frozen food, the test with no thermometer is whether it "contains ice crystals and feels cold as if refrigerated". If so, it can be refrozen, except ice cream and frozen yogurt that has started to thaw, which FoodSafety.gov says to throw out. [FoodSafety.gov]
 
 4. Throw out any food with an unusual smell, color or texture. [CDC, USDA]
 
@@ -41,7 +41,7 @@ WITH NO SUPPLIES
 
 ALTERNATIVES USING WHAT IS AVAILABLE
 
-- Ice crystals in frozen food are a sign it stayed cold enough to refreeze, except ice cream and frozen yogurt. [CDC, Chart]
+- Ice crystals in frozen food are a sign it stayed cold enough to refreeze, except ice cream and frozen yogurt. [CDC, FoodSafety.gov]
 
 IF HELP IS DELAYED OR CANNOT BE REACHED
 
@@ -59,4 +59,4 @@ LEFT OFF THIS TOPIC
 
 - Food poisoning symptoms and care. Not in these sources.
 
-Source: USDA Food Safety and Inspection Service, Keep Your Food Safe During Emergencies, last updated 2013 (USDA); FoodSafety.gov, Food Safety During Power Outage charts, reviewed 2024 (Chart); CDC, Keep Food Safe After a Disaster or Emergency, 2025 (CDC).
+Source: USDA Food Safety and Inspection Service, Keep Your Food Safe During Emergencies, last updated 2013 (USDA); FoodSafety.gov, Food Safety During Power Outage, reviewed 2024 (FoodSafety.gov); CDC, Keep Food Safe After a Disaster or Emergency, 2025 (CDC).
