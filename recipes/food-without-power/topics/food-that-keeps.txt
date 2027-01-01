@@ -20,19 +20,21 @@ The sources list these foods as still safe after a power cut. None says how long
 
 1. Some foods do not need a refrigerator and can be used unless they turn moldy or smell unusual. [USDA]
 
-- Needs no refrigerator, and can be used unless it turns moldy or smells unusual. Fruit and vegetables: whole fresh fruit and vegetables; unopened shelf-stable fruit and vegetable juices; dried fruit; fresh herbs and spices. [USDA] This does not include juice labeled "Keep Refrigerated". USDA's list says only "unopened"; the limit to shelf-stable juice is our own addition.
+- Whole fresh fruit and vegetables, dried fruit, and fresh herbs and spices need no refrigerator and can be used unless they turn moldy or smell unusual. [USDA]
 
-- Needs no refrigerator, and can be used unless it turns moldy or smells unusual. Bread and baked foods: bread, rolls, muffins and cakes without cream cheese frosting or cream filling; fruit pies. [USDA]
+- Unopened shelf-stable fruit and vegetable juices, but not juice labeled "Keep Refrigerated", need no refrigerator and can be used unless they turn moldy or smell unusual. [USDA] USDA's list says only "unopened", and the limit to shelf-stable juice is our own addition.
 
-- Needs no refrigerator, and can be used unless it turns moldy or smells unusual. Cheese and fats: hard and processed cheeses; butter and margarine. [USDA] FoodSafety.gov says to throw out shredded and low-fat cheeses. [FoodSafety.gov]
+- Bread, rolls, muffins, cakes without cream cheese frosting or cream filling, and fruit pies need no refrigerator and can be used unless they turn moldy or smell unusual. [USDA]
 
-- Needs no refrigerator, and can be used unless it turns moldy or smells unusual. Flour and nuts. [USDA]
+- Butter, margarine, and hard and processed cheeses that are not shredded and not low-fat need no refrigerator and can be used unless they turn moldy or smell unusual. [USDA] FoodSafety.gov says to throw out shredded and low-fat cheeses. [FoodSafety.gov]
+
+- Flour and nuts need no refrigerator and can be used unless they turn moldy or smell unusual. [USDA]
 
 2. FoodSafety.gov also lists some foods as "keep" after the power cut it describes, more than 2 hours at 4 °C (40 °F) or above. It gives no number of days for keeping them without a refrigerator. [FoodSafety.gov]
 
-- Can be kept even after more than 2 hours at 4 °C (40 °F) or above. FoodSafety.gov gives no number of days. Spreads and sauces: peanut butter; jelly (fruit spread), relish, mustard, ketchup, olives and pickles; soy, Worcestershire and barbecue sauces; vinegar-based dressings. [FoodSafety.gov]
+- Peanut butter, jelly (fruit spread), relish, mustard, ketchup, olives, pickles, soy, Worcestershire and barbecue sauces, and vinegar-based dressings can be kept even after more than 2 hours at 4 °C (40 °F) or above, and FoodSafety.gov gives no number of days. [FoodSafety.gov]
 
-- Can be kept even after more than 2 hours at 4 °C (40 °F) or above. FoodSafety.gov gives no number of days. Other foods: opened canned fruit; grated Parmesan or Romano sold in a can or jar; waffles, pancakes and bagels. [FoodSafety.gov]
+- Opened canned fruit, grated Parmesan or Romano sold in a can or jar, waffles, pancakes and bagels can be kept even after more than 2 hours at 4 °C (40 °F) or above, and FoodSafety.gov gives no number of days. [FoodSafety.gov]
 
 3. High-acid foods such as mustard, ketchup, relishes, pickles, non-creamy dressings, jams and jellies are safe, but may spoil sooner. [USDA]
 
@@ -40,7 +42,7 @@ The sources list these foods as still safe after a power cut. None says how long
 
 5. Some canned food must be kept cold. FoodSafety.gov says to throw out canned hams labeled "Keep Refrigerated" after more than 2 hours at 4 °C (40 °F) or above. [FoodSafety.gov]
 
-6. FoodSafety.gov says to throw out perishable cooked leftovers: cooked meat, soups, stews, casseroles, cooked vegetables and cooked pasta, rice and potatoes after more than 2 hours at 4 °C (40 °F) or above. [FoodSafety.gov]
+6. Cooked meat, soups, stews, casseroles, cooked vegetables and cooked pasta, rice and potatoes are perishable cooked leftovers, and FoodSafety.gov says to throw them out after more than 2 hours at 4 °C (40 °F) or above. [FoodSafety.gov]
 
 DO NOT
 
